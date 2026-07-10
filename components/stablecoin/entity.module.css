@@ -183,6 +183,17 @@
     margin-bottom: 0.5rem;
 }
 
+.jurisdictionLink {
+    text-decoration: none;
+    color: inherit;
+    transition: color var(--transition-fast, 0.2s);
+}
+
+.jurisdictionLink:hover {
+    color: var(--primary, #6366f1);
+    opacity: 1;
+}
+
 .jurisdictionName {
     font-weight: 600;
     font-size: 1rem;

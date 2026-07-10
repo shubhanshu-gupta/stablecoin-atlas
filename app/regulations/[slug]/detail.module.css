@@ -1,0 +1,413 @@
+.pageContainer {
+    width: 100%;
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+    padding-top: calc(var(--nav-height, 4rem) + 2rem);
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    position: relative;
+    z-index: 10;
+}
+
+/* ─── Staleness Banner ──────────────────────────────────────────────────── */
+.stalenessBanner {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: rgba(245, 158, 11, 0.08);
+    border: 1px solid rgba(245, 158, 11, 0.25);
+    border-radius: 0.5rem;
+    padding: 0.75rem 1rem;
+    font-size: 0.875rem;
+    color: #fbbf24;
+}
+
+/* ─── Disclaimer Banner ─────────────────────────────────────────────────── */
+.disclaimerBanner {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    background: rgba(244, 63, 94, 0.06);
+    border: 1px solid rgba(244, 63, 94, 0.15);
+    border-radius: 0.75rem;
+    padding: 0.875rem 1rem;
+    font-size: 0.875rem;
+    color: var(--text-secondary, #9ca3af);
+    line-height: 1.5;
+}
+
+/* ─── Breadcrumb ─────────────────────────────────────────────────────────── */
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    color: var(--text-secondary, #9ca3af);
+}
+
+.breadcrumbLink {
+    color: #60a5fa;
+    text-decoration: none;
+    transition: color 0.15s;
+}
+
+.breadcrumbLink:hover {
+    color: #93c5fd;
+    text-decoration: underline;
+}
+
+.breadcrumbSeparator {
+    color: var(--text-secondary, #9ca3af);
+    user-select: none;
+}
+
+.breadcrumbCurrent {
+    color: var(--text-primary, #f9fafb);
+    font-weight: 500;
+}
+
+/* ─── Hero ───────────────────────────────────────────────────────────────── */
+.hero {
+    padding: 1.5rem 0 0.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    padding-bottom: 2rem;
+}
+
+.heroMeta {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+}
+
+.flagEmoji {
+    font-size: 3rem;
+    line-height: 1;
+}
+
+.heroText {
+    flex: 1;
+}
+
+.heroTitle {
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 0 0 0.25rem 0;
+}
+
+@media (min-width: 640px) {
+    .heroTitle { font-size: 2.5rem; }
+}
+
+.frameworkName {
+    color: var(--text-secondary, #9ca3af);
+    font-size: 1rem;
+    font-weight: 400;
+}
+
+.heroBadgeRow {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+}
+
+/* ─── Status Badges ─────────────────────────────────────────────────────── */
+.statusBadge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.35rem 0.85rem;
+    border-radius: 9999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.statusProposed    { background: rgba(245,158,11,0.1); color: #fbbf24; border: 1px solid rgba(245,158,11,0.25); }
+.statusPassed      { background: rgba(59,130,246,0.1); color: #60a5fa; border: 1px solid rgba(59,130,246,0.25); }
+.statusTransitional{ background: rgba(139,92,246,0.1); color: #a78bfa; border: 1px solid rgba(139,92,246,0.25); }
+.statusEnforced    { background: rgba(34,197,94,0.1);  color: #4ade80; border: 1px solid rgba(34,197,94,0.25); }
+
+.lastVerified {
+    font-size: 0.8rem;
+    color: var(--text-secondary, #9ca3af);
+}
+
+/* ─── Cards ─────────────────────────────────────────────────────────────── */
+.card {
+    background: var(--glass-surface, rgba(255,255,255,0.03));
+    border: 1px solid var(--glass-border, rgba(255,255,255,0.08));
+    border-radius: 1rem;
+    padding: 1.5rem;
+    backdrop-filter: blur(12px);
+    display: flex;
+    flex-direction: column;
+}
+
+.cardTitle {
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #fff;
+}
+
+/* ─── Summary ─────────────────────────────────────────────────────────────── */
+.scopeSummary {
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--text-secondary, #9ca3af);
+    max-width: 52rem;
+    margin-top: 1rem;
+}
+
+.statusNote {
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--text-secondary, #9ca3af);
+    background: rgba(255,255,255,0.03);
+    border-left: 3px solid var(--primary, #6366f1);
+    padding: 0.75rem 1rem;
+    border-radius: 0 0.5rem 0.5rem 0;
+    margin-top: 1.25rem;
+}
+
+/* ─── Two-column layout ─────────────────────────────────────────────────── */
+.twoCol {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: 1fr;
+}
+
+@media (min-width: 1024px) {
+    .twoCol {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* ─── Requirements Table ─────────────────────────────────────────────────── */
+.reqTable {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.reqTable tr {
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.reqTable tr:last-child {
+    border-bottom: none;
+}
+
+.reqTable th {
+    width: 38%;
+    padding: 0.75rem 0.5rem;
+    text-align: left;
+    color: var(--text-secondary, #9ca3af);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    vertical-align: top;
+}
+
+.reqTable td {
+    padding: 0.75rem 0.5rem;
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: var(--foreground, #ededed);
+    vertical-align: top;
+}
+
+/* ─── Timeline ────────────────────────────────────────────────────────────── */
+.timeline {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 0.5rem;
+    top: 0.75rem;
+    bottom: 0.75rem;
+    width: 2px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 1px;
+}
+
+.timelineItem {
+    display: flex;
+    gap: 1.25rem;
+    padding: 0.875rem 0;
+    position: relative;
+}
+
+.timelineDot {
+    flex-shrink: 0;
+    width: 1rem;
+    height: 1rem;
+    border-radius: 50%;
+    background: rgba(99,102,241,0.25);
+    border: 2px solid var(--primary, #6366f1);
+    margin-top: 0.15rem;
+    position: relative;
+    z-index: 1;
+}
+
+.timelineDotDeadline {
+    background: rgba(245,158,11,0.2);
+    border-color: #fbbf24;
+}
+
+.timelineContent { flex: 1; min-width: 0; }
+
+.timelineDate {
+    font-size: 0.8rem;
+    color: var(--text-secondary, #9ca3af);
+    font-weight: 500;
+    white-space: nowrap;
+    margin-bottom: 0.2rem;
+}
+
+.timelineEvent {
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--foreground, #ededed);
+    margin: 0;
+}
+
+.sourceTag {
+    display: inline-flex;
+    align-items: center;
+    margin-top: 0.25rem;
+    font-size: 0.7rem;
+    padding: 0.1rem 0.4rem;
+    border-radius: 4px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.sourcePrimary {
+    background: rgba(34,197,94,0.1);
+    color: #4ade80;
+    border: 1px solid rgba(34,197,94,0.2);
+}
+
+.sourceSecondary {
+    background: rgba(156,163,175,0.1);
+    color: #9ca3af;
+    border: 1px solid rgba(156,163,175,0.2);
+}
+
+/* ─── Licensed Issuers ───────────────────────────────────────────────────── */
+.issuerList {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.issuerItem {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(0,0,0,0.2);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 0.5rem;
+    padding: 0.75rem 1rem;
+    font-size: 0.875rem;
+}
+
+.issuerName {
+    font-weight: 600;
+}
+
+.issuerDate {
+    font-size: 0.8rem;
+    color: var(--text-secondary, #9ca3af);
+}
+
+/* ─── Sources ─────────────────────────────────────────────────────────────── */
+.sourcesList {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sourcesItem {
+    font-size: 0.875rem;
+}
+
+.sourceLink {
+    color: #60a5fa;
+    text-decoration: none;
+    word-break: break-all;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+}
+
+.sourceLink:hover {
+    text-decoration: underline;
+}
+
+/* ─── Aligned Stablecoins ──────────────────────────────────────────────── */
+.stablecoinLinks {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.stablecoinPill {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.875rem 1rem;
+    background: rgba(0,0,0,0.2);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 0.75rem;
+    text-decoration: none;
+    color: inherit;
+    font-size: 0.875rem;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.stablecoinPill:hover {
+    border-color: rgba(99,102,241,0.4);
+    background: rgba(99,102,241,0.06);
+}
+
+.stablecoinCta {
+    font-size: 0.75rem;
+    color: #60a5fa;
+}
+
+/* ─── Empty State ─────────────────────────────────────────────────────────── */
+.emptyState {
+    color: var(--text-secondary, #9ca3af);
+    font-style: italic;
+    font-size: 0.875rem;
+}
+
+/* ─── Mobile ─────────────────────────────────────────────────────────────── */
+@media (max-width: 640px) {
+    .pageContainer { padding: 1rem 0.75rem; }
+    .heroTitle { font-size: 1.5rem; }
+    .flagEmoji { font-size: 2rem; }
+}

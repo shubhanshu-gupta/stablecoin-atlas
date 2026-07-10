@@ -1,6 +1,8 @@
 import React from 'react';
+import Link from 'next/link';
 import styles from './entity.module.css';
 import { Stablecoin } from '@/lib/types';
+import { JURISDICTION_SLUG_MAP } from '@/lib/data';
 
 export default function RegulatoryAlignment({ stablecoin }: { stablecoin: Stablecoin }) {
     if (!stablecoin.regulatory_alignments || stablecoin.regulatory_alignments.length === 0) {
@@ -20,9 +22,11 @@ export default function RegulatoryAlignment({ stablecoin }: { stablecoin: Stable
                 {stablecoin.regulatory_alignments.map((reg, index) => (
                     <div key={index} className={styles.regCard}>
                         <div className={styles.regCardHeader}>
-                            <div className={styles.jurisdictionName}>
-                                {reg.jurisdiction_id.toUpperCase()}
-                            </div>
+                            <Link href={`/regulations/${JURISDICTION_SLUG_MAP[reg.jurisdiction_id] || reg.jurisdiction_id}`} className={styles.jurisdictionLink}>
+                                <div className={styles.jurisdictionName}>
+                                    {reg.jurisdiction_id.toUpperCase()} <span aria-hidden="true" style={{ fontSize: '0.75rem', opacity: 0.6 }}>&rarr;</span>
+                                </div>
+                            </Link>
                             <span className={`${styles.statusBadge} ${reg.status === 'Aligned' ? styles.statusAligned : styles.statusUnknown}`}>
                                 {reg.status}
                             </span>

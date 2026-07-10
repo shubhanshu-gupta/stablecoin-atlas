@@ -2,6 +2,7 @@ import Link from "next/link";
 import styles from "./page.module.css";
 import { StablecoinDashboard } from "../components/dashboard/StablecoinDashboard";
 import { InlineSubscribe } from "../components/NewsletterWidget";
+import { RegulatoryPulse } from "../components/dashboard/RegulatoryPulse";
 
 export default function Home() {
   return (
@@ -46,6 +47,9 @@ export default function Home() {
 
         {/* Dashboard Section */}
         <StablecoinDashboard />
+
+        {/* Regulatory Pulse Section */}
+        <RegulatoryPulse />
 
         {/* Newsletter Inline Widget */}
         <div style={{ maxWidth: "800px", margin: "4rem auto 0", width: "100%", padding: "0 1rem" }}>

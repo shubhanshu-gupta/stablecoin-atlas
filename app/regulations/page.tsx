@@ -1,0 +1,57 @@
+import React from 'react';
+import { Metadata } from 'next';
+import RegulationsClient from './RegulationsClient';
+import { REGULATORY_FRAMEWORKS } from '@/lib/data';
+
+const BASE_URL = 'https://stablecoinatlas.app';
+
+export const metadata: Metadata = {
+    title: 'Stablecoin Regulatory Tracker: Global Framework Status | Stablecoin Atlas',
+    description: 'Track stablecoin regulation across 7 jurisdictions — EU (MiCA), US (GENIUS Act), Singapore (MAS), Hong Kong (HKMA), Japan (FSA), UK (FCA), UAE (CBUAE/VARA). Status, requirements, and source links.',
+    keywords: ['stablecoin regulation by country', 'GENIUS Act vs MiCA', 'MAS stablecoin framework requirements', 'HKMA stablecoin license', 'stablecoin regulatory tracker', 'MiCA regulation', 'FCA stablecoin'],
+    alternates: { canonical: `${BASE_URL}/regulations` },
+    openGraph: {
+        title: 'Stablecoin Regulatory Tracker | Stablecoin Atlas',
+        description: 'Track stablecoin regulation across 7 jurisdictions with primary-source links. EU, US, Singapore, Hong Kong, Japan, UK, UAE.',
+        type: 'website',
+        url: `${BASE_URL}/regulations`,
+    },
+};
+
+export default function RegulationsPage() {
+    // JSON-LD: Dataset
+    const datasetJsonLd = {
+        '@context': 'https://schema.org',
+        '@type': 'Dataset',
+        name: 'Stablecoin Regulatory Tracker',
+        description: 'Status, requirements, milestones, and primary-source documentation for stablecoin regulatory frameworks across 7 jurisdictions.',
+        url: `${BASE_URL}/regulations`,
+        keywords: ['stablecoin', 'regulation', 'MiCA', 'GENIUS Act', 'MAS', 'HKMA', 'FCA', 'CBUAE', 'FSA'],
+        creator: { '@type': 'Organization', name: 'Stablecoin Atlas' },
+        dateModified: new Date().toISOString().split('T')[0],
+        hasPart: REGULATORY_FRAMEWORKS.map(f => ({
+            '@type': 'CreativeWork',
+            name: f.framework_name,
+            description: f.scope_summary,
+            url: `${BASE_URL}/regulations/${f.jurisdiction_slug}`,
+        })),
+    };
+
+    // JSON-LD: BreadcrumbList
+    const breadcrumbJsonLd = {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: BASE_URL },
+            { '@type': 'ListItem', position: 2, name: 'Regulatory Tracker', item: `${BASE_URL}/regulations` },
+        ],
+    };
+
+    return (
+        <main>
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(datasetJsonLd) }} />
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
+            <RegulationsClient frameworks={REGULATORY_FRAMEWORKS} />
+        </main>
+    );
+}

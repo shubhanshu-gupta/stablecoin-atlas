@@ -5,6 +5,7 @@ import Link from 'next/link';
 import styles from './Navbar.module.css';
 
 const NAV_LINKS = [
+    { href: '/regulations', label: 'Regulations' },
     { href: '/learning', label: 'Learning' },
     { href: '/latest', label: 'Latest' },
     { href: '/careers', label: 'Careers' },

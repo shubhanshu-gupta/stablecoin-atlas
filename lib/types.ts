@@ -96,3 +96,48 @@ export type Corridor = {
     target_jurisdiction_id: string;
     description: string; // e.g., 'Singapore to UK'
 };
+
+export interface RegulatoryMilestone {
+    date: string;
+    event: string;
+    source_url: string;
+    source_type: 'primary' | 'secondary';
+}
+
+export interface RegulatoryDeadline {
+    date: string;
+    event: string;
+    source_url: string;
+}
+
+export interface LicensedIssuer {
+    name: string;
+    entity_page_slug: string | null;
+    license_date: string | null;
+    source_url: string;
+    note?: string;
+}
+
+export interface RegulatoryFrameworkRequirements {
+    reserves: string;
+    redemption: string;
+    capital: string;
+    attestation: string;
+    licensing: string;
+}
+
+export interface RegulatoryFramework {
+    jurisdiction_slug: string;
+    jurisdiction_name: string;
+    framework_name: string;
+    regulators: string[];
+    status: 'proposed' | 'passed' | 'in_force_transitional' | 'enforced';
+    status_note: string;
+    scope_summary: string;
+    requirements: RegulatoryFrameworkRequirements;
+    milestones: RegulatoryMilestone[];
+    upcoming_deadlines: RegulatoryDeadline[];
+    licensed_issuers: LicensedIssuer[];
+    sources: string[];
+    next_review_at: string;
+}

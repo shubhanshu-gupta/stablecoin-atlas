@@ -1,11 +1,37 @@
-import { Company, Jurisdiction, Regulator, Stablecoin, Corridor } from './types';
+import { Company, Jurisdiction, Regulator, Stablecoin, Corridor, RegulatoryFramework } from './types';
+import seedData from '../seed-data.json';
 
 export const JURISDICTIONS: Jurisdiction[] = [
     { id: 'sg', country_or_region: 'Singapore', flag_emoji: '🇸🇬' },
     { id: 'uk', country_or_region: 'United Kingdom', flag_emoji: '🇬🇧' },
     { id: 'us', country_or_region: 'United States', flag_emoji: '🇺🇸' },
     { id: 'eu', country_or_region: 'European Union', flag_emoji: '🇪🇺' },
+    { id: 'hk', country_or_region: 'Hong Kong', flag_emoji: '🇭🇰' },
+    { id: 'jp', country_or_region: 'Japan', flag_emoji: '🇯🇵' },
+    { id: 'uae', country_or_region: 'United Arab Emirates', flag_emoji: '🇦🇪' },
 ];
+
+export const JURISDICTION_SLUG_MAP: Record<string, string> = {
+    sg: 'singapore',
+    hk: 'hong-kong',
+    jp: 'japan',
+    uae: 'uae',
+    eu: 'european-union',
+    uk: 'united-kingdom',
+    us: 'united-states',
+};
+
+export const JURISDICTION_ID_MAP: Record<string, string> = {
+    'singapore': 'sg',
+    'hong-kong': 'hk',
+    'japan': 'jp',
+    'uae': 'uae',
+    'european-union': 'eu',
+    'united-kingdom': 'uk',
+    'united-states': 'us',
+};
+
+export const REGULATORY_FRAMEWORKS: RegulatoryFramework[] = seedData.frameworks as RegulatoryFramework[];
 
 export const REGULATORS: Regulator[] = [
     { id: 'mas', name: 'Monetary Authority of Singapore', jurisdiction_id: 'sg', website_url: 'https://www.mas.gov.sg' },
