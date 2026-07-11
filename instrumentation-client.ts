@@ -26,6 +26,11 @@ Sentry.init({
   // Enable sending user PII (Personally Identifiable Information)
   // https://docs.sentry.io/platforms/javascript/guides/nextjs/configuration/options/#sendDefaultPii
   sendDefaultPii: true,
+
+  // Browser extensions (ad blockers, coupon/AI assistant tools, etc.) commonly
+  // hook link clicks and try to serialize the raw DOM node, which carries
+  // React's internal fiber reference and is circular by design. Not an app bug.
+  ignoreErrors: ['Converting circular structure to JSON'],
 });
 
 export const onRouterTransitionStart = Sentry.captureRouterTransitionStart;
