@@ -3,42 +3,43 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { Metadata } from 'next';
 import { REGULATORY_FRAMEWORKS, STABLECOINS, JURISDICTION_ID_MAP } from '@/lib/data';
-import { RegulatoryFramework } from '@/lib/types';
+import { SourceType } from '@/lib/types';
+import {
+    STATUS_LABELS,
+    STATUS_CLASS_KEYS,
+    STALE_THRESHOLD_DAYS,
+    flagFor,
+    isStale,
+    sourceHost,
+} from '@/lib/regulations';
+import RelatedNews from '@/components/stablecoin/RelatedNews';
 import styles from './detail.module.css';
 
 const BASE_URL = 'https://stablecoinatlas.app';
-const STALE_THRESHOLD_DAYS = 90;
 
-const FLAG_MAP: Record<string, string> = {
-    'singapore': '🇸🇬',
-    'hong-kong': '🇭🇰',
-    'japan': '🇯🇵',
-    'uae': '🇦🇪',
-    'european-union': '🇪🇺',
-    'united-kingdom': '🇬🇧',
-    'united-states': '🇺🇸',
-};
+// Staleness depends on today's date, so re-render daily rather than freezing it at build time.
+export const revalidate = 86400;
 
-function daysSince(dateStr: string): number {
-    return Math.floor((Date.now() - new Date(dateStr).getTime()) / 86400000);
-}
+const REQUIREMENT_ROWS = [
+    { key: 'reserves', label: 'Reserves' },
+    { key: 'redemption', label: 'Redemption' },
+    { key: 'capital', label: 'Capital' },
+    { key: 'attestation', label: 'Attestation' },
+    { key: 'licensing', label: 'Licensing' },
+] as const;
 
-function getStatusLabel(status: RegulatoryFramework['status']): string {
-    switch (status) {
-        case 'enforced': return 'Enforced';
-        case 'in_force_transitional': return 'In Force – Transitional';
-        case 'passed': return 'Passed';
-        case 'proposed': return 'Proposed';
-    }
-}
-
-function getStatusClass(status: RegulatoryFramework['status']): string {
-    switch (status) {
-        case 'enforced': return styles.statusEnforced;
-        case 'in_force_transitional': return styles.statusTransitional;
-        case 'passed': return styles.statusPassed;
-        case 'proposed': return styles.statusProposed;
-    }
+function SourceTag({ url, type }: { url: string; type: SourceType }) {
+    return (
+        <a
+            href={url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`${styles.sourceTag} ${type === 'primary' ? styles.sourcePrimary : styles.sourceSecondary}`}
+            title={url}
+        >
+            {type} source ↗
+        </a>
+    );
 }
 
 export async function generateStaticParams() {
@@ -76,15 +77,14 @@ export default async function JurisdictionDetailPage({ params }: { params: Promi
     if (!framework) notFound();
 
     const canonicalUrl = `${BASE_URL}/regulations/${slug}`;
-    const isStale = daysSince(framework.next_review_at) > STALE_THRESHOLD_DAYS;
+    const stale = isStale(framework);
     const jurisdictionId = JURISDICTION_ID_MAP[slug];
 
-    // Find stablecoins that are aligned with this jurisdiction
+    // Stablecoins on the Atlas whose regulatory alignment covers this jurisdiction
     const alignedStablecoins = STABLECOINS.filter(coin =>
         coin.regulatory_alignments?.some(ra => ra.jurisdiction_id === jurisdictionId)
     );
 
-    // JSON-LD: Article
     const articleJsonLd = {
         '@context': 'https://schema.org',
         '@type': 'Article',
@@ -93,10 +93,9 @@ export default async function JurisdictionDetailPage({ params }: { params: Promi
         url: canonicalUrl,
         author: { '@type': 'Organization', name: 'Stablecoin Atlas' },
         publisher: { '@type': 'Organization', name: 'Stablecoin Atlas', url: BASE_URL },
-        dateModified: framework.next_review_at,
+        dateModified: framework.last_verified_at,
     };
 
-    // JSON-LD: FAQ (requirements as FAQ)
     const faqJsonLd = {
         '@context': 'https://schema.org',
         '@type': 'FAQPage',
@@ -107,7 +106,6 @@ export default async function JurisdictionDetailPage({ params }: { params: Promi
         ],
     };
 
-    // JSON-LD: Breadcrumb
     const breadcrumbJsonLd = {
         '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',
@@ -118,9 +116,11 @@ export default async function JurisdictionDetailPage({ params }: { params: Promi
         ],
     };
 
-    const allMilestones = [
-        ...framework.milestones.map(m => ({ ...m, isDeadline: false })),
-        ...framework.upcoming_deadlines.map(d => ({ ...d, source_type: 'secondary' as const, isDeadline: true })),
+    // Deadlines stay in the timeline after they pass, but stop being labelled "Upcoming".
+    const today = new Date().toISOString().slice(0, 10);
+    const timeline = [
+        ...framework.milestones.map(m => ({ ...m, isUpcoming: false, isPastDeadline: false })),
+        ...framework.upcoming_deadlines.map(d => ({ ...d, isUpcoming: d.date >= today, isPastDeadline: d.date < today })),
     ].sort((a, b) => a.date.localeCompare(b.date));
 
     return (
@@ -129,21 +129,18 @@ export default async function JurisdictionDetailPage({ params }: { params: Promi
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
 
-            {/* Staleness Banner */}
-            {isStale && (
+            {stale && (
                 <div className={styles.stalenessBanner} role="alert">
                     <span aria-hidden="true">⚠️</span>
-                    This page is due for review. Data may not reflect the latest developments. Last verified: {framework.next_review_at}.
+                    This page is due for review. It was last verified on {framework.last_verified_at}, more than {STALE_THRESHOLD_DAYS} days ago, and may not reflect the latest developments.
                 </div>
             )}
 
-            {/* Disclaimer */}
             <div className={styles.disclaimerBanner} role="note">
                 <span>⚖️</span>
                 <span><strong>Not legal advice.</strong> This page is informational only. Always verify against primary sources and consult qualified legal counsel before relying on this information.</span>
             </div>
 
-            {/* Breadcrumb */}
             <nav className={styles.breadcrumb} aria-label="Breadcrumb">
                 <Link href="/regulations" className={styles.breadcrumbLink}>Regulatory Tracker</Link>
                 <span className={styles.breadcrumbSeparator} aria-hidden="true">›</span>
@@ -153,9 +150,7 @@ export default async function JurisdictionDetailPage({ params }: { params: Promi
             {/* Hero */}
             <section className={styles.hero}>
                 <div className={styles.heroMeta}>
-                    <span className={styles.flagEmoji} aria-hidden="true">
-                        {FLAG_MAP[slug] || '🌐'}
-                    </span>
+                    <span className={styles.flagEmoji} aria-hidden="true">{flagFor(slug)}</span>
                     <div className={styles.heroText}>
                         <h1 className={styles.heroTitle}>{framework.jurisdiction_name}</h1>
                         <p className={styles.frameworkName}>{framework.framework_name}</p>
@@ -163,81 +158,92 @@ export default async function JurisdictionDetailPage({ params }: { params: Promi
                 </div>
 
                 <div className={styles.heroBadgeRow}>
-                    <span className={`${styles.statusBadge} ${getStatusClass(framework.status)}`}>
-                        {getStatusLabel(framework.status)}
+                    <span className={`${styles.statusBadge} ${styles[STATUS_CLASS_KEYS[framework.status]]}`}>
+                        {STATUS_LABELS[framework.status]}
                     </span>
-                    <span className={styles.lastVerified}>
-                        Regulator(s): {framework.regulators.join(', ')}
-                    </span>
-                    <span className={styles.lastVerified}>
-                        Next review: {framework.next_review_at}
-                    </span>
+                    <span className={styles.lastVerified}>Regulator(s): {framework.regulators.join(', ')}</span>
                 </div>
+
+                <dl className={styles.factGrid}>
+                    <div>
+                        <dt>Effective date</dt>
+                        <dd>
+                            {framework.effective_date ?? 'Not yet fixed'}
+                            {framework.effective_date_note && (
+                                <span className={styles.factNote}>{framework.effective_date_note}</span>
+                            )}
+                        </dd>
+                    </div>
+                    <div>
+                        <dt>Last verified</dt>
+                        <dd className={stale ? styles.factStale : undefined}>{framework.last_verified_at}</dd>
+                    </div>
+                    <div>
+                        <dt>Next review</dt>
+                        <dd>{framework.next_review_at}</dd>
+                    </div>
+                </dl>
 
                 <p className={styles.scopeSummary}>{framework.scope_summary}</p>
 
-                <div className={styles.statusNote}>
-                    {framework.status_note}
-                </div>
+                <div className={styles.statusNote}>{framework.status_note}</div>
             </section>
+
+            {/* Parallel regimes (e.g. UAE) */}
+            {framework.regimes && framework.regimes.length > 0 && (
+                <div className={styles.card}>
+                    <h2 className={styles.cardTitle}>🧭 Regimes in {framework.jurisdiction_name}</h2>
+                    <p className={styles.cardIntro}>
+                        {framework.jurisdiction_name} runs {framework.regimes.length} parallel stablecoin regimes. Which one applies depends on where and how a token is issued.
+                    </p>
+                    <div className={styles.regimeGrid}>
+                        {framework.regimes.map(r => (
+                            <div key={r.name} className={styles.regimeCard}>
+                                <div className={styles.regimeName}>{r.name}</div>
+                                <div className={styles.regimeRegulator}>{r.regulator}</div>
+                                <p className={styles.regimeScope}>{r.scope}</p>
+                                <SourceTag url={r.source_url} type={r.source_type} />
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            )}
 
             {/* Requirements + Timeline */}
             <div className={styles.twoCol}>
-                {/* Requirements Table */}
                 <div className={styles.card}>
-                    <h2 className={styles.cardTitle}>
-                        📋 Key Requirements
-                    </h2>
+                    <h2 className={styles.cardTitle}>📋 Key Requirements</h2>
                     <table className={styles.reqTable} aria-label="Regulatory requirements">
                         <tbody>
-                            <tr>
-                                <th scope="row">Reserves</th>
-                                <td>{framework.requirements.reserves}</td>
-                            </tr>
-                            <tr>
-                                <th scope="row">Redemption</th>
-                                <td>{framework.requirements.redemption}</td>
-                            </tr>
-                            <tr>
-                                <th scope="row">Capital</th>
-                                <td>{framework.requirements.capital}</td>
-                            </tr>
-                            <tr>
-                                <th scope="row">Attestation</th>
-                                <td>{framework.requirements.attestation}</td>
-                            </tr>
-                            <tr>
-                                <th scope="row">Licensing</th>
-                                <td>{framework.requirements.licensing}</td>
-                            </tr>
+                            {REQUIREMENT_ROWS.map(row => (
+                                <tr key={row.key}>
+                                    <th scope="row">{row.label}</th>
+                                    <td>{framework.requirements[row.key]}</td>
+                                </tr>
+                            ))}
                         </tbody>
                     </table>
+                    <div className={styles.reqSource}>
+                        Source for requirements: <SourceTag url={framework.requirements_source.url} type={framework.requirements_source.source_type} />
+                        <span className={styles.reqSourceHost}>{sourceHost(framework.requirements_source.url)}</span>
+                    </div>
                 </div>
 
-                {/* Timeline */}
                 <div className={styles.card}>
-                    <h2 className={styles.cardTitle}>
-                        📅 Timeline & Upcoming Deadlines
-                    </h2>
-                    {allMilestones.length > 0 ? (
+                    <h2 className={styles.cardTitle}>📅 Timeline & Upcoming Deadlines</h2>
+                    {timeline.length > 0 ? (
                         <ul className={styles.timeline} aria-label="Regulatory timeline">
-                            {allMilestones.map((item, i) => (
+                            {timeline.map((item, i) => (
                                 <li key={i} className={styles.timelineItem}>
-                                    <div className={`${styles.timelineDot} ${item.isDeadline ? styles.timelineDotDeadline : ''}`} aria-hidden="true" />
+                                    <div className={`${styles.timelineDot} ${item.isUpcoming ? styles.timelineDotDeadline : ''}`} aria-hidden="true" />
                                     <div className={styles.timelineContent}>
-                                        <div className={styles.timelineDate}>{item.date}{item.isDeadline ? ' ⏳' : ''}</div>
+                                        <div className={styles.timelineDate}>
+                                            {item.date}
+                                            {item.isUpcoming && ' · Upcoming'}
+                                            {item.isPastDeadline && ' · Deadline passed'}
+                                        </div>
                                         <p className={styles.timelineEvent}>{item.event}</p>
-                                        {'source_type' in item && (
-                                            <a
-                                                href={item.source_url}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                className={`${styles.sourceTag} ${item.source_type === 'primary' ? styles.sourcePrimary : styles.sourceSecondary}`}
-                                                aria-label={`Source: ${item.source_type}`}
-                                            >
-                                                {item.source_type}
-                                            </a>
-                                        )}
+                                        <SourceTag url={item.source_url} type={item.source_type} />
                                     </div>
                                 </li>
                             ))}
@@ -250,7 +256,6 @@ export default async function JurisdictionDetailPage({ params }: { params: Promi
 
             {/* Licensed Issuers + Aligned Stablecoins */}
             <div className={styles.twoCol}>
-                {/* Licensed Issuers */}
                 <div className={styles.card}>
                     <h2 className={styles.cardTitle}>🏛️ Licensed / Approved Issuers</h2>
                     {framework.licensed_issuers.length > 0 ? (
@@ -259,17 +264,15 @@ export default async function JurisdictionDetailPage({ params }: { params: Promi
                                 <div key={i} className={styles.issuerItem}>
                                     <div>
                                         {issuer.entity_page_slug ? (
-                                            <Link href={`/stablecoins/${issuer.entity_page_slug}`} className={styles.issuerName} style={{ color: '#60a5fa', textDecoration: 'none' }}>
+                                            <Link href={`/stablecoins/${issuer.entity_page_slug}`} className={`${styles.issuerName} ${styles.issuerLink}`}>
                                                 {issuer.name} →
                                             </Link>
                                         ) : (
                                             <span className={styles.issuerName}>{issuer.name}</span>
                                         )}
-                                        {issuer.note && (
-                                            <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginTop: '0.2rem' }}>{issuer.note}</div>
-                                        )}
+                                        {issuer.note && <div className={styles.issuerNote}>{issuer.note}</div>}
                                     </div>
-                                    <a href={issuer.source_url} target="_blank" rel="noopener noreferrer" className={styles.issuerDate} aria-label="Source">
+                                    <a href={issuer.source_url} target="_blank" rel="noopener noreferrer" className={styles.issuerDate} aria-label={`Source for ${issuer.name}`}>
                                         {issuer.license_date || 'View source'} ↗
                                     </a>
                                 </div>
@@ -280,7 +283,6 @@ export default async function JurisdictionDetailPage({ params }: { params: Promi
                     )}
                 </div>
 
-                {/* Aligned Stablecoins from Atlas */}
                 <div className={styles.card}>
                     <h2 className={styles.cardTitle}>🪙 Aligned Stablecoins on Atlas</h2>
                     {alignedStablecoins.length > 0 ? (
@@ -301,22 +303,37 @@ export default async function JurisdictionDetailPage({ params }: { params: Promi
                 </div>
             </div>
 
-            {/* Primary Sources */}
+            {/* Sources */}
             <div className={styles.card}>
-                <h2 className={styles.cardTitle}>📚 Primary & Secondary Sources</h2>
+                <h2 className={styles.cardTitle}>📚 Sources</h2>
+                <p className={styles.cardIntro}>
+                    <span className={`${styles.sourceTag} ${styles.sourcePrimary}`}>primary</span> regulator, legislature or government
+                    {' · '}
+                    <span className={`${styles.sourceTag} ${styles.sourceSecondary}`}>secondary</span> law firm, press or research
+                </p>
                 <ul className={styles.sourcesList}>
-                    {framework.sources.map((src, i) => (
-                        <li key={i} className={styles.sourcesItem}>
-                            <a href={src} target="_blank" rel="noopener noreferrer" className={styles.sourceLink}>
-                                <span aria-hidden="true">↗</span>
-                                {src}
-                            </a>
-                        </li>
-                    ))}
+                    {[...framework.sources]
+                        .sort((a, b) => (a.source_type === b.source_type ? 0 : a.source_type === 'primary' ? -1 : 1))
+                        .map(src => (
+                            <li key={src.url} className={styles.sourcesItem}>
+                                <span className={`${styles.sourceTag} ${src.source_type === 'primary' ? styles.sourcePrimary : styles.sourceSecondary}`}>
+                                    {src.source_type}
+                                </span>
+                                <a href={src.url} target="_blank" rel="noopener noreferrer" className={styles.sourceLink}>
+                                    {src.url} ↗
+                                </a>
+                            </li>
+                        ))}
                 </ul>
             </div>
 
-            {/* Back link */}
+            {/* Related Latest items (hidden when nothing matches) */}
+            <RelatedNews
+                terms={framework.news_keywords}
+                title={`Latest on ${framework.jurisdiction_name}`}
+                showLatestLink
+            />
+
             <div style={{ paddingTop: '0.5rem' }}>
                 <Link href="/regulations" style={{ color: '#60a5fa', textDecoration: 'none', fontSize: '0.875rem', display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
                     ← Back to Regulatory Tracker

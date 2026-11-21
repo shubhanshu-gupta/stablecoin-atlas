@@ -352,6 +352,146 @@
 
 .sourcesItem {
     font-size: 0.875rem;
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+}
+
+.sourcesItem .sourceTag {
+    margin-top: 0;
+    flex-shrink: 0;
+    min-width: 5.5rem;
+    justify-content: center;
+}
+
+/* ─── Hero facts ─────────────────────────────────────────────────────────── */
+.factGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: 0.75rem;
+    margin: 1.25rem 0 0;
+}
+
+.factGrid > div {
+    background: rgba(0,0,0,0.2);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 0.5rem;
+    padding: 0.75rem 1rem;
+}
+
+.factGrid dt {
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-secondary, #9ca3af);
+    margin-bottom: 0.25rem;
+}
+
+.factGrid dd {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--foreground, #ededed);
+    margin: 0;
+}
+
+.factNote {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: var(--text-secondary, #9ca3af);
+    margin-top: 0.2rem;
+    line-height: 1.4;
+}
+
+.factGrid dd.factStale {
+    color: #fbbf24;
+}
+
+.cardIntro {
+    font-size: 0.85rem;
+    color: var(--text-secondary, #9ca3af);
+    margin: -0.25rem 0 1rem;
+    line-height: 1.5;
+}
+
+.cardIntro .sourceTag {
+    margin-top: 0;
+}
+
+/* ─── Regimes ────────────────────────────────────────────────────────────── */
+.regimeGrid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+    .regimeGrid { grid-template-columns: repeat(3, 1fr); }
+}
+
+.regimeCard {
+    background: rgba(0,0,0,0.2);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 0.75rem;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.regimeName {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #fff;
+}
+
+.regimeRegulator {
+    font-size: 0.75rem;
+    color: var(--secondary, #06b6d4);
+    margin-top: 0.2rem;
+}
+
+.regimeScope {
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: var(--text-secondary, #9ca3af);
+    margin: 0.6rem 0 0.25rem;
+    flex: 1;
+}
+
+/* ─── Requirements source ────────────────────────────────────────────────── */
+.reqSource {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    font-size: 0.8rem;
+    color: var(--text-secondary, #9ca3af);
+}
+
+.reqSource .sourceTag {
+    margin-top: 0;
+}
+
+.reqSourceHost {
+    font-size: 0.75rem;
+    opacity: 0.8;
+}
+
+/* ─── Issuers ─────────────────────────────────────────────────────────────── */
+.issuerLink {
+    color: #60a5fa;
+    text-decoration: none;
+}
+
+.issuerNote {
+    font-size: 0.8rem;
+    color: var(--text-secondary, #9ca3af);
+    margin-top: 0.2rem;
 }
 
 .sourceLink {

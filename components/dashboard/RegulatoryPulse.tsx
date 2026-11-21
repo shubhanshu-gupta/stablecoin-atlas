@@ -1,17 +1,8 @@
 import React from 'react';
 import Link from 'next/link';
 import { REGULATORY_FRAMEWORKS } from '@/lib/data';
+import { FLAG_MAP } from '@/lib/regulations';
 import styles from './regulatory-pulse.module.css';
-
-const FLAG_MAP: Record<string, string> = {
-    'singapore': '🇸🇬',
-    'hong-kong': '🇭🇰',
-    'japan': '🇯🇵',
-    'uae': '🇦🇪',
-    'european-union': '🇪🇺',
-    'united-kingdom': '🇬🇧',
-    'united-states': '🇺🇸',
-};
 
 function getStatusLabel(status: string): string {
     switch (status) {

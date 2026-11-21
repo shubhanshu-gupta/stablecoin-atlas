@@ -97,17 +97,35 @@ export type Corridor = {
     description: string; // e.g., 'Singapore to UK'
 };
 
+/** primary = regulator / legislature / government; secondary = law firm, press, research. */
+export type SourceType = 'primary' | 'secondary';
+
+export interface RegulatorySource {
+    url: string;
+    source_type: SourceType;
+}
+
 export interface RegulatoryMilestone {
     date: string;
     event: string;
     source_url: string;
-    source_type: 'primary' | 'secondary';
+    source_type: SourceType;
 }
 
 export interface RegulatoryDeadline {
     date: string;
     event: string;
     source_url: string;
+    source_type: SourceType;
+}
+
+/** A parallel sub-regime within one jurisdiction (e.g. UAE: CBUAE / VARA / ADGM). */
+export interface RegulatoryRegime {
+    name: string;
+    regulator: string;
+    scope: string;
+    source_url: string;
+    source_type: SourceType;
 }
 
 export interface LicensedIssuer {
@@ -133,11 +151,22 @@ export interface RegulatoryFramework {
     regulators: string[];
     status: 'proposed' | 'passed' | 'in_force_transitional' | 'enforced';
     status_note: string;
+    /** Date the framework took (or takes) effect; null when not yet fixed. */
+    effective_date: string | null;
+    effective_date_note?: string;
     scope_summary: string;
     requirements: RegulatoryFrameworkRequirements;
+    /** Source backing the requirements table. */
+    requirements_source: RegulatorySource;
+    regimes?: RegulatoryRegime[];
     milestones: RegulatoryMilestone[];
     upcoming_deadlines: RegulatoryDeadline[];
     licensed_issuers: LicensedIssuer[];
-    sources: string[];
+    sources: RegulatorySource[];
+    /** Terms used to match Latest news items to this jurisdiction. */
+    news_keywords: string[];
+    /** When an editor last checked this record against its sources. Drives staleness. */
+    last_verified_at: string;
+    /** When the next scheduled review is due. */
     next_review_at: string;
 }

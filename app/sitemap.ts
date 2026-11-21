@@ -83,7 +83,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         // Regulatory tracker jurisdiction detail pages
         ...REGULATORY_FRAMEWORKS.map((f) => ({
             url: `${baseUrl}/regulations/${f.jurisdiction_slug}`,
-            lastModified: new Date(f.next_review_at),
+            lastModified: new Date(f.last_verified_at),
             changeFrequency: 'weekly' as const,
             priority: 0.85,
         })),

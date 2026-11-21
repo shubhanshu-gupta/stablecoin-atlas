@@ -2,8 +2,12 @@ import React from 'react';
 import { Metadata } from 'next';
 import RegulationsClient from './RegulationsClient';
 import { REGULATORY_FRAMEWORKS } from '@/lib/data';
+import { isStale, latestVerification } from '@/lib/regulations';
 
 const BASE_URL = 'https://stablecoinatlas.app';
+
+// Staleness depends on today's date, so re-render daily rather than freezing it at build time.
+export const revalidate = 86400;
 
 export const metadata: Metadata = {
     title: 'Stablecoin Regulatory Tracker: Global Framework Status | Stablecoin Atlas',
@@ -28,7 +32,7 @@ export default function RegulationsPage() {
         url: `${BASE_URL}/regulations`,
         keywords: ['stablecoin', 'regulation', 'MiCA', 'GENIUS Act', 'MAS', 'HKMA', 'FCA', 'CBUAE', 'FSA'],
         creator: { '@type': 'Organization', name: 'Stablecoin Atlas' },
-        dateModified: new Date().toISOString().split('T')[0],
+        dateModified: latestVerification(REGULATORY_FRAMEWORKS),
         hasPart: REGULATORY_FRAMEWORKS.map(f => ({
             '@type': 'CreativeWork',
             name: f.framework_name,
@@ -51,7 +55,10 @@ export default function RegulationsPage() {
         <main>
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(datasetJsonLd) }} />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
-            <RegulationsClient frameworks={REGULATORY_FRAMEWORKS} />
+            <RegulationsClient
+                frameworks={REGULATORY_FRAMEWORKS}
+                staleSlugs={REGULATORY_FRAMEWORKS.filter(f => isStale(f)).map(f => f.jurisdiction_slug)}
+            />
         </main>
     );
 }

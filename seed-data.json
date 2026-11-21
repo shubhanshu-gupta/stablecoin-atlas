@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "last_verified_at": "2026-07-08",
   "disclaimer": "Informational only. Not legal advice. Verify against primary sources before relying.",
   "frameworks": [
@@ -7,9 +7,13 @@
       "jurisdiction_slug": "singapore",
       "jurisdiction_name": "Singapore",
       "framework_name": "MAS Stablecoin Regulatory Framework (SCS)",
-      "regulators": ["Monetary Authority of Singapore (MAS)"],
+      "regulators": [
+        "Monetary Authority of Singapore (MAS)"
+      ],
       "status": "passed",
       "status_note": "Framework finalised Aug 2023; MAS drafting dedicated legislation in 2026, expected in effect mid-2026. Until then, 'MAS-regulated stablecoin' label applies to compliant SCS issuers.",
+      "effective_date": null,
+      "effective_date_note": "Framework finalised 15 Aug 2023; dedicated legislation pending",
       "scope_summary": "Single-currency stablecoins (SCS) issued in Singapore, pegged to SGD or a G10 currency.",
       "requirements": {
         "reserves": "100% reserves in peg currency: cash, cash equivalents, or government debt with residual maturity of 3 months or less; segregated reserve accounts",
@@ -18,29 +22,70 @@
         "attestation": "Monthly independent attestations (published) plus annual audits",
         "licensing": "Only compliant issuers may market tokens as 'MAS-regulated stablecoins'"
       },
+      "requirements_source": {
+        "url": "https://www.mas.gov.sg/news/media-releases/2023/mas-finalises-stablecoin-regulatory-framework",
+        "source_type": "primary"
+      },
       "milestones": [
-        {"date": "2023-08-15", "event": "MAS finalises stablecoin regulatory framework", "source_url": "https://www.mas.gov.sg/news/media-releases/2023/mas-finalises-stablecoin-regulatory-framework", "source_type": "primary"},
-        {"date": "2025-11", "event": "MAS announces at Singapore FinTech Festival it will draft stablecoin legislation in 2026", "source_url": "https://wcr.legal/singapore-crypto-regulation-mas-framework/", "source_type": "secondary"}
+        {
+          "date": "2023-08-15",
+          "event": "MAS finalises stablecoin regulatory framework",
+          "source_url": "https://www.mas.gov.sg/news/media-releases/2023/mas-finalises-stablecoin-regulatory-framework",
+          "source_type": "primary"
+        },
+        {
+          "date": "2025-11",
+          "event": "MAS announces at Singapore FinTech Festival it will draft stablecoin legislation in 2026",
+          "source_url": "https://wcr.legal/singapore-crypto-regulation-mas-framework/",
+          "source_type": "secondary"
+        }
       ],
       "upcoming_deadlines": [
-        {"date": "2026-12-31", "event": "Stablecoin legislation expected to take effect (mid-to-late 2026, date not yet fixed)", "source_url": "https://wcr.legal/singapore-crypto-regulation-mas-framework/"}
+        {
+          "date": "2026-12-31",
+          "event": "Stablecoin legislation expected to take effect (mid-to-late 2026, date not yet fixed)",
+          "source_url": "https://wcr.legal/singapore-crypto-regulation-mas-framework/",
+          "source_type": "secondary"
+        }
       ],
       "licensed_issuers": [
-        {"name": "StraitsX (XSGD/XUSD)", "entity_page_slug": "xsgd", "license_date": null, "note": "Compliant SCS issuer under framework", "source_url": "https://www.mas.gov.sg/news/media-releases/2023/mas-finalises-stablecoin-regulatory-framework"}
+        {
+          "name": "StraitsX (XSGD/XUSD)",
+          "entity_page_slug": "xsgd",
+          "license_date": null,
+          "note": "Compliant SCS issuer under framework",
+          "source_url": "https://www.mas.gov.sg/news/media-releases/2023/mas-finalises-stablecoin-regulatory-framework"
+        }
       ],
       "sources": [
-        "https://www.mas.gov.sg/news/media-releases/2023/mas-finalises-stablecoin-regulatory-framework",
-        "https://www.fintechlawblog.com/2025/09/03/the-global-stablecoin-stablecoin-regulatory-framework-in-singapore/"
+        {
+          "url": "https://www.mas.gov.sg/news/media-releases/2023/mas-finalises-stablecoin-regulatory-framework",
+          "source_type": "primary"
+        },
+        {
+          "url": "https://www.fintechlawblog.com/2025/09/03/the-global-stablecoin-stablecoin-regulatory-framework-in-singapore/",
+          "source_type": "secondary"
+        }
       ],
+      "news_keywords": [
+        "Singapore",
+        "MAS",
+        "Monetary Authority of Singapore",
+        "XSGD"
+      ],
+      "last_verified_at": "2026-07-08",
       "next_review_at": "2026-08-08"
     },
     {
       "jurisdiction_slug": "hong-kong",
       "jurisdiction_name": "Hong Kong",
       "framework_name": "Stablecoins Ordinance (Cap. 656)",
-      "regulators": ["Hong Kong Monetary Authority (HKMA)"],
+      "regulators": [
+        "Hong Kong Monetary Authority (HKMA)"
+      ],
       "status": "enforced",
       "status_note": "Licensing regime in effect since 1 Aug 2025. First licences granted 10 Apr 2026 to HSBC and Anchorpoint Financial (Standard Chartered / HKT / Animoca JV) from 36 applications.",
+      "effective_date": "2025-08-01",
       "scope_summary": "Issuance of fiat-referenced stablecoins (FRS) in Hong Kong, or HKD-referenced stablecoins anywhere, is a regulated activity requiring an HKMA licence.",
       "requirements": {
         "reserves": "Full backing with high-quality liquid reserve assets; segregation from issuer assets",
@@ -49,32 +94,85 @@
         "attestation": "Regular disclosure and independent attestation of reserves; AML/CFT controls emphasized",
         "licensing": "HKMA licence mandatory; public register of licensees maintained"
       },
+      "requirements_source": {
+        "url": "https://www.hkma.gov.hk/eng/key-functions/international-financial-centre/stablecoin-issuers/",
+        "source_type": "primary"
+      },
       "milestones": [
-        {"date": "2025-08-01", "event": "Stablecoins Ordinance regulatory regime takes effect", "source_url": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2025/07/20250729-4/", "source_type": "primary"},
-        {"date": "2025-09-30", "event": "First-round application deadline; 36 formal applications received", "source_url": "https://www.elliptic.co/blog/hong-kong-awards-first-stablecoin-licenses-to-hsbc-and-standard-chartered", "source_type": "secondary"},
-        {"date": "2026-04-10", "event": "HKMA grants first stablecoin issuer licences (HSBC, Anchorpoint Financial)", "source_url": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/04/20260410-4/", "source_type": "primary"}
+        {
+          "date": "2025-08-01",
+          "event": "Stablecoins Ordinance regulatory regime takes effect",
+          "source_url": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2025/07/20250729-4/",
+          "source_type": "primary"
+        },
+        {
+          "date": "2025-09-30",
+          "event": "First-round application deadline; 36 formal applications received",
+          "source_url": "https://www.elliptic.co/blog/hong-kong-awards-first-stablecoin-licenses-to-hsbc-and-standard-chartered",
+          "source_type": "secondary"
+        },
+        {
+          "date": "2026-04-10",
+          "event": "HKMA grants first stablecoin issuer licences (HSBC, Anchorpoint Financial)",
+          "source_url": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/04/20260410-4/",
+          "source_type": "primary"
+        }
       ],
       "upcoming_deadlines": [
-        {"date": "2026-12-31", "event": "HSBC HKD stablecoin launch expected H2 2026; Anchorpoint HKDAP phased rollout from Q2 2026", "source_url": "https://www.elliptic.co/blog/hong-kong-awards-first-stablecoin-licenses-to-hsbc-and-standard-chartered"}
+        {
+          "date": "2026-12-31",
+          "event": "HSBC HKD stablecoin launch expected H2 2026; Anchorpoint HKDAP phased rollout from Q2 2026",
+          "source_url": "https://www.elliptic.co/blog/hong-kong-awards-first-stablecoin-licenses-to-hsbc-and-standard-chartered",
+          "source_type": "secondary"
+        }
       ],
       "licensed_issuers": [
-        {"name": "HSBC", "entity_page_slug": null, "license_date": "2026-04-10", "source_url": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/04/20260410-4/"},
-        {"name": "Anchorpoint Financial Limited (StanChart/HKT/Animoca)", "entity_page_slug": null, "license_date": "2026-04-10", "source_url": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/04/20260410-4/"}
+        {
+          "name": "HSBC",
+          "entity_page_slug": null,
+          "license_date": "2026-04-10",
+          "source_url": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/04/20260410-4/"
+        },
+        {
+          "name": "Anchorpoint Financial Limited (StanChart/HKT/Animoca)",
+          "entity_page_slug": null,
+          "license_date": "2026-04-10",
+          "source_url": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/04/20260410-4/"
+        }
       ],
       "sources": [
-        "https://www.hkma.gov.hk/eng/key-functions/international-financial-centre/stablecoin-issuers/",
-        "https://www.hkma.gov.hk/eng/regulatory-resources/registers/register-of-licensed-stablecoin-issuers/",
-        "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/04/20260410-4/"
+        {
+          "url": "https://www.hkma.gov.hk/eng/key-functions/international-financial-centre/stablecoin-issuers/",
+          "source_type": "primary"
+        },
+        {
+          "url": "https://www.hkma.gov.hk/eng/regulatory-resources/registers/register-of-licensed-stablecoin-issuers/",
+          "source_type": "primary"
+        },
+        {
+          "url": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/04/20260410-4/",
+          "source_type": "primary"
+        }
       ],
+      "news_keywords": [
+        "Hong Kong",
+        "HKMA",
+        "Stablecoins Ordinance"
+      ],
+      "last_verified_at": "2026-07-08",
       "next_review_at": "2026-08-08"
     },
     {
       "jurisdiction_slug": "japan",
       "jurisdiction_name": "Japan",
       "framework_name": "Payment Services Act — Electronic Payment Instruments (EPI) regime",
-      "regulators": ["Financial Services Agency (FSA)"],
+      "regulators": [
+        "Financial Services Agency (FSA)"
+      ],
       "status": "enforced",
       "status_note": "EPI framework in force since June 2023. 2025 PSA Amendment (enacted 6 Jun 2025) fully implemented 13 Jun 2026: broker/intermediary category, relaxed trust-type reserve rules (up to 50% short-term JGBs), improved cross-border EPI handling.",
+      "effective_date": "2023-06-01",
+      "effective_date_note": "2025 amendment fully implemented 13 Jun 2026",
       "scope_summary": "Fiat-pegged stablecoins are 'electronic payment instruments'; issuance restricted to banks, trust companies, and licensed fund transfer service providers.",
       "requirements": {
         "reserves": "1:1 backing; trust-type issuers may hold up to 50% of backing in JGBs (≤3-month maturity) or early-cancellable term deposits since 2026 amendment",
@@ -83,30 +181,80 @@
         "attestation": "Ongoing disclosure obligations; travel-rule compliance for transfers",
         "licensing": "EPI exchange/intermediary services require registration; 2026 amendment adds lighter intermediary category"
       },
+      "requirements_source": {
+        "url": "https://globallawexperts.com/japan-payment-services-act-2026-guide/",
+        "source_type": "secondary"
+      },
       "milestones": [
-        {"date": "2023-06-01", "event": "Revised PSA creates EPI category — first major economy with dedicated stablecoin law", "source_url": "https://www.tkilaw.com/en/7053", "source_type": "secondary"},
-        {"date": "2025-06-06", "event": "2025 PSA Amendment Act enacted", "source_url": "https://globallawexperts.com/japan-payment-services-act-2026-guide/", "source_type": "secondary"},
-        {"date": "2025-08", "event": "JPYC registered as funds-transfer provider; launches Japan's first fully regulated yen-pegged stablecoin", "source_url": "https://www.cryptotimes.io/2026/04/28/japan-fsa-classifies-jpyc-under-regulated-payment-services-framework/", "source_type": "secondary"},
-        {"date": "2026-06-13", "event": "Full implementation of 2025 PSA Amendment", "source_url": "https://globallawexperts.com/japan-payment-services-act-2026-guide/", "source_type": "secondary"}
+        {
+          "date": "2023-06-01",
+          "event": "Revised PSA creates EPI category — first major economy with dedicated stablecoin law",
+          "source_url": "https://www.tkilaw.com/en/7053",
+          "source_type": "secondary"
+        },
+        {
+          "date": "2025-06-06",
+          "event": "2025 PSA Amendment Act enacted",
+          "source_url": "https://globallawexperts.com/japan-payment-services-act-2026-guide/",
+          "source_type": "secondary"
+        },
+        {
+          "date": "2025-08",
+          "event": "JPYC registered as funds-transfer provider; launches Japan's first fully regulated yen-pegged stablecoin",
+          "source_url": "https://www.cryptotimes.io/2026/04/28/japan-fsa-classifies-jpyc-under-regulated-payment-services-framework/",
+          "source_type": "secondary"
+        },
+        {
+          "date": "2026-06-13",
+          "event": "Full implementation of 2025 PSA Amendment",
+          "source_url": "https://globallawexperts.com/japan-payment-services-act-2026-guide/",
+          "source_type": "secondary"
+        }
       ],
       "upcoming_deadlines": [],
       "licensed_issuers": [
-        {"name": "JPYC Co. (JPYC)", "entity_page_slug": null, "license_date": "2025-08", "source_url": "https://www.cryptotimes.io/2026/04/28/japan-fsa-classifies-jpyc-under-regulated-payment-services-framework/"}
+        {
+          "name": "JPYC Co. (JPYC)",
+          "entity_page_slug": null,
+          "license_date": "2025-08",
+          "source_url": "https://www.cryptotimes.io/2026/04/28/japan-fsa-classifies-jpyc-under-regulated-payment-services-framework/"
+        }
       ],
       "sources": [
-        "https://www.fsa.go.jp/en/",
-        "https://globallawexperts.com/japan-payment-services-act-2026-guide/",
-        "https://www.tkilaw.com/en/7053"
+        {
+          "url": "https://www.fsa.go.jp/en/",
+          "source_type": "primary"
+        },
+        {
+          "url": "https://globallawexperts.com/japan-payment-services-act-2026-guide/",
+          "source_type": "secondary"
+        },
+        {
+          "url": "https://www.tkilaw.com/en/7053",
+          "source_type": "secondary"
+        }
       ],
+      "news_keywords": [
+        "Japan",
+        "JPYC",
+        "Financial Services Agency"
+      ],
+      "last_verified_at": "2026-07-08",
       "next_review_at": "2026-09-08"
     },
     {
       "jurisdiction_slug": "uae",
       "jurisdiction_name": "United Arab Emirates",
       "framework_name": "CBUAE Payment Token Services Regulation 2024 (+ VARA FRVA rules, ADGM FSRA regime)",
-      "regulators": ["Central Bank of the UAE (CBUAE)", "Dubai VARA", "ADGM FSRA"],
+      "regulators": [
+        "Central Bank of the UAE (CBUAE)",
+        "Dubai VARA",
+        "ADGM FSRA"
+      ],
       "status": "enforced",
       "status_note": "Three parallel regimes. CBUAE PTSR governs payment tokens UAE-wide: licenses AED-backed stablecoins, registers foreign-currency tokens; mainland retail payments only via CBUAE-approved Dirham Payment Tokens. VARA regulates FRVAs in onshore Dubai. ADGM's updated stablecoin regime effective 1 Jan 2026.",
+      "effective_date": null,
+      "effective_date_note": "CBUAE PTSR issued Jun 2024; updated ADGM regime from 1 Jan 2026",
       "scope_summary": "AED-backed stablecoins licensed by CBUAE; foreign-currency stablecoins must be registered; Dubai FRVA issuers under VARA; ADGM has its own regulated-activity regime.",
       "requirements": {
         "reserves": "1:1 backing in segregated accounts (AED tokens); CBUAE reserve and safeguarding rules",
@@ -115,32 +263,120 @@
         "attestation": "Ongoing disclosure; 2026 supervisory focus on governance, capital discipline, operational resilience",
         "licensing": "CBUAE licence (AED) or registration (foreign PT); VARA FRVA licence in Dubai; FSRA permission in ADGM"
       },
+      "requirements_source": {
+        "url": "https://practiceguides.chambers.com/practice-guides/blockchain-crypto-assets-2026/uae/trends-and-developments/O26041",
+        "source_type": "secondary"
+      },
+      "regimes": [
+        {
+          "name": "CBUAE Payment Token Services Regulation",
+          "regulator": "Central Bank of the UAE (CBUAE)",
+          "scope": "Governs payment tokens UAE-wide: licenses AED-backed stablecoins and registers foreign-currency tokens. Mainland retail payments only via CBUAE-approved Dirham Payment Tokens.",
+          "source_url": "https://marketresearchabudhabi.com/insights/articles/uae-stablecoin-regulation-vara-cbuae-and-the-fast-race-to-anchor-regional-digital-payments",
+          "source_type": "secondary"
+        },
+        {
+          "name": "VARA Fiat-Referenced Virtual Asset (FRVA) rules",
+          "regulator": "Dubai VARA",
+          "scope": "Regulates FRVA issuers in onshore Dubai. Disclosure-led regime built on whitepaper and risk disclosure.",
+          "source_url": "https://marketresearchabudhabi.com/insights/articles/uae-stablecoin-regulation-vara-cbuae-and-the-fast-race-to-anchor-regional-digital-payments",
+          "source_type": "secondary"
+        },
+        {
+          "name": "ADGM FSRA stablecoin regime",
+          "regulator": "ADGM FSRA",
+          "scope": "Separate regulated-activity regime in Abu Dhabi Global Market. Final rule changes published Oct 2025; updated regime effective 1 Jan 2026.",
+          "source_url": "https://practiceguides.chambers.com/practice-guides/blockchain-crypto-assets-2026/uae/trends-and-developments/O26041",
+          "source_type": "secondary"
+        }
+      ],
       "milestones": [
-        {"date": "2024-06", "event": "CBUAE Payment Token Services Regulation issued", "source_url": "https://marketresearchabudhabi.com/insights/articles/uae-stablecoin-regulation-vara-cbuae-and-the-fast-race-to-anchor-regional-digital-payments", "source_type": "secondary"},
-        {"date": "2025-10", "event": "ADGM FSRA final stablecoin rule changes published", "source_url": "https://practiceguides.chambers.com/practice-guides/blockchain-crypto-assets-2026/uae/trends-and-developments/O26041", "source_type": "secondary"},
-        {"date": "2026-01-01", "event": "Updated ADGM stablecoin regime takes effect", "source_url": "https://practiceguides.chambers.com/practice-guides/blockchain-crypto-assets-2026/uae/trends-and-developments/O26041", "source_type": "secondary"},
-        {"date": "2026-01-07", "event": "CBUAE grants RAKBANK in-principle approval for AED-backed stablecoin", "source_url": "https://www.forbes.com/sites/irinaheaver/2025/12/29/uae-crypto-regulations-2025-recap-vara-rwa-tokens-and-2026-outlook/", "source_type": "secondary"},
-        {"date": "2026-01-29", "event": "USDU (Universal Digital) registered as approved Foreign Payment Token", "source_url": "https://marketresearchabudhabi.com/insights/articles/uae-stablecoin-regulation-vara-cbuae-and-the-fast-race-to-anchor-regional-digital-payments", "source_type": "secondary"}
+        {
+          "date": "2024-06",
+          "event": "CBUAE Payment Token Services Regulation issued",
+          "source_url": "https://marketresearchabudhabi.com/insights/articles/uae-stablecoin-regulation-vara-cbuae-and-the-fast-race-to-anchor-regional-digital-payments",
+          "source_type": "secondary"
+        },
+        {
+          "date": "2025-10",
+          "event": "ADGM FSRA final stablecoin rule changes published",
+          "source_url": "https://practiceguides.chambers.com/practice-guides/blockchain-crypto-assets-2026/uae/trends-and-developments/O26041",
+          "source_type": "secondary"
+        },
+        {
+          "date": "2026-01-01",
+          "event": "Updated ADGM stablecoin regime takes effect",
+          "source_url": "https://practiceguides.chambers.com/practice-guides/blockchain-crypto-assets-2026/uae/trends-and-developments/O26041",
+          "source_type": "secondary"
+        },
+        {
+          "date": "2026-01-07",
+          "event": "CBUAE grants RAKBANK in-principle approval for AED-backed stablecoin",
+          "source_url": "https://www.forbes.com/sites/irinaheaver/2025/12/29/uae-crypto-regulations-2025-recap-vara-rwa-tokens-and-2026-outlook/",
+          "source_type": "secondary"
+        },
+        {
+          "date": "2026-01-29",
+          "event": "USDU (Universal Digital) registered as approved Foreign Payment Token",
+          "source_url": "https://marketresearchabudhabi.com/insights/articles/uae-stablecoin-regulation-vara-cbuae-and-the-fast-race-to-anchor-regional-digital-payments",
+          "source_type": "secondary"
+        }
       ],
       "upcoming_deadlines": [],
       "licensed_issuers": [
-        {"name": "Zand Bank (Zand AED)", "entity_page_slug": null, "license_date": "2025", "source_url": "https://marketresearchabudhabi.com/insights/articles/uae-stablecoin-regulation-vara-cbuae-and-the-fast-race-to-anchor-regional-digital-payments"},
-        {"name": "RAKBANK (in-principle)", "entity_page_slug": null, "license_date": "2026-01-07", "source_url": "https://www.forbes.com/sites/irinaheaver/2025/12/29/uae-crypto-regulations-2025-recap-vara-rwa-tokens-and-2026-outlook/"},
-        {"name": "Universal Digital (USDU, registered foreign PT)", "entity_page_slug": null, "license_date": "2026-01-29", "source_url": "https://marketresearchabudhabi.com/insights/articles/uae-stablecoin-regulation-vara-cbuae-and-the-fast-race-to-anchor-regional-digital-payments"}
+        {
+          "name": "Zand Bank (Zand AED)",
+          "entity_page_slug": null,
+          "license_date": "2025",
+          "source_url": "https://marketresearchabudhabi.com/insights/articles/uae-stablecoin-regulation-vara-cbuae-and-the-fast-race-to-anchor-regional-digital-payments"
+        },
+        {
+          "name": "RAKBANK (in-principle)",
+          "entity_page_slug": null,
+          "license_date": "2026-01-07",
+          "source_url": "https://www.forbes.com/sites/irinaheaver/2025/12/29/uae-crypto-regulations-2025-recap-vara-rwa-tokens-and-2026-outlook/"
+        },
+        {
+          "name": "Universal Digital (USDU, registered foreign PT)",
+          "entity_page_slug": null,
+          "license_date": "2026-01-29",
+          "source_url": "https://marketresearchabudhabi.com/insights/articles/uae-stablecoin-regulation-vara-cbuae-and-the-fast-race-to-anchor-regional-digital-payments"
+        }
       ],
       "sources": [
-        "https://practiceguides.chambers.com/practice-guides/blockchain-crypto-assets-2026/uae/trends-and-developments/O26041",
-        "https://marketresearchabudhabi.com/insights/articles/uae-stablecoin-regulation-vara-cbuae-and-the-fast-race-to-anchor-regional-digital-payments"
+        {
+          "url": "https://practiceguides.chambers.com/practice-guides/blockchain-crypto-assets-2026/uae/trends-and-developments/O26041",
+          "source_type": "secondary"
+        },
+        {
+          "url": "https://marketresearchabudhabi.com/insights/articles/uae-stablecoin-regulation-vara-cbuae-and-the-fast-race-to-anchor-regional-digital-payments",
+          "source_type": "secondary"
+        }
       ],
+      "news_keywords": [
+        "UAE",
+        "Dubai",
+        "Abu Dhabi",
+        "VARA",
+        "CBUAE",
+        "ADGM"
+      ],
+      "last_verified_at": "2026-07-08",
       "next_review_at": "2026-09-08"
     },
     {
       "jurisdiction_slug": "european-union",
       "jurisdiction_name": "European Union",
       "framework_name": "Markets in Crypto-Assets Regulation (MiCA) — EMT/ART regime",
-      "regulators": ["European Banking Authority (EBA)", "ESMA", "National Competent Authorities"],
+      "regulators": [
+        "European Banking Authority (EBA)",
+        "ESMA",
+        "National Competent Authorities"
+      ],
       "status": "enforced",
       "status_note": "EMT/ART provisions applicable since 30 Jun 2024; full CASP regime since 30 Dec 2024; transitional (grandfathering) period ended 1 Jul 2026. ~17 EMT issuers authorised; zero ARTs. Non-compliant stablecoins (e.g., USDT) delisted from EEA regulated venues for retail.",
+      "effective_date": "2024-06-30",
+      "effective_date_note": "EMT/ART provisions; transitional period ended 1 Jul 2026",
       "scope_summary": "E-money tokens (single fiat peg) and asset-referenced tokens offered in the EEA; issuers must be authorised credit or e-money institutions.",
       "requirements": {
         "reserves": "Fully backed liquid reserves; ≥30% in credit-institution deposits (non-significant EMTs), ≥60% for significant tokens",
@@ -149,29 +385,78 @@
         "attestation": "Whitepaper approval, ongoing disclosure, reserve reporting; EBA supervision for significant tokens",
         "licensing": "Authorisation by NCA required to offer EMTs/ARTs in the EEA"
       },
+      "requirements_source": {
+        "url": "https://www.eba.europa.eu/regulation-and-policy/asset-referenced-and-e-money-tokens-mica",
+        "source_type": "primary"
+      },
       "milestones": [
-        {"date": "2024-06-30", "event": "MiCA EMT/ART provisions become applicable", "source_url": "https://www.eba.europa.eu/regulation-and-policy/asset-referenced-and-e-money-tokens-mica", "source_type": "primary"},
-        {"date": "2024-12-30", "event": "Full MiCA application incl. CASP regime", "source_url": "https://www.eba.europa.eu/regulation-and-policy/asset-referenced-and-e-money-tokens-mica", "source_type": "primary"},
-        {"date": "2026-03-02", "event": "EBA No-Action Letter transition on PSD2/MiCA interplay ends", "source_url": "https://www.eba.europa.eu/regulation-and-policy/asset-referenced-and-e-money-tokens-mica", "source_type": "primary"},
-        {"date": "2026-07-01", "event": "EU-wide transitional period ends; only MiCA-authorised stablecoins on EEA regulated markets", "source_url": "https://www.innreg.com/blog/mica-regulation-guide", "source_type": "secondary"}
+        {
+          "date": "2024-06-30",
+          "event": "MiCA EMT/ART provisions become applicable",
+          "source_url": "https://www.eba.europa.eu/regulation-and-policy/asset-referenced-and-e-money-tokens-mica",
+          "source_type": "primary"
+        },
+        {
+          "date": "2024-12-30",
+          "event": "Full MiCA application incl. CASP regime",
+          "source_url": "https://www.eba.europa.eu/regulation-and-policy/asset-referenced-and-e-money-tokens-mica",
+          "source_type": "primary"
+        },
+        {
+          "date": "2026-03-02",
+          "event": "EBA No-Action Letter transition on PSD2/MiCA interplay ends",
+          "source_url": "https://www.eba.europa.eu/regulation-and-policy/asset-referenced-and-e-money-tokens-mica",
+          "source_type": "primary"
+        },
+        {
+          "date": "2026-07-01",
+          "event": "EU-wide transitional period ends; only MiCA-authorised stablecoins on EEA regulated markets",
+          "source_url": "https://www.innreg.com/blog/mica-regulation-guide",
+          "source_type": "secondary"
+        }
       ],
       "upcoming_deadlines": [],
       "licensed_issuers": [
-        {"name": "Circle (USDC, EURC)", "entity_page_slug": "usdc", "license_date": "2024-07", "source_url": "https://www.eba.europa.eu/regulation-and-policy/asset-referenced-and-e-money-tokens-mica"}
+        {
+          "name": "Circle (USDC, EURC)",
+          "entity_page_slug": "usdc",
+          "license_date": "2024-07",
+          "source_url": "https://www.eba.europa.eu/regulation-and-policy/asset-referenced-and-e-money-tokens-mica"
+        }
       ],
       "sources": [
-        "https://www.eba.europa.eu/regulation-and-policy/asset-referenced-and-e-money-tokens-mica",
-        "https://www.innreg.com/blog/mica-regulation-guide"
+        {
+          "url": "https://www.eba.europa.eu/regulation-and-policy/asset-referenced-and-e-money-tokens-mica",
+          "source_type": "primary"
+        },
+        {
+          "url": "https://www.innreg.com/blog/mica-regulation-guide",
+          "source_type": "secondary"
+        }
       ],
+      "news_keywords": [
+        "MiCA",
+        "European Union",
+        "EBA",
+        "ESMA",
+        "EURC"
+      ],
+      "last_verified_at": "2026-07-08",
       "next_review_at": "2026-08-08"
     },
     {
       "jurisdiction_slug": "united-kingdom",
       "jurisdiction_name": "United Kingdom",
       "framework_name": "FCA Cryptoasset Regime — Stablecoin Issuance (+ BoE systemic stablecoin regime)",
-      "regulators": ["Financial Conduct Authority (FCA)", "Bank of England (systemic)", "HM Treasury"],
+      "regulators": [
+        "Financial Conduct Authority (FCA)",
+        "Bank of England (systemic)",
+        "HM Treasury"
+      ],
       "status": "passed",
       "status_note": "Final FCA policy statements published 30 Jun 2026; regime applies from 25 Oct 2027. Authorisation gateway opens 30 Sep 2026 (apply by 28 Feb 2027 for transitional access). BoE consulting on systemic stablecoin code (draft rules Jun 2026, finalise end-2026).",
+      "effective_date": "2027-10-25",
+      "effective_date_note": "Scheduled; authorisation gateway opens 30 Sep 2026",
       "scope_summary": "Issuance of qualifying stablecoins in the UK; systemic stablecoins jointly regulated by BoE and FCA once designated by HM Treasury.",
       "requirements": {
         "reserves": "Backing assets in short-term deposits and government debt, segregated under statutory trust for token holders",
@@ -180,31 +465,89 @@
         "attestation": "Disclosure and prudential reporting under FCA Handbook",
         "licensing": "FCA authorisation; gateway opens 30 Sep 2026, rules in force 25 Oct 2027"
       },
+      "requirements_source": {
+        "url": "https://www.fca.org.uk/publications/policy-statements/cryptoasset-regime",
+        "source_type": "primary"
+      },
       "milestones": [
-        {"date": "2026-06-30", "event": "FCA publishes four final policy statements incl. stablecoin issuance rules", "source_url": "https://www.fca.org.uk/publications/policy-statements/cryptoasset-regime", "source_type": "primary"},
-        {"date": "2026-06", "event": "BoE publishes policy statement and draft rules for systemic stablecoins", "source_url": "https://www.bankofengland.co.uk/news/2026/june/boe-launches-policy-statement-and-draft-rules-on-regulating-systemic-stablecoins", "source_type": "primary"}
+        {
+          "date": "2026-06-30",
+          "event": "FCA publishes four final policy statements incl. stablecoin issuance rules",
+          "source_url": "https://www.fca.org.uk/publications/policy-statements/cryptoasset-regime",
+          "source_type": "primary"
+        },
+        {
+          "date": "2026-06",
+          "event": "BoE publishes policy statement and draft rules for systemic stablecoins",
+          "source_url": "https://www.bankofengland.co.uk/news/2026/june/boe-launches-policy-statement-and-draft-rules-on-regulating-systemic-stablecoins",
+          "source_type": "primary"
+        }
       ],
       "upcoming_deadlines": [
-        {"date": "2026-09-22", "event": "BoE systemic stablecoin consultation feedback deadline", "source_url": "https://www.bankofengland.co.uk/news/2026/june/boe-launches-policy-statement-and-draft-rules-on-regulating-systemic-stablecoins"},
-        {"date": "2026-09-30", "event": "FCA authorisation gateway opens", "source_url": "https://www.fca.org.uk/publications/policy-statements/cryptoasset-regime"},
-        {"date": "2027-02-28", "event": "Application deadline for transitional provisions", "source_url": "https://www.skadden.com/insights/publications/2026/07/fca-finalises-core-rules-for-the-uk-cryptoasset-regime"},
-        {"date": "2027-10-25", "event": "Regime comes into force", "source_url": "https://www.fca.org.uk/publications/policy-statements/cryptoasset-regime"}
+        {
+          "date": "2026-09-22",
+          "event": "BoE systemic stablecoin consultation feedback deadline",
+          "source_url": "https://www.bankofengland.co.uk/news/2026/june/boe-launches-policy-statement-and-draft-rules-on-regulating-systemic-stablecoins",
+          "source_type": "primary"
+        },
+        {
+          "date": "2026-09-30",
+          "event": "FCA authorisation gateway opens",
+          "source_url": "https://www.fca.org.uk/publications/policy-statements/cryptoasset-regime",
+          "source_type": "primary"
+        },
+        {
+          "date": "2027-02-28",
+          "event": "Application deadline for transitional provisions",
+          "source_url": "https://www.skadden.com/insights/publications/2026/07/fca-finalises-core-rules-for-the-uk-cryptoasset-regime",
+          "source_type": "secondary"
+        },
+        {
+          "date": "2027-10-25",
+          "event": "Regime comes into force",
+          "source_url": "https://www.fca.org.uk/publications/policy-statements/cryptoasset-regime",
+          "source_type": "primary"
+        }
       ],
       "licensed_issuers": [],
       "sources": [
-        "https://www.fca.org.uk/publications/policy-statements/cryptoasset-regime",
-        "https://www.bankofengland.co.uk/news/2026/june/boe-launches-policy-statement-and-draft-rules-on-regulating-systemic-stablecoins",
-        "https://www.skadden.com/insights/publications/2026/07/fca-finalises-core-rules-for-the-uk-cryptoasset-regime"
+        {
+          "url": "https://www.fca.org.uk/publications/policy-statements/cryptoasset-regime",
+          "source_type": "primary"
+        },
+        {
+          "url": "https://www.bankofengland.co.uk/news/2026/june/boe-launches-policy-statement-and-draft-rules-on-regulating-systemic-stablecoins",
+          "source_type": "primary"
+        },
+        {
+          "url": "https://www.skadden.com/insights/publications/2026/07/fca-finalises-core-rules-for-the-uk-cryptoasset-regime",
+          "source_type": "secondary"
+        }
       ],
+      "news_keywords": [
+        "FCA",
+        "Bank of England",
+        "United Kingdom",
+        "UK"
+      ],
+      "last_verified_at": "2026-07-08",
       "next_review_at": "2026-10-01"
     },
     {
       "jurisdiction_slug": "united-states",
       "jurisdiction_name": "United States",
       "framework_name": "GENIUS Act (Guiding and Establishing National Innovation for U.S. Stablecoins Act)",
-      "regulators": ["OCC", "Federal Reserve", "FDIC", "Treasury / FinCEN / OFAC", "State regulators (substantially-similar regimes)"],
+      "regulators": [
+        "OCC",
+        "Federal Reserve",
+        "FDIC",
+        "Treasury / FinCEN / OFAC",
+        "State regulators (substantially-similar regimes)"
+      ],
       "status": "passed",
       "status_note": "Enacted 18 Jul 2025. Implementation rulemaking in progress: OCC proposed rule 2 Mar 2026; FinCEN/OFAC AML/sanctions NPRM; Treasury state-regime NPRM Apr 2026. Statutory rulemaking deadline 18 Jul 2026. Act effective earlier of 18 Jan 2027 or 120 days after final regs.",
+      "effective_date": "2027-01-18",
+      "effective_date_note": "Or 120 days after final regulations, if earlier",
       "scope_summary": "Federal framework for 'permitted payment stablecoin issuers' — bank subsidiaries, OCC-chartered nonbanks, or state-regulated issuers under substantially-similar regimes.",
       "requirements": {
         "reserves": "1:1 backing in cash, insured deposits, short-term Treasuries, and similar HQLA; monthly reserve disclosure",
@@ -213,22 +556,70 @@
         "attestation": "Monthly certifications by CEO/CFO; examinations by primary regulator; AML/BSA program required",
         "licensing": "Federal (OCC) or qualifying state pathway; unpermitted issuance prohibited after effective date"
       },
+      "requirements_source": {
+        "url": "https://www.federalregister.gov/documents/2026/03/02/2026-04089/implementing-the-guiding-and-establishing-national-innovation-for-us-stablecoins-act-for-the",
+        "source_type": "primary"
+      },
       "milestones": [
-        {"date": "2025-07-18", "event": "GENIUS Act signed into law", "source_url": "https://www.chapman.com/publication-genius-act-rulemaking-tracker", "source_type": "secondary"},
-        {"date": "2026-03-02", "event": "OCC issues proposed rule implementing GENIUS Act", "source_url": "https://www.federalregister.gov/documents/2026/03/02/2026-04089/implementing-the-guiding-and-establishing-national-innovation-for-us-stablecoins-act-for-the", "source_type": "primary"},
-        {"date": "2026-04", "event": "Treasury NPRM on 'substantially similar' state regimes (comments due 2 Jun 2026); FinCEN/OFAC joint AML/sanctions NPRM", "source_url": "https://home.treasury.gov/news/press-releases/sb0435", "source_type": "primary"}
+        {
+          "date": "2025-07-18",
+          "event": "GENIUS Act signed into law",
+          "source_url": "https://www.chapman.com/publication-genius-act-rulemaking-tracker",
+          "source_type": "secondary"
+        },
+        {
+          "date": "2026-03-02",
+          "event": "OCC issues proposed rule implementing GENIUS Act",
+          "source_url": "https://www.federalregister.gov/documents/2026/03/02/2026-04089/implementing-the-guiding-and-establishing-national-innovation-for-us-stablecoins-act-for-the",
+          "source_type": "primary"
+        },
+        {
+          "date": "2026-04",
+          "event": "Treasury NPRM on 'substantially similar' state regimes (comments due 2 Jun 2026); FinCEN/OFAC joint AML/sanctions NPRM",
+          "source_url": "https://home.treasury.gov/news/press-releases/sb0435",
+          "source_type": "primary"
+        }
       ],
       "upcoming_deadlines": [
-        {"date": "2026-07-18", "event": "Statutory deadline for implementing regulations (1 year from enactment)", "source_url": "https://www.chapman.com/publication-genius-act-rulemaking-tracker"},
-        {"date": "2027-01-18", "event": "Act takes effect (earlier of this date or 120 days after final regs)", "source_url": "https://www.chapman.com/publication-genius-act-rulemaking-tracker"}
+        {
+          "date": "2026-07-18",
+          "event": "Statutory deadline for implementing regulations (1 year from enactment)",
+          "source_url": "https://www.chapman.com/publication-genius-act-rulemaking-tracker",
+          "source_type": "secondary"
+        },
+        {
+          "date": "2027-01-18",
+          "event": "Act takes effect (earlier of this date or 120 days after final regs)",
+          "source_url": "https://www.chapman.com/publication-genius-act-rulemaking-tracker",
+          "source_type": "secondary"
+        }
       ],
       "licensed_issuers": [],
       "sources": [
-        "https://www.federalregister.gov/documents/2026/03/02/2026-04089/implementing-the-guiding-and-establishing-national-innovation-for-us-stablecoins-act-for-the",
-        "https://home.treasury.gov/news/press-releases/sb0435",
-        "https://www.chapman.com/publication-genius-act-rulemaking-tracker",
-        "https://www.occ.gov/news-issuances/bulletins/2026/bulletin-2026-3.html"
+        {
+          "url": "https://www.federalregister.gov/documents/2026/03/02/2026-04089/implementing-the-guiding-and-establishing-national-innovation-for-us-stablecoins-act-for-the",
+          "source_type": "primary"
+        },
+        {
+          "url": "https://home.treasury.gov/news/press-releases/sb0435",
+          "source_type": "primary"
+        },
+        {
+          "url": "https://www.chapman.com/publication-genius-act-rulemaking-tracker",
+          "source_type": "secondary"
+        },
+        {
+          "url": "https://www.occ.gov/news-issuances/bulletins/2026/bulletin-2026-3.html",
+          "source_type": "primary"
+        }
       ],
+      "news_keywords": [
+        "GENIUS Act",
+        "OCC",
+        "FinCEN",
+        "Treasury"
+      ],
+      "last_verified_at": "2026-07-08",
       "next_review_at": "2026-07-20"
     }
   ]

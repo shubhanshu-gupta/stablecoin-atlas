@@ -166,7 +166,7 @@ export default async function StablecoinEntityPage({ params }: { params: Promise
             {/* Contextual panels */}
             <div className={styles.zoneGrid}>
                 <UsedInCorridors stablecoin={stablecoin} relevantCorridors={relevantCorridors} />
-                <RelatedNews ticker={stablecoin.ticker} name={stablecoin.name} />
+                <RelatedNews terms={[stablecoin.ticker, stablecoin.name]} />
             </div>
         </main>
     );

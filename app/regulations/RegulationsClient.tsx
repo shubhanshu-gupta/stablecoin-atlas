@@ -4,50 +4,40 @@ import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
 import styles from './regulations.module.css';
 import { RegulatoryFramework } from '@/lib/types';
+import { DEFAULT_ORDER, STATUS_ORDER, STATUS_LABELS, STATUS_CLASS_KEYS, flagFor } from '@/lib/regulations';
 
 interface Props {
     frameworks: RegulatoryFramework[];
+    /** Slugs past the staleness threshold, computed on the server so render stays deterministic. */
+    staleSlugs: string[];
 }
 
-const STATUS_ORDER = ['enforced', 'in_force_transitional', 'passed', 'proposed'];
-const DEFAULT_ORDER = ['singapore', 'hong-kong', 'japan', 'uae', 'european-union', 'united-kingdom', 'united-states'];
+type SortKey = 'default' | 'status' | 'jurisdiction';
 
-const FLAG_MAP: Record<string, string> = {
-    'singapore': '🇸🇬',
-    'hong-kong': '🇭🇰',
-    'japan': '🇯🇵',
-    'uae': '🇦🇪',
-    'european-union': '🇪🇺',
-    'united-kingdom': '🇬🇧',
-    'united-states': '🇺🇸',
-};
-
-function getStatusLabel(status: RegulatoryFramework['status']): string {
-    switch (status) {
-        case 'enforced': return 'Enforced';
-        case 'in_force_transitional': return 'In Force – Transitional';
-        case 'passed': return 'Passed';
-        case 'proposed': return 'Proposed';
-    }
+function StatusBadge({ status }: { status: RegulatoryFramework['status'] }) {
+    return (
+        <span className={`${styles.statusBadge} ${styles[STATUS_CLASS_KEYS[status]]}`}>
+            {STATUS_LABELS[status]}
+        </span>
+    );
 }
 
-function getStatusClass(status: RegulatoryFramework['status'], s: Record<string, string>): string {
-    switch (status) {
-        case 'enforced': return s.statusEnforced;
-        case 'in_force_transitional': return s.statusTransitional;
-        case 'passed': return s.statusPassed;
-        case 'proposed': return s.statusProposed;
-    }
+function issuerSummary(f: RegulatoryFramework): string | null {
+    if (f.licensed_issuers.length === 0) return null;
+    const names = f.licensed_issuers.slice(0, 2).map(i => i.name).join(', ');
+    const more = f.licensed_issuers.length - 2;
+    return more > 0 ? `${names} +${more}` : names;
 }
 
-export default function RegulationsClient({ frameworks }: Props) {
+export default function RegulationsClient({ frameworks, staleSlugs }: Props) {
     const [search, setSearch] = useState('');
-    const [sortBy, setSortBy] = useState<'default' | 'status' | 'jurisdiction'>('default');
+    const [sortBy, setSortBy] = useState<SortKey>('default');
     const [sortDir, setSortDir] = useState<'asc' | 'desc'>('asc');
+    const stale = useMemo(() => new Set(staleSlugs), [staleSlugs]);
 
     const handleSort = (col: 'status' | 'jurisdiction') => {
         if (sortBy === col) {
-            setSortDir(d => d === 'asc' ? 'desc' : 'asc');
+            setSortDir(d => (d === 'asc' ? 'desc' : 'asc'));
         } else {
             setSortBy(col);
             setSortDir('asc');
@@ -74,7 +64,6 @@ export default function RegulationsClient({ frameworks }: Props) {
                 const diff = a.jurisdiction_name.localeCompare(b.jurisdiction_name);
                 return sortDir === 'asc' ? diff : -diff;
             }
-            // default: Asia-first ordering
             return DEFAULT_ORDER.indexOf(a.jurisdiction_slug) - DEFAULT_ORDER.indexOf(b.jurisdiction_slug);
         });
 
@@ -85,6 +74,13 @@ export default function RegulationsClient({ frameworks }: Props) {
         if (sortBy !== col) return '↕';
         return sortDir === 'asc' ? '↑' : '↓';
     };
+
+    const verified = (f: RegulatoryFramework) => (
+        <span className={stale.has(f.jurisdiction_slug) ? styles.verifiedStale : undefined}>
+            {f.last_verified_at}
+            {stale.has(f.jurisdiction_slug) && <span className={styles.staleTag}>Due for review</span>}
+        </span>
+    );
 
     return (
         <div className={styles.container}>
@@ -115,7 +111,7 @@ export default function RegulationsClient({ frameworks }: Props) {
                 <select
                     className={styles.select}
                     value={sortBy}
-                    onChange={e => setSortBy(e.target.value as 'default' | 'status' | 'jurisdiction')}
+                    onChange={e => setSortBy(e.target.value as SortKey)}
                     aria-label="Sort by"
                 >
                     <option value="default">Asia-First (Default)</option>
@@ -130,25 +126,18 @@ export default function RegulationsClient({ frameworks }: Props) {
                     <thead>
                         <tr>
                             <th>
-                                <button
-                                    className={styles.sortableHeader}
-                                    onClick={() => handleSort('jurisdiction')}
-                                    aria-label="Sort by jurisdiction"
-                                >
+                                <button className={styles.sortableHeader} onClick={() => handleSort('jurisdiction')} aria-label="Sort by jurisdiction">
                                     Jurisdiction {sortIcon('jurisdiction')}
                                 </button>
                             </th>
                             <th>Framework</th>
                             <th>Regulator(s)</th>
                             <th>
-                                <button
-                                    className={styles.sortableHeader}
-                                    onClick={() => handleSort('status')}
-                                    aria-label="Sort by status"
-                                >
+                                <button className={styles.sortableHeader} onClick={() => handleSort('status')} aria-label="Sort by status">
                                     Status {sortIcon('status')}
                                 </button>
                             </th>
+                            <th>Effective</th>
                             <th>Licensed Issuers</th>
                             <th>Last Verified</th>
                         </tr>
@@ -158,7 +147,7 @@ export default function RegulationsClient({ frameworks }: Props) {
                             <tr key={f.jurisdiction_slug}>
                                 <td>
                                     <Link href={`/regulations/${f.jurisdiction_slug}`} className={styles.tableJurisdiction}>
-                                        <span className={styles.flag}>{FLAG_MAP[f.jurisdiction_slug] || '🌐'}</span>
+                                        <span className={styles.flag}>{flagFor(f.jurisdiction_slug)}</span>
                                         {f.jurisdiction_name}
                                     </Link>
                                 </td>
@@ -167,24 +156,15 @@ export default function RegulationsClient({ frameworks }: Props) {
                                         {f.framework_name}
                                     </Link>
                                 </td>
-                                <td style={{ color: 'var(--text-secondary)' }}>
-                                    {f.regulators.join(', ')}
+                                <td className={styles.mutedCell}>{f.regulators.join(', ')}</td>
+                                <td><StatusBadge status={f.status} /></td>
+                                <td className={styles.dateCell} title={f.effective_date_note}>
+                                    {f.effective_date ?? <span className={styles.emptyValue}>Not fixed</span>}
                                 </td>
-                                <td>
-                                    <span className={`${styles.statusBadge} ${getStatusClass(f.status, styles)}`}>
-                                        {getStatusLabel(f.status)}
-                                    </span>
+                                <td className={styles.smallCell}>
+                                    {issuerSummary(f) ?? <span className={styles.emptyValue}>None yet</span>}
                                 </td>
-                                <td style={{ color: 'var(--text-secondary)', fontSize: '0.8rem' }}>
-                                    {f.licensed_issuers.length > 0
-                                        ? f.licensed_issuers.slice(0, 2).map(i => i.name).join(', ') +
-                                          (f.licensed_issuers.length > 2 ? ` +${f.licensed_issuers.length - 2}` : '')
-                                        : <span style={{ fontStyle: 'italic', opacity: 0.6 }}>None yet</span>
-                                    }
-                                </td>
-                                <td style={{ color: 'var(--text-secondary)', fontSize: '0.8rem', whiteSpace: 'nowrap' }}>
-                                    {f.next_review_at}
-                                </td>
+                                <td className={styles.dateCell}>{verified(f)}</td>
                             </tr>
                         ))}
                     </tbody>
@@ -197,12 +177,10 @@ export default function RegulationsClient({ frameworks }: Props) {
                     <Link href={`/regulations/${f.jurisdiction_slug}`} key={f.jurisdiction_slug} className={styles.card}>
                         <div className={styles.cardHeader}>
                             <div className={styles.cardTitle}>
-                                <span>{FLAG_MAP[f.jurisdiction_slug] || '🌐'}</span>
+                                <span>{flagFor(f.jurisdiction_slug)}</span>
                                 {f.jurisdiction_name}
                             </div>
-                            <span className={`${styles.statusBadge} ${getStatusClass(f.status, styles)}`}>
-                                {getStatusLabel(f.status)}
-                            </span>
+                            <StatusBadge status={f.status} />
                         </div>
                         <div className={styles.cardRow}>
                             <span className={styles.cardLabel}>Framework</span>
@@ -213,25 +191,23 @@ export default function RegulationsClient({ frameworks }: Props) {
                             <span className={styles.cardValue}>{f.regulators.slice(0, 2).join(', ')}</span>
                         </div>
                         <div className={styles.cardRow}>
+                            <span className={styles.cardLabel}>Effective</span>
+                            <span className={styles.cardValue}>{f.effective_date ?? 'Not fixed'}</span>
+                        </div>
+                        <div className={styles.cardRow}>
                             <span className={styles.cardLabel}>Licensed Issuers</span>
-                            <span className={styles.cardValue}>
-                                {f.licensed_issuers.length > 0
-                                    ? f.licensed_issuers.length
-                                    : '—'}
-                            </span>
+                            <span className={styles.cardValue}>{f.licensed_issuers.length || '—'}</span>
                         </div>
                         <div className={styles.cardRow}>
                             <span className={styles.cardLabel}>Last Verified</span>
-                            <span className={styles.cardValue}>{f.next_review_at}</span>
+                            <span className={styles.cardValue}>{verified(f)}</span>
                         </div>
                     </Link>
                 ))}
             </div>
 
             {filtered.length === 0 && (
-                <div className={styles.emptyResults}>
-                    No frameworks match your search.
-                </div>
+                <div className={styles.emptyResults}>No frameworks match your search.</div>
             )}
         </div>
     );

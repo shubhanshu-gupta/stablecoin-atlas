@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import Link from 'next/link';
 import styles from './entity.module.css';
 
 interface NewsItem {
@@ -13,8 +14,15 @@ interface NewsItem {
 }
 
 interface Props {
-    ticker: string;
-    name: string;
+    /** Match terms; an item matches if its title or snippet contains any of them as a whole word. */
+    terms: string[];
+    title?: string;
+    /** Show a "See all on Latest" link under the list. */
+    showLatestLink?: boolean;
+}
+
+function escapeRegExp(s: string): string {
+    return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
 function formatDate(pubDate: string): string {
@@ -27,9 +35,10 @@ function formatDate(pubDate: string): string {
     }
 }
 
-export default function RelatedNews({ ticker, name }: Props) {
+export default function RelatedNews({ terms, title = 'Related News', showLatestLink = false }: Props) {
     const [articles, setArticles] = useState<NewsItem[]>([]);
     const [loading, setLoading] = useState(true);
+    const termsKey = terms.join('|');
 
     useEffect(() => {
         async function fetchNews() {
@@ -38,11 +47,12 @@ export default function RelatedNews({ ticker, name }: Props) {
                 if (!res.ok) return;
                 const data: NewsItem[] = await res.json();
 
-                const terms = [ticker.toLowerCase(), name.toLowerCase()];
-                const matched = data.filter((item) => {
-                    const haystack = `${item.title} ${item.contentSnippet}`.toLowerCase();
-                    return terms.some((t) => haystack.includes(t));
-                });
+                const termList = termsKey.split('|').filter(Boolean);
+                if (termList.length === 0) return;
+                const pattern = new RegExp(`\\b(${termList.map(escapeRegExp).join('|')})\\b`, 'i');
+                const matched = data.filter((item) =>
+                    pattern.test(`${item.title ?? ''} ${item.contentSnippet ?? ''}`)
+                );
 
                 // Sort newest first, take top 3
                 matched.sort((a, b) =>
@@ -56,14 +66,14 @@ export default function RelatedNews({ ticker, name }: Props) {
             }
         }
         fetchNews();
-    }, [ticker, name]);
+    }, [termsKey]);
 
     if (loading || articles.length === 0) return null;
 
     return (
         <div className={styles.card}>
             <h2 className={styles.cardTitle}>
-                <span>📰</span> Related News
+                <span>📰</span> {title}
             </h2>
             <ul className={styles.relatedNewsList}>
                 {articles.map((item, idx) => (
@@ -83,6 +93,11 @@ export default function RelatedNews({ ticker, name }: Props) {
                     </li>
                 ))}
             </ul>
+            {showLatestLink && (
+                <Link href="/latest" className={styles.link} style={{ fontSize: '0.8rem', marginTop: '0.75rem' }}>
+                    See all on Latest →
+                </Link>
+            )}
         </div>
     );
 }

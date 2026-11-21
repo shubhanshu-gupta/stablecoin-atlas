@@ -284,6 +284,39 @@
     max-width: 60%;
 }
 
+.mutedCell {
+    color: var(--text-secondary, #9ca3af);
+}
+
+.smallCell {
+    color: var(--text-secondary, #9ca3af);
+    font-size: 0.8rem;
+}
+
+.dateCell {
+    color: var(--text-secondary, #9ca3af);
+    font-size: 0.8rem;
+    white-space: nowrap;
+}
+
+.emptyValue {
+    font-style: italic;
+    opacity: 0.6;
+}
+
+.verifiedStale {
+    color: #fbbf24;
+}
+
+.staleTag {
+    display: block;
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-top: 0.15rem;
+}
+
 .emptyResults {
     text-align: center;
     padding: 4rem 1rem;
