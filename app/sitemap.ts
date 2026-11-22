@@ -80,6 +80,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
             changeFrequency: 'weekly',
             priority: 0.9,
         },
+        // Framework comparison (default pairing targets "GENIUS Act vs MiCA")
+        {
+            url: `${baseUrl}/regulations/compare`,
+            lastModified: new Date(),
+            changeFrequency: 'weekly',
+            priority: 0.8,
+        },
         // Regulatory tracker jurisdiction detail pages
         ...REGULATORY_FRAMEWORKS.map((f) => ({
             url: `${baseUrl}/regulations/${f.jurisdiction_slug}`,

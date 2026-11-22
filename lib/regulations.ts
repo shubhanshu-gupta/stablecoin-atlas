@@ -53,6 +53,45 @@ export function latestVerification(frameworks: RegulatoryFramework[]): string {
     return dates[dates.length - 1] ?? '';
 }
 
+export interface UpcomingDeadline {
+    date: string;
+    event: string;
+    source_url: string;
+    jurisdiction: string;
+    slug: string;
+}
+
+/**
+ * Deadlines across all frameworks on or after `fromDate` (YYYY-MM-DD), soonest first.
+ * `withinDays` limits how far ahead to look; `limit` caps the count.
+ */
+export function upcomingDeadlines(
+    frameworks: RegulatoryFramework[],
+    { fromDate, withinDays, limit }: { fromDate: string; withinDays?: number; limit?: number },
+): UpcomingDeadline[] {
+    let horizon: string | undefined;
+    if (withinDays !== undefined) {
+        const end = new Date(`${fromDate}T00:00:00Z`);
+        end.setUTCDate(end.getUTCDate() + withinDays);
+        horizon = end.toISOString().slice(0, 10);
+    }
+    const items = frameworks
+        .flatMap(f => f.upcoming_deadlines.map(d => ({
+            date: d.date,
+            event: d.event,
+            source_url: d.source_url,
+            jurisdiction: f.jurisdiction_name,
+            slug: f.jurisdiction_slug,
+        })))
+        .filter(d => d.date >= fromDate && (horizon === undefined || d.date <= horizon))
+        .sort((a, b) => a.date.localeCompare(b.date));
+    return limit === undefined ? items : items.slice(0, limit);
+}
+
+export function todayISO(): string {
+    return new Date().toISOString().slice(0, 10);
+}
+
 export function sourceHost(url: string): string {
     try {
         return new URL(url).hostname.replace(/^www\./, '');

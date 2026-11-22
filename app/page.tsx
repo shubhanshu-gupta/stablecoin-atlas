@@ -4,6 +4,9 @@ import { StablecoinDashboard } from "../components/dashboard/StablecoinDashboard
 import { InlineSubscribe } from "../components/NewsletterWidget";
 import { RegulatoryPulse } from "../components/dashboard/RegulatoryPulse";
 
+// The Regulatory Pulse lists upcoming deadlines relative to today, so re-render daily.
+export const revalidate = 86400;
+
 export default function Home() {
   return (
     <div className={styles.page}>

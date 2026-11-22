@@ -53,7 +53,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
     const canonicalUrl = `${BASE_URL}/regulations/${slug}`;
     return {
-        title: `${framework.jurisdiction_name} Stablecoin Regulation: ${framework.framework_name} | Stablecoin Atlas`,
+        title: `${framework.jurisdiction_name} Stablecoin Regulation: ${framework.framework_short_name}`,
         description: framework.scope_summary,
         keywords: [
             `${framework.jurisdiction_name} stablecoin regulation`,
@@ -162,6 +162,12 @@ export default async function JurisdictionDetailPage({ params }: { params: Promi
                         {STATUS_LABELS[framework.status]}
                     </span>
                     <span className={styles.lastVerified}>Regulator(s): {framework.regulators.join(', ')}</span>
+                    <Link
+                        href={`/regulations/compare?j=${slug},${slug === 'united-states' ? 'european-union' : 'united-states'}`}
+                        className={styles.compareLink}
+                    >
+                        Compare with other frameworks →
+                    </Link>
                 </div>
 
                 <dl className={styles.factGrid}>
@@ -188,6 +194,21 @@ export default async function JurisdictionDetailPage({ params }: { params: Promi
 
                 <div className={styles.statusNote}>{framework.status_note}</div>
             </section>
+
+            {/* What changed */}
+            {framework.changelog.length > 0 && (
+                <div className={styles.card}>
+                    <h2 className={styles.cardTitle}>🔄 What Changed</h2>
+                    <ol className={styles.changelog}>
+                        {framework.changelog.map(entry => (
+                            <li key={entry.date} className={styles.changelogItem}>
+                                <time className={styles.changelogDate} dateTime={entry.date}>{entry.date}</time>
+                                <p className={styles.changelogSummary}>{entry.summary}</p>
+                            </li>
+                        ))}
+                    </ol>
+                </div>
+            )}
 
             {/* Parallel regimes (e.g. UAE) */}
             {framework.regimes && framework.regimes.length > 0 && (

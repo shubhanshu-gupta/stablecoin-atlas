@@ -284,6 +284,88 @@
     max-width: 60%;
 }
 
+/* ─── Deadlines strip ──────────────────────────────────────────────────── */
+.deadlinesStrip {
+    background: rgba(245, 158, 11, 0.05);
+    border: 1px solid rgba(245, 158, 11, 0.15);
+    border-radius: 1rem;
+    padding: 1.25rem;
+    margin-bottom: 2rem;
+}
+
+.deadlinesHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+}
+
+.deadlinesTitle {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #fbbf24;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin: 0;
+}
+
+.compareLink {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--primary, #6366f1);
+}
+
+.deadlinesList {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.deadlineItem {
+    display: grid;
+    grid-template-columns: 6.5rem 11rem 1fr;
+    gap: 0.75rem;
+    align-items: baseline;
+    font-size: 0.875rem;
+    color: inherit;
+}
+
+.deadlineDate {
+    font-family: monospace;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #fbbf24;
+    white-space: nowrap;
+}
+
+.deadlineJurisdiction {
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.deadlineEvent {
+    color: var(--text-secondary, #9ca3af);
+    line-height: 1.4;
+}
+
+.deadlinesEmpty {
+    font-size: 0.875rem;
+    color: var(--text-secondary, #9ca3af);
+    margin: 0;
+}
+
+@media (max-width: 640px) {
+    .deadlineItem {
+        grid-template-columns: 1fr;
+        gap: 0.15rem;
+    }
+}
+
 .mutedCell {
     color: var(--text-secondary, #9ca3af);
 }

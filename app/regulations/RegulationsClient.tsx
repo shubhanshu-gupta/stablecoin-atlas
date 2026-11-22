@@ -4,12 +4,15 @@ import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
 import styles from './regulations.module.css';
 import { RegulatoryFramework } from '@/lib/types';
-import { DEFAULT_ORDER, STATUS_ORDER, STATUS_LABELS, STATUS_CLASS_KEYS, flagFor } from '@/lib/regulations';
+import { DEFAULT_ORDER, STATUS_ORDER, STATUS_LABELS, STATUS_CLASS_KEYS, flagFor, UpcomingDeadline } from '@/lib/regulations';
 
 interface Props {
     frameworks: RegulatoryFramework[];
     /** Slugs past the staleness threshold, computed on the server so render stays deterministic. */
     staleSlugs: string[];
+    /** Deadlines within the window, computed on the server. */
+    deadlines: UpcomingDeadline[];
+    deadlineWindowDays: number;
 }
 
 type SortKey = 'default' | 'status' | 'jurisdiction';
@@ -29,7 +32,7 @@ function issuerSummary(f: RegulatoryFramework): string | null {
     return more > 0 ? `${names} +${more}` : names;
 }
 
-export default function RegulationsClient({ frameworks, staleSlugs }: Props) {
+export default function RegulationsClient({ frameworks, staleSlugs, deadlines, deadlineWindowDays }: Props) {
     const [search, setSearch] = useState('');
     const [sortBy, setSortBy] = useState<SortKey>('default');
     const [sortDir, setSortDir] = useState<'asc' | 'desc'>('asc');
@@ -97,6 +100,30 @@ export default function RegulationsClient({ frameworks, staleSlugs }: Props) {
                     </span>
                 </div>
             </header>
+
+            <section className={styles.deadlinesStrip} aria-label={`Deadlines in the next ${deadlineWindowDays} days`}>
+                <div className={styles.deadlinesHeader}>
+                    <h2 className={styles.deadlinesTitle}>⏳ Next {deadlineWindowDays} days</h2>
+                    <Link href="/regulations/compare" className={styles.compareLink}>Compare frameworks →</Link>
+                </div>
+                {deadlines.length > 0 ? (
+                    <ul className={styles.deadlinesList}>
+                        {deadlines.map(d => (
+                            <li key={`${d.slug}-${d.date}-${d.event}`}>
+                                <Link href={`/regulations/${d.slug}`} className={styles.deadlineItem}>
+                                    <time className={styles.deadlineDate} dateTime={d.date}>{d.date}</time>
+                                    <span className={styles.deadlineJurisdiction}>
+                                        {flagFor(d.slug)} {d.jurisdiction}
+                                    </span>
+                                    <span className={styles.deadlineEvent}>{d.event}</span>
+                                </Link>
+                            </li>
+                        ))}
+                    </ul>
+                ) : (
+                    <p className={styles.deadlinesEmpty}>No tracked deadlines in the next {deadlineWindowDays} days.</p>
+                )}
+            </section>
 
             <div className={styles.controls}>
                 <input

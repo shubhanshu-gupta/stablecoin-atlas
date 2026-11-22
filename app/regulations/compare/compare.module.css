@@ -1,0 +1,151 @@
+.pageContainer {
+    width: 100%;
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+    padding-top: calc(var(--nav-height, 4rem) + 2rem);
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    position: relative;
+    z-index: 10;
+}
+
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    color: var(--text-secondary, #9ca3af);
+}
+
+.breadcrumbCurrent {
+    color: var(--foreground, #ededed);
+    font-weight: 500;
+}
+
+.title {
+    font-size: 2.25rem;
+    font-weight: 700;
+    margin: 0 0 0.5rem;
+}
+
+.subtitle {
+    color: var(--text-secondary, #9ca3af);
+    font-size: 1.05rem;
+    line-height: 1.5;
+}
+
+.disclaimerBanner {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    background: rgba(244, 63, 94, 0.06);
+    border: 1px solid rgba(244, 63, 94, 0.15);
+    border-radius: 0.75rem;
+    padding: 0.875rem 1rem;
+    font-size: 0.875rem;
+    color: var(--text-secondary, #9ca3af);
+    line-height: 1.5;
+}
+
+/* ─── Table overrides on top of the shared compare table ────────────────── */
+.table {
+    min-width: 720px;
+}
+
+.colHeader {
+    min-width: 14rem;
+}
+
+.colLink {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    color: inherit;
+}
+
+.colFlag {
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+.colName {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.colShort {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--primary, #6366f1);
+}
+
+.cell {
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: var(--foreground, #ededed);
+}
+
+.note {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--text-secondary, #9ca3af);
+    margin-top: 0.2rem;
+    line-height: 1.4;
+}
+
+.muted {
+    color: var(--text-secondary, #9ca3af);
+    font-style: italic;
+}
+
+.link {
+    color: #60a5fa;
+}
+
+.issuerList {
+    margin: 0;
+    padding-left: 1rem;
+}
+
+.deadlineDate {
+    font-family: monospace;
+    font-weight: 600;
+    color: #fbbf24;
+}
+
+.stale {
+    color: #fbbf24;
+}
+
+.statusBadge {
+    display: inline-flex;
+    padding: 0.2rem 0.6rem;
+    border-radius: 9999px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+}
+
+.statusProposed     { background: rgba(245,158,11,0.1); color: #fbbf24; border: 1px solid rgba(245,158,11,0.25); }
+.statusPassed       { background: rgba(59,130,246,0.1); color: #60a5fa; border: 1px solid rgba(59,130,246,0.25); }
+.statusTransitional { background: rgba(139,92,246,0.1); color: #a78bfa; border: 1px solid rgba(139,92,246,0.25); }
+.statusEnforced     { background: rgba(34,197,94,0.1);  color: #4ade80; border: 1px solid rgba(34,197,94,0.25); }
+
+.srOnly {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+    .pageContainer { padding: 1rem 0.75rem; padding-top: calc(var(--nav-height, 4rem) + 1rem); }
+    .title { font-size: 1.6rem; }
+}

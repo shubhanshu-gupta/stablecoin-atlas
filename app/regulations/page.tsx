@@ -2,7 +2,9 @@ import React from 'react';
 import { Metadata } from 'next';
 import RegulationsClient from './RegulationsClient';
 import { REGULATORY_FRAMEWORKS } from '@/lib/data';
-import { isStale, latestVerification } from '@/lib/regulations';
+import { isStale, latestVerification, todayISO, upcomingDeadlines } from '@/lib/regulations';
+
+const DEADLINE_WINDOW_DAYS = 90;
 
 const BASE_URL = 'https://stablecoinatlas.app';
 
@@ -10,7 +12,7 @@ const BASE_URL = 'https://stablecoinatlas.app';
 export const revalidate = 86400;
 
 export const metadata: Metadata = {
-    title: 'Stablecoin Regulatory Tracker: Global Framework Status | Stablecoin Atlas',
+    title: 'Stablecoin Regulatory Tracker: Global Framework Status',
     description: 'Track stablecoin regulation across 7 jurisdictions — EU (MiCA), US (GENIUS Act), Singapore (MAS), Hong Kong (HKMA), Japan (FSA), UK (FCA), UAE (CBUAE/VARA). Status, requirements, and source links.',
     keywords: ['stablecoin regulation by country', 'GENIUS Act vs MiCA', 'MAS stablecoin framework requirements', 'HKMA stablecoin license', 'stablecoin regulatory tracker', 'MiCA regulation', 'FCA stablecoin'],
     alternates: { canonical: `${BASE_URL}/regulations` },
@@ -58,6 +60,8 @@ export default function RegulationsPage() {
             <RegulationsClient
                 frameworks={REGULATORY_FRAMEWORKS}
                 staleSlugs={REGULATORY_FRAMEWORKS.filter(f => isStale(f)).map(f => f.jurisdiction_slug)}
+                deadlines={upcomingDeadlines(REGULATORY_FRAMEWORKS, { fromDate: todayISO(), withinDays: DEADLINE_WINDOW_DAYS })}
+                deadlineWindowDays={DEADLINE_WINDOW_DAYS}
             />
         </main>
     );

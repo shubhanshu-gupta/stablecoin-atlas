@@ -1,7 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { REGULATORY_FRAMEWORKS } from '@/lib/data';
-import { FLAG_MAP } from '@/lib/regulations';
+import { FLAG_MAP, todayISO, upcomingDeadlines } from '@/lib/regulations';
 import styles from './regulatory-pulse.module.css';
 
 function getStatusLabel(status: string): string {
@@ -24,16 +24,7 @@ function getStatusClass(status: string, s: Record<string, string>): string {
 }
 
 export function RegulatoryPulse() {
-    // Collect all upcoming deadlines across all frameworks and sort by date
-    const today = new Date().toISOString().split('T')[0];
-    const upcomingDeadlines = REGULATORY_FRAMEWORKS
-        .flatMap(f =>
-            f.upcoming_deadlines
-                .filter(d => d.date >= today)
-                .map(d => ({ ...d, jurisdiction: f.jurisdiction_name, slug: f.jurisdiction_slug }))
-        )
-        .sort((a, b) => a.date.localeCompare(b.date))
-        .slice(0, 4);
+    const deadlines = upcomingDeadlines(REGULATORY_FRAMEWORKS, { fromDate: todayISO(), limit: 4 });
 
     return (
         <section className={styles.section} id="regulatory-pulse" aria-label="Regulatory Pulse">
@@ -66,11 +57,11 @@ export function RegulatoryPulse() {
             </div>
 
             {/* Upcoming Deadlines Strip */}
-            {upcomingDeadlines.length > 0 && (
+            {deadlines.length > 0 && (
                 <div className={styles.deadlinesBox}>
                     <div className={styles.deadlinesLabel}>⏳ Upcoming Deadlines</div>
                     <div className={styles.deadlinesList}>
-                        {upcomingDeadlines.map((d, i) => (
+                        {deadlines.map((d, i) => (
                             <Link key={i} href={`/regulations/${d.slug}`} className={styles.deadlineItem}>
                                 <span className={styles.deadlineDate}>{d.date}</span>
                                 <span className={styles.deadlineFlag}>{FLAG_MAP[d.slug]}</span>

@@ -119,6 +119,12 @@ export interface RegulatoryDeadline {
     source_type: SourceType;
 }
 
+/** One editorial update to a framework record, shown in the "What changed" feed. */
+export interface RegulatoryChange {
+    date: string;
+    summary: string;
+}
+
 /** A parallel sub-regime within one jurisdiction (e.g. UAE: CBUAE / VARA / ADGM). */
 export interface RegulatoryRegime {
     name: string;
@@ -148,6 +154,8 @@ export interface RegulatoryFramework {
     jurisdiction_slug: string;
     jurisdiction_name: string;
     framework_name: string;
+    /** Short label for titles and comparisons, e.g. "GENIUS Act", "MiCA". */
+    framework_short_name: string;
     regulators: string[];
     status: 'proposed' | 'passed' | 'in_force_transitional' | 'enforced';
     status_note: string;
@@ -165,6 +173,8 @@ export interface RegulatoryFramework {
     sources: RegulatorySource[];
     /** Terms used to match Latest news items to this jurisdiction. */
     news_keywords: string[];
+    /** Editorial change log, newest first. */
+    changelog: RegulatoryChange[];
     /** When an editor last checked this record against its sources. Drives staleness. */
     last_verified_at: string;
     /** When the next scheduled review is due. */

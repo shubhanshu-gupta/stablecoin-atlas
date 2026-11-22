@@ -138,6 +138,13 @@
     color: var(--text-secondary, #9ca3af);
 }
 
+.compareLink {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--primary, #6366f1);
+    margin-left: auto;
+}
+
 /* ─── Cards ─────────────────────────────────────────────────────────────── */
 .card {
     background: var(--glass-surface, rgba(255,255,255,0.03));
@@ -417,6 +424,51 @@
 
 .cardIntro .sourceTag {
     margin-top: 0;
+}
+
+/* ─── What changed ───────────────────────────────────────────────────────── */
+.changelog {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.changelogItem {
+    display: grid;
+    grid-template-columns: 6.5rem 1fr;
+    gap: 1rem;
+    align-items: baseline;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.changelogItem:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.changelogDate {
+    font-family: monospace;
+    font-size: 0.8rem;
+    color: var(--secondary, #06b6d4);
+    white-space: nowrap;
+}
+
+.changelogSummary {
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: var(--foreground, #ededed);
+    margin: 0;
+}
+
+@media (max-width: 640px) {
+    .changelogItem {
+        grid-template-columns: 1fr;
+        gap: 0.25rem;
+    }
 }
 
 /* ─── Regimes ────────────────────────────────────────────────────────────── */
