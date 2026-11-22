@@ -1,3 +1,31 @@
+import { unstable_cache } from 'next/cache';
+
+export type SupplyPoint = { date: string; value: number };
+
+/**
+ * Daily circulating supply (USD) for one DefiLlama stablecoin id.
+ *
+ * The raw /stablecoin/{id} response is 10–30MB, over Next's 2MB fetch-cache limit, so a plain
+ * `fetch` with `revalidate` was silently never cached and re-downloaded on every render. Instead we
+ * cache the mapped series, which is a small fraction of that. Failures throw so they are not cached.
+ */
+async function fetchSupplyHistory(llamaId: string): Promise<SupplyPoint[]> {
+    const res = await fetch(`https://stablecoins.llama.fi/stablecoin/${llamaId}`, { cache: 'no-store' });
+    if (!res.ok) throw new Error(`DefiLlama stablecoin ${llamaId}: HTTP ${res.status}`);
+    const data = await res.json();
+    if (!Array.isArray(data.tokens)) throw new Error(`DefiLlama stablecoin ${llamaId}: missing tokens`);
+    return data.tokens.map((t: { date: number; circulating?: { peggedUSD?: number } }) => ({
+        date: new Date(t.date * 1000).toISOString(),
+        value: t.circulating?.peggedUSD || 0,
+    }));
+}
+
+/** Hourly-refreshed series, for the homepage dashboard's 7d/30d changes. */
+export const getSupplyHistory = unstable_cache(fetchSupplyHistory, ['defillama-supply-history'], { revalidate: 3600 });
+
+/** Daily-refreshed series, for stablecoin entity pages (which revalidate daily). */
+const getSupplyHistoryDaily = unstable_cache(fetchSupplyHistory, ['defillama-supply-history-daily'], { revalidate: 86400 });
+
 export type MarketData = {
     market_cap: number | null;
     volume_24h: number | null;
@@ -92,18 +120,9 @@ export async function getMarketData(stablecoinId: string): Promise<MarketData> {
                 }
             }
 
-            // Fetch historical supply for this specific coin
+            // Historical supply for this specific coin
             try {
-                const histRes = await fetch(`https://stablecoins.llama.fi/stablecoin/${dlCoin.id}`, fetchOptions);
-                if (histRes.ok) {
-                    const histData = await histRes.json();
-                    if (histData.tokens && Array.isArray(histData.tokens)) {
-                        supply_history = histData.tokens.map((t: any) => ({
-                            date: new Date(t.date * 1000).toISOString(),
-                            value: t.circulating?.peggedUSD || 0
-                        }));
-                    }
-                }
+                supply_history = await getSupplyHistoryDaily(String(dlCoin.id));
             } catch (err) {
                 console.error(`Error fetching historical data for ${dlCoin.id}:`, err);
             }

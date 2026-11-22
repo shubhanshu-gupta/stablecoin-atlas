@@ -18,7 +18,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
     
     if (!coinsParam || typeof coinsParam !== 'string') {
         return {
-            title: 'Compare Stablecoins | Stablecoin Atlas',
+            title: 'Compare Stablecoins',
             description: 'Compare leading stablecoins by reserve backing, market cap, regulatory status, and more.',
             alternates: {
                 canonical: `${BASE_URL}/compare`,
@@ -30,14 +30,14 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
     const validCoins = STABLECOINS.filter(c => coinIds.includes(c.id));
     
     if (validCoins.length === 0) {
-        return { title: 'Compare Stablecoins | Stablecoin Atlas' };
+        return { title: 'Compare Stablecoins' };
     }
 
     const titleStr = validCoins.map(c => c.ticker).join(' vs ');
     const canonicalUrl = `${BASE_URL}/compare?coins=${coinIds.join(',')}`;
 
     return {
-        title: `Compare ${titleStr} | Stablecoin Atlas`,
+        title: `Compare ${titleStr}`,
         description: `Compare ${titleStr} on reserve backing, attestation frequency, and regulatory compliance.`,
         alternates: {
             canonical: canonicalUrl,

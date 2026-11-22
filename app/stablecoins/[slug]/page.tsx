@@ -40,7 +40,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     const canonicalUrl = `${BASE_URL}/stablecoins/${slug}`;
 
     return {
-        title: `${stablecoin.name} (${stablecoin.ticker}): Reserve Backing, Attestation & Regulatory Status | Stablecoin Atlas`,
+        title: `${stablecoin.name} (${stablecoin.ticker}): Reserve Backing, Attestation & Regulatory Status`,
         description: stablecoin.summary,
         alternates: {
             canonical: canonicalUrl,

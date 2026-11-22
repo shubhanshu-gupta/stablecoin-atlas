@@ -55,7 +55,7 @@ export function IssuerLeaderboard({ data }: { data: LeaderboardItem[] }) {
     };
 
     const sortedData = React.useMemo(() => {
-        let sortableItems = [...data];
+        const sortableItems = [...data];
         if (sortConfig !== null) {
             sortableItems.sort((a, b) => {
                 const aVal = a[sortConfig.key] || 0;

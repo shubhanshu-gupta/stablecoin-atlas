@@ -12,7 +12,7 @@ export default function TermsPage() {
             <p style={{ marginBottom: '2rem', fontStyle: 'italic', opacity: 0.8 }}>Last Updated: March 2026</p>
 
             <p style={{ marginBottom: '1.5rem', lineHeight: '1.7' }}>
-                By accessing and using Stablecoin Atlas ("we", "our", or "the Site"), you agree to comply with and be bound by the following Terms of Use. Please read them carefully.
+                By accessing and using Stablecoin Atlas (&ldquo;we&rdquo;, &ldquo;our&rdquo;, or &ldquo;the Site&rdquo;), you agree to comply with and be bound by the following Terms of Use. Please read them carefully.
             </p>
 
             <h2 style={{ fontSize: '1.75rem', marginTop: '2.5rem', marginBottom: '1rem' }}>1. Informational Purposes Only</h2>

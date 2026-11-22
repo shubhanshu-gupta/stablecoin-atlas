@@ -20,7 +20,7 @@ export default function DisclaimerPage() {
 
             <ul style={{ paddingLeft: '1.5rem', marginBottom: '1.5rem', lineHeight: '1.7' }}>
                 <li style={{ marginBottom: '0.5rem' }}>
-                    <strong>No Guarantees:</strong> We do not guarantee that any "stablecoin" will maintain its peg. Past performance of a digital asset is not indicative of future results.
+                    <strong>No Guarantees:</strong> We do not guarantee that any &ldquo;stablecoin&rdquo; will maintain its peg. Past performance of a digital asset is not indicative of future results.
                 </li>
                 <li style={{ marginBottom: '0.5rem' }}>
                     <strong>Do Your Own Research (DYOR):</strong> You must conduct your own due diligence before interacting with any decentralized finance (DeFi) protocols, smart contracts, or centralized exchanges (CEX).

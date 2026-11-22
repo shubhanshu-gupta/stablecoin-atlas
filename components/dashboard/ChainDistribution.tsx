@@ -49,7 +49,7 @@ export function ChainDistribution({ data }: { data: ChainItem[] }) {
                 <h3 className={styles.cardTitle}>Chain Distribution</h3>
             </div>
             <div style={{ width: '100%', height: 350 }}>
-                <ResponsiveContainer>
+                <ResponsiveContainer width="100%" height="100%" initialDimension={{ width: 800, height: 350 }}>
                     <BarChart data={data} layout="vertical" margin={{ top: 0, right: 30, left: 10, bottom: 0 }}>
                         <XAxis type="number" hide />
                         <YAxis dataKey="name" type="category" axisLine={false} tickLine={false} width={80} style={{ fill: '#ccc', fontSize: '13px' }} />

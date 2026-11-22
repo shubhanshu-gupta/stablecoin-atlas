@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { getSupplyHistory } from '@/lib/api/marketData';
 
 export const revalidate = 3600; // Cache for 60 minutes
 
@@ -74,13 +75,9 @@ export async function GET() {
         // 3. Leaderboard
         const top10Coins = validCoins.slice(0, 10);
 
-        // Fetch historical data for top 10 coins
+        // Daily supply history for the top 10 coins (cached; null if DefiLlama fails for a coin)
         const coinHistories = await Promise.all(
-            top10Coins.map((coin: any) =>
-                fetch(`https://stablecoins.llama.fi/stablecoin/${coin.id}`, { next: { revalidate: 3600 } })
-                    .then(res => res.json())
-                    .catch(() => null)
-            )
+            top10Coins.map((coin: any) => getSupplyHistory(String(coin.id)).catch(() => null))
         );
 
         const leaderboard = top10Coins.map((coin: any, index: number) => {
@@ -93,13 +90,12 @@ export async function GET() {
             let change7d = null;
             let change30d = null;
 
-            if (history && history.tokens && history.tokens.length > 0) {
+            if (history && history.length > 0) {
                 const currentSupply = coin.circulating?.peggedUSD || 0;
 
-                // tokens array usually has daily snapshots
-                const tokens = history.tokens;
-                const token7dAgo = tokens.length >= 8 ? tokens[tokens.length - 8].circulating?.peggedUSD : null;
-                const token30dAgo = tokens.length >= 31 ? tokens[tokens.length - 31].circulating?.peggedUSD : null;
+                // One point per day
+                const token7dAgo = history.length >= 8 ? history[history.length - 8].value : null;
+                const token30dAgo = history.length >= 31 ? history[history.length - 31].value : null;
 
                 if (token7dAgo && token7dAgo > 0) {
                     change7d = ((currentSupply - token7dAgo) / token7dAgo) * 100;

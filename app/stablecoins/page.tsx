@@ -4,7 +4,7 @@ import DirectoryClient from './DirectoryClient';
 import { STABLECOINS, COMPANIES, CORRIDORS } from '@/lib/data';
 
 export const metadata: Metadata = {
-    title: 'Stablecoin Directory: Regulated Stablecoins, Reserve Attestations & Status | Stablecoin Atlas',
+    title: 'Stablecoin Directory: Regulated Stablecoins, Reserve Attestations & Status',
     description: 'Browse all regulated stablecoins. Compare reserve attestations, regulatory status, chain support and depeg history. Curated by Stablecoin Atlas.',
     openGraph: {
         title: 'Stablecoin Directory: Regulated Stablecoins, Reserve Attestations & Status | Stablecoin Atlas',
