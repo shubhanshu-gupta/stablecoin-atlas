@@ -1,4 +1,5 @@
 import { unstable_cache } from 'next/cache';
+import { STABLECOINS } from '@/lib/data';
 
 export type SupplyPoint = { date: string; value: number };
 
@@ -34,18 +35,6 @@ export type MarketData = {
     supply_history?: { date: string; value: number }[];
 };
 
-const COINGECKO_ID_MAP: Record<string, string> = {
-    usdc: 'usd-coin',
-    usdt: 'tether',
-    pyusd: 'paypal-usd',
-    xsgd: 'xsgd',
-    eurc: 'euro-coin',
-    fdusd: 'first-digital-usd',
-    eurs: 'stasis-eurs',
-    gbpt: 'tether-gbp',
-    dai: 'dai',
-    usdp: 'paxos-standard',
-};
 
 // Next.js caching configuration
 const fetchOptions: RequestInit = {
@@ -53,7 +42,7 @@ const fetchOptions: RequestInit = {
 };
 
 export async function getMarketData(stablecoinId: string): Promise<MarketData> {
-    const geckoId = COINGECKO_ID_MAP[stablecoinId];
+    const geckoId = STABLECOINS.find(c => c.id === stablecoinId)?.coingecko_id;
     if (!geckoId) {
         return { market_cap: null, volume_24h: null, supply_change_30d: null, chain_distribution: [], supply_history: [] };
     }

@@ -4,7 +4,10 @@ import { useRouter } from 'next/navigation';
 import styles from './dashboard.module.css';
 
 interface LeaderboardItem {
+    /** DefiLlama asset id — a row key only. */
     id: string;
+    /** Atlas entity page slug, or null when the coin has no page yet. */
+    atlasSlug: string | null;
     symbol: string;
     name: string;
     pegType: string;
@@ -101,22 +104,33 @@ export function IssuerLeaderboard({ data }: { data: LeaderboardItem[] }) {
                         </tr>
                     </thead>
                     <tbody>
-                        {sortedData.map((coin, index) => (
+                        {sortedData.map((coin, index) => {
+                            const href = coin.atlasSlug ? `/stablecoins/${coin.atlasSlug}` : null;
+                            const label = (
+                                <>
+                                    {coin.symbol}
+                                    <span style={{ color: 'var(--text-secondary)', marginLeft: '0.5rem', fontWeight: 400 }}>{coin.name}</span>
+                                    {REGULATED_COINS.includes(coin.symbol) && (
+                                        <span className={styles.regulatedBadge}>Regulated</span>
+                                    )}
+                                </>
+                            );
+                            return (
                             <React.Fragment key={coin.id}>
                                 <tr
-                                    className={styles.rowClickable}
-                                    onClick={() => router.push(`/stablecoins/${coin.id}`)}
-                                    title={`View ${coin.name} entity page`}
+                                    className={href ? styles.rowClickable : undefined}
+                                    onClick={href ? () => router.push(href) : undefined}
+                                    title={href ? `View ${coin.name} entity page` : undefined}
                                 >
                                     <td>{index + 1}</td>
                                     <td style={{ fontWeight: 500 }}>
-                                        <Link href={`/stablecoins/${coin.id}`} style={{ textDecoration: 'none', color: 'inherit' }}>
-                                            {coin.symbol}
-                                            <span style={{ color: 'var(--text-secondary)', marginLeft: '0.5rem', fontWeight: 400 }}>{coin.name}</span>
-                                            {REGULATED_COINS.includes(coin.symbol) && (
-                                                <span className={styles.regulatedBadge}>Regulated</span>
-                                            )}
-                                        </Link>
+                                        {href ? (
+                                            <Link href={href} style={{ textDecoration: 'none', color: 'inherit' }}>
+                                                {label}
+                                            </Link>
+                                        ) : (
+                                            label
+                                        )}
                                     </td>
                                     <td>{getPegIcon(coin.pegType)}</td>
                                     <td>{formatCurrency(coin.marketCap)}</td>
@@ -126,7 +140,8 @@ export function IssuerLeaderboard({ data }: { data: LeaderboardItem[] }) {
                                     <td>{coin.chains}</td>
                                 </tr>
                             </React.Fragment>
-                        ))}
+                            );
+                        })}
                     </tbody>
                 </table>
             </div>

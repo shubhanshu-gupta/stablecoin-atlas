@@ -60,6 +60,8 @@ export type Stablecoin = {
     id: string;
     name: string; // e.g., 'USDC', 'XSGD'
     ticker: string;
+    /** CoinGecko id; also how DefiLlama data (which carries gecko_id) is matched to this page. */
+    coingecko_id: string;
     issuer_company_id: string;
     peg_currency: 'USD' | 'EUR' | 'SGD' | 'GBP' | 'Other';
     type: 'Fiat-Backed' | 'Algorithmic' | 'Commodity-Backed' | 'CDP';

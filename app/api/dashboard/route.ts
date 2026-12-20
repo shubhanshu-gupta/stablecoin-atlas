@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { getSupplyHistory } from '@/lib/api/marketData';
+import { STABLECOIN_SLUG_BY_COINGECKO_ID } from '@/lib/data';
 
 export const revalidate = 3600; // Cache for 60 minutes
 
@@ -107,7 +108,10 @@ export async function GET() {
             }
 
             return {
+                // DefiLlama's numeric asset id: a stable row key, NOT an Atlas page slug.
                 id: coin.id,
+                // Atlas entity page for this coin, matched via CoinGecko id; null when the Atlas has no page.
+                atlasSlug: (coin.gecko_id && STABLECOIN_SLUG_BY_COINGECKO_ID[coin.gecko_id]) || null,
                 symbol: coin.symbol,
                 name: coin.name,
                 pegType: coin.pegType || 'peggedUSD',

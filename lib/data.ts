@@ -52,6 +52,7 @@ export const COMPANIES: Company[] = [
 export const STABLECOINS: Stablecoin[] = [
     {
         id: 'usdc',
+        coingecko_id: 'usd-coin',
         name: 'USD Coin',
         ticker: 'USDC',
         issuer_company_id: 'circle',
@@ -92,6 +93,7 @@ export const STABLECOINS: Stablecoin[] = [
     },
     {
         id: 'usdt',
+        coingecko_id: 'tether',
         name: 'Tether USD',
         ticker: 'USDT',
         issuer_company_id: 'tether',
@@ -128,6 +130,7 @@ export const STABLECOINS: Stablecoin[] = [
     },
     {
         id: 'pyusd',
+        coingecko_id: 'paypal-usd',
         name: 'PayPal USD',
         ticker: 'PYUSD',
         issuer_company_id: 'paxos',
@@ -160,6 +163,7 @@ export const STABLECOINS: Stablecoin[] = [
     },
     {
         id: 'xsgd',
+        coingecko_id: 'xsgd',
         name: 'XSGD',
         ticker: 'XSGD',
         issuer_company_id: 'straitsx',
@@ -195,6 +199,7 @@ export const STABLECOINS: Stablecoin[] = [
     },
     {
         id: 'eurc',
+        coingecko_id: 'euro-coin',
         name: 'EURC',
         ticker: 'EURC',
         issuer_company_id: 'circle',
@@ -228,6 +233,7 @@ export const STABLECOINS: Stablecoin[] = [
     },
     {
         id: 'fdusd',
+        coingecko_id: 'first-digital-usd',
         name: 'First Digital USD',
         ticker: 'FDUSD',
         issuer_company_id: 'first_digital',
@@ -257,6 +263,7 @@ export const STABLECOINS: Stablecoin[] = [
     },
     {
         id: 'eurs',
+        coingecko_id: 'stasis-eurs',
         name: 'STASIS EURO',
         ticker: 'EURS',
         issuer_company_id: 'stasis',
@@ -286,6 +293,7 @@ export const STABLECOINS: Stablecoin[] = [
     },
     {
         id: 'gbpt',
+        coingecko_id: 'tether-gbp',
         name: 'Tether GBP',
         ticker: 'GBPT',
         issuer_company_id: 'tether',
@@ -314,6 +322,7 @@ export const STABLECOINS: Stablecoin[] = [
     },
     {
         id: 'dai',
+        coingecko_id: 'dai',
         name: 'DAI / USDS',
         ticker: 'DAI',
         issuer_company_id: 'sky',
@@ -346,6 +355,7 @@ export const STABLECOINS: Stablecoin[] = [
     },
     {
         id: 'usdp',
+        coingecko_id: 'paxos-standard',
         name: 'Pax Dollar',
         ticker: 'USDP',
         issuer_company_id: 'paxos',
@@ -377,6 +387,11 @@ export const STABLECOINS: Stablecoin[] = [
         created_at: '2026-04-01'
     }
 ];
+
+/** CoinGecko id → Atlas entity page slug. Market feeds (CoinGecko, DefiLlama's gecko_id) are matched through this. */
+export const STABLECOIN_SLUG_BY_COINGECKO_ID: Record<string, string> = Object.fromEntries(
+    STABLECOINS.map(c => [c.coingecko_id, c.id])
+);
 
 export const CORRIDORS: Corridor[] = [
     {
