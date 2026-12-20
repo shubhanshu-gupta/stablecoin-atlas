@@ -80,9 +80,9 @@ export default async function JurisdictionDetailPage({ params }: { params: Promi
     const stale = isStale(framework);
     const jurisdictionId = JURISDICTION_ID_MAP[slug];
 
-    // Stablecoins on the Atlas whose regulatory alignment covers this jurisdiction
+    // Stablecoins on the Atlas assessed as Aligned for this jurisdiction (not Unknown / Under review)
     const alignedStablecoins = STABLECOINS.filter(coin =>
-        coin.regulatory_alignments?.some(ra => ra.jurisdiction_id === jurisdictionId)
+        coin.regulatory_alignments?.some(ra => ra.jurisdiction_id === jurisdictionId && ra.status === 'Aligned')
     );
 
     const articleJsonLd = {

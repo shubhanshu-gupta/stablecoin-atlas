@@ -29,6 +29,11 @@ export default function ReservePanel({ stablecoin }: { stablecoin: Stablecoin })
                                 )}
                             </div>
                         ))
+                    ) : stablecoin.latest_attestation_url ? (
+                        // A breakdown exists in the issuer's reports; the Atlas just hasn't captured percentages.
+                        <a href={stablecoin.latest_attestation_url} target="_blank" rel="noopener noreferrer" className={styles.link}>
+                            See latest attestation
+                        </a>
                     ) : (
                         <span className={styles.emptyState}>Not publicly available</span>
                     )}

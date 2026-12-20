@@ -41,7 +41,8 @@ export const REGULATORS: Regulator[] = [
 
 export const COMPANIES: Company[] = [
     { id: 'circle', name: 'Circle', category: 'Issuer', jurisdiction_ids: ['us', 'sg', 'eu'], website_url: 'https://www.circle.com' },
-    { id: 'paxos', name: 'Paxos', category: 'Issuer', jurisdiction_ids: ['us', 'sg'], website_url: 'https://paxos.com' },
+    { id: 'paxos', name: 'Paxos', category: 'Issuer', jurisdiction_ids: ['us', 'sg', 'eu'], website_url: 'https://paxos.com' },
+    { id: 'ripple', name: 'Ripple', category: 'Issuer', jurisdiction_ids: ['us', 'uae'], website_url: 'https://ripple.com' },
     { id: 'straitsx', name: 'StraitsX', category: 'Issuer', jurisdiction_ids: ['sg'], website_url: 'https://straitsx.com' },
     { id: 'tether', name: 'Tether', category: 'Issuer', jurisdiction_ids: [], website_url: 'https://tether.to' },
     { id: 'first_digital', name: 'First Digital', category: 'Issuer', jurisdiction_ids: [], website_url: 'https://firstdigitallabs.com' },
@@ -385,6 +386,93 @@ export const STABLECOINS: Stablecoin[] = [
         ],
         last_verified_at: '2026-04-20',
         created_at: '2026-04-01'
+    },
+    {
+        // Sources: Paxos USDG docs (issuers, regulators, redemption, addresses), launch releases, transparency page.
+        id: 'usdg',
+        coingecko_id: 'global-dollar',
+        name: 'Global Dollar',
+        ticker: 'USDG',
+        issuer_company_id: 'paxos',
+        peg_currency: 'USD',
+        type: 'Fiat-Backed',
+        summary: 'A US dollar stablecoin issued by Paxos in Singapore under an MAS Major Payment Institution licence and in the EU under MiCA, distributed through the Global Dollar Network of partners.',
+        badges: ['REGULATED_FRAMEWORK_ALIGNED', 'REDEMPTION_POLICY_DISCLOSED', 'ATTESTATION_OR_AUDIT_LINKED'],
+        backing_description: 'Backed 1:1 by US dollar deposits, short-duration US government securities and other cash equivalents, held in segregated accounts.',
+        reserve_composition: [],
+        attestation_frequency: 'monthly',
+        latest_attestation_url: 'https://paxos.com/usdg-transparency',
+        latest_attestation_date: '2026-10',
+        attestation_provider: 'KPMG LLP (since Feb 2026; Enrome LLP before)',
+        redemption_policy_url: 'https://docs.paxos.com/guides/stablecoin/usdg',
+        redemption_policy_notes: 'Fully redeemable from Paxos one-to-one for US dollars (1 USDG = 1 USD) via the Paxos platform.',
+        depeg_events: [],
+        regulatory_alignments: [
+            { jurisdiction_id: 'sg', framework: 'Payment Services Act — Major Payment Institution licence', status: 'Aligned', basis: 'Issued by Paxos Digital Singapore Pte. Ltd., a Major Payment Institution supervised by MAS.', evidence_url: 'https://docs.paxos.com/guides/stablecoin/usdg', last_reviewed_at: '2026-12-20' },
+            { jurisdiction_id: 'eu', framework: 'MiCA (e-money token)', status: 'Aligned', basis: 'Issued in the EU by Paxos Issuance Europe Oy, supervised by FIN-FSA, in compliance with MiCA.', evidence_url: 'https://docs.paxos.com/guides/stablecoin/usdg', last_reviewed_at: '2026-12-20' },
+        ],
+        supported_chains: [
+            { chain_name: 'Ethereum', contract_address: '0xe343167631d89B6Ffc58B88d6b7fB0228795491D', explorer_url: 'https://etherscan.io/token/0xe343167631d89B6Ffc58B88d6b7fB0228795491D', bridge_supported: true },
+            { chain_name: 'Solana', contract_address: '2u1tszSeqZ3qBWF3uNGPFc8TzMk2tdiwknnRMWGWjGWH', explorer_url: 'https://solscan.io/token/2u1tszSeqZ3qBWF3uNGPFc8TzMk2tdiwknnRMWGWjGWH', bridge_supported: true },
+            { chain_name: 'Arbitrum', contract_address: '0x004B506865409877C9fA29bfb1ebA929984B9bbC', explorer_url: 'https://arbiscan.io/token/0x004B506865409877C9fA29bfb1ebA929984B9bbC', bridge_supported: true },
+            { chain_name: 'Ink', contract_address: '0xe343167631d89B6Ffc58B88d6b7fB0228795491D', explorer_url: 'https://explorer.inkonchain.com/token/0xe343167631d89B6Ffc58B88d6b7fB0228795491D', bridge_supported: true },
+            { chain_name: 'Mantle', contract_address: '0x063C1d1ef6e9099Ce3E8e9AD5C6173d12C49C086', explorer_url: 'https://mantlescan.xyz/token/0x063C1d1ef6e9099Ce3E8e9AD5C6173d12C49C086', bridge_supported: true },
+            { chain_name: 'Robinhood Chain', contract_address: '0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168', explorer_url: 'https://robinhoodchain.blockscout.com/token/0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168', bridge_supported: true },
+            { chain_name: 'X Layer', contract_address: '0x4ae46a509F6b1D9056937BA4500cb143933D2dc8', explorer_url: 'https://web3.okx.com/explorer/xlayer/token/0x4ae46a509F6b1D9056937BA4500cb143933D2dc8', bridge_supported: true },
+        ],
+        notable_events: [
+            { date: '2024-11-01', action_type: 'Other', summary: 'Paxos launches USDG, issued by Paxos Digital Singapore under its MAS Major Payment Institution licence; available first on Ethereum.', evidence_url: 'https://www.paxos.com/blog/paxos-introduces-global-dollar-usdg' },
+            { date: '2025-07-01', action_type: 'License', summary: 'USDG launches in the EU, issued by Paxos Issuance Europe in compliance with MiCA; available on Solana, Ethereum and Ink.', evidence_url: 'https://www.paxos.com/newsroom/global-dollar-(usdg)-launches-in-the-eu' },
+            { date: '2026-02-27', action_type: 'Attestation', summary: 'KPMG LLP takes over the monthly USDG reserve attestations from Enrome LLP.', evidence_url: 'https://paxos.com/usdg-transparency' },
+        ],
+        last_verified_at: '2026-12-20',
+        created_at: '2026-12-20'
+    },
+    {
+        // Sources: Ripple RLUSD docs (issuer, reserves, Deloitte, addresses, explorers), transparency page, NYDFS/DFSA/OCC coverage.
+        id: 'rlusd',
+        coingecko_id: 'ripple-usd',
+        name: 'Ripple USD',
+        ticker: 'RLUSD',
+        issuer_company_id: 'ripple',
+        peg_currency: 'USD',
+        type: 'Fiat-Backed',
+        summary: "A US dollar stablecoin for institutions, issued by Ripple's NYDFS-chartered trust company and live on the XRP Ledger, Ethereum and several Layer 2 networks.",
+        badges: ['REGULATED_FRAMEWORK_ALIGNED', 'REDEMPTION_POLICY_DISCLOSED', 'ATTESTATION_OR_AUDIT_LINKED'],
+        backing_description: 'Backed 1:1 by US Treasury bills with three months or less to maturity, government money market funds, overnight reverse repos and deposits at US-chartered banks, held in segregated reserve accounts under NYDFS stablecoin guidance.',
+        reserve_composition: [],
+        attestation_frequency: 'monthly',
+        latest_attestation_url: 'https://ripple.com/products/stablecoin/transparency/',
+        latest_attestation_date: '2026-10',
+        attestation_provider: 'Deloitte',
+        redemption_policy_url: 'https://docs.ripple.com/products/stablecoin/overview/rlusd',
+        redemption_policy_notes: 'Redeemable 1:1 for US dollars. Direct minting and redemption are limited to enterprise institutions that pass Ripple\'s KYC/AML onboarding.',
+        depeg_events: [],
+        regulatory_alignments: [
+            { jurisdiction_id: 'us', framework: 'NYDFS limited purpose trust charter', status: 'Aligned', basis: 'Issued by Standard Custody & Trust Company, LLC (Ripple Custody & Trust Co.), chartered and supervised by NYDFS; reserves follow NYDFS guidance on USD-backed stablecoins.', evidence_url: 'https://ripple.com/products/stablecoin/transparency/', last_reviewed_at: '2026-12-20' },
+            { jurisdiction_id: 'us', framework: 'GENIUS Act / OCC', status: 'Under review', basis: 'OCC gave final approval to Ripple National Trust Bank on 26 Oct 2026 to manage RLUSD reserves. RLUSD is still issued by the NYDFS trust company; its status as a permitted issuer under the GENIUS Act (effective 18 Jan 2027) is not yet settled.', evidence_url: 'https://theblock.co/news/regulation/2026-10-26-ripple-gains-final-occ-approval-rlusd-431810', last_reviewed_at: '2026-12-20' },
+            { jurisdiction_id: 'uae', framework: 'DFSA Recognised Crypto Token (DIFC)', status: 'Aligned', basis: 'Recognised by the Dubai Financial Services Authority on 3 Jun 2025 for use by DFSA-licensed firms in the DIFC.', evidence_url: 'https://ripple.com/ripple-press/rlusd-stablecoin-dfsa-approval/', last_reviewed_at: '2026-12-20' },
+            { jurisdiction_id: 'jp', framework: 'Payment Services Act — electronic payment instruments', status: 'Aligned', basis: 'Distributed in Japan by SBI VC Trade, a registered electronic payment instruments exchange service provider.', evidence_url: 'https://www.fsa.go.jp/en/regulated/licensed/denshikessaisyudan.pdf', last_reviewed_at: '2026-12-20' },
+        ],
+        supported_chains: [
+            { chain_name: 'XRP Ledger (issuer)', contract_address: 'rMxCKbEDwqr76QuheSUMdEGf4B9xJ8m5De', explorer_url: 'https://livenet.xrpl.org/accounts/rMxCKbEDwqr76QuheSUMdEGf4B9xJ8m5De' },
+            { chain_name: 'Ethereum', contract_address: '0x8292bb45bf1ee4d140127049757c2e0ff06317ed', explorer_url: 'https://etherscan.io/token/0x8292bb45bf1ee4d140127049757c2e0ff06317ed' },
+            { chain_name: 'Base', contract_address: '0x8d58c0c60b8d6b88fa98b291a646db34d0f98258', explorer_url: 'https://basescan.org/token/0x8d58c0c60b8d6b88fa98b291a646db34d0f98258' },
+            { chain_name: 'Ink', contract_address: '0x8d58c0c60b8d6b88fa98b291a646db34d0f98258', explorer_url: 'https://explorer.inkonchain.com/address/0x8d58C0C60B8D6b88Fa98B291a646dB34d0F98258' },
+            { chain_name: 'Optimism', contract_address: '0x8d58c0c60b8d6b88fa98b291a646db34d0f98258', explorer_url: 'https://explorer.optimism.io/token/0x8d58C0C60B8D6b88Fa98B291a646dB34d0F98258' },
+            { chain_name: 'Robinhood Chain', contract_address: '0x8d58c0c60b8d6b88fa98b291a646db34d0f98258', explorer_url: 'https://robinhoodchain.blockscout.com/token/0x8d58C0C60B8D6b88Fa98B291a646dB34d0F98258' },
+            { chain_name: 'Unichain', contract_address: '0x8d58c0c60b8d6b88fa98b291a646db34d0f98258', explorer_url: 'https://unichain.blockscout.com/address/0x8d58C0C60B8D6b88Fa98B291a646dB34d0F98258' },
+            { chain_name: 'XRPL EVM Sidechain', contract_address: '0x8d58c0c60b8d6b88fa98b291a646db34d0f98258', explorer_url: 'https://explorer.xrplevm.org/address/0x8d58C0C60B8D6b88Fa98B291a646dB34d0F98258' },
+        ],
+        notable_events: [
+            { date: '2024-12-10', action_type: 'License', summary: 'NYDFS gives final approval for RLUSD.', evidence_url: 'https://www.theblock.co/news/markets/2024-12-10-rlusd-ripples-stablecoin-gains-approval-from-new-yorks-dept-of-financial-services-330262' },
+            { date: '2024-12-17', action_type: 'Other', summary: 'RLUSD launches, with initial listings on exchanges including Uphold, Bitstamp and Bitso.', evidence_url: 'https://www.fortune.com/crypto/2024/12/16/ripple-announces-launch-rlusd-stablecoin' },
+            { date: '2025-06-03', action_type: 'License', summary: 'Dubai Financial Services Authority recognises RLUSD as a Recognised Crypto Token for use in the DIFC.', evidence_url: 'https://ripple.com/ripple-press/rlusd-stablecoin-dfsa-approval/' },
+            { date: '2025-12-12', action_type: 'License', summary: 'OCC grants conditional approval for Ripple National Trust Bank.', evidence_url: 'https://occ.gov/news-issuances/news-releases/2025/nr-occ-2025-125.html' },
+            { date: '2026-10-26', action_type: 'License', summary: 'OCC grants final approval for Ripple National Trust Bank, which can manage RLUSD reserves; issuance stays with the NYDFS trust company.', evidence_url: 'https://theblock.co/news/regulation/2026-10-26-ripple-gains-final-occ-approval-rlusd-431810' },
+        ],
+        last_verified_at: '2026-12-20',
+        created_at: '2026-12-20'
     }
 ];
 
