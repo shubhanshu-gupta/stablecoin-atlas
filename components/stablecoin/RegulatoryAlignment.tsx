@@ -27,7 +27,7 @@ export default function RegulatoryAlignment({ stablecoin }: { stablecoin: Stable
                                     {reg.jurisdiction_id.toUpperCase()} <span aria-hidden="true" style={{ fontSize: '0.75rem', opacity: 0.6 }}>&rarr;</span>
                                 </div>
                             </Link>
-                            <span className={`${styles.statusBadge} ${reg.status === 'Aligned' ? styles.statusAligned : styles.statusUnknown}`}>
+                            <span className={`${styles.statusBadge} ${reg.status === 'Aligned' ? styles.statusAligned : reg.status === 'Not aligned' ? styles.statusNotAligned : styles.statusUnknown}`}>
                                 {reg.status}
                             </span>
                         </div>

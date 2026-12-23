@@ -37,7 +37,8 @@ export type NotableEvent = {
 export type RegulatoryAlignment = {
     jurisdiction_id: string;
     framework: string;
-    status: 'Aligned' | 'Under review' | 'Not applicable' | 'Unknown';
+    /** 'Not aligned' = issuer or regulator documents show the coin is outside this regime. */
+    status: 'Aligned' | 'Under review' | 'Not aligned' | 'Not applicable' | 'Unknown';
     basis: string;
     evidence_url?: string;
     last_reviewed_at: string;
@@ -64,7 +65,8 @@ export type Stablecoin = {
     coingecko_id: string;
     issuer_company_id: string;
     peg_currency: 'USD' | 'EUR' | 'SGD' | 'GBP' | 'Other';
-    type: 'Fiat-Backed' | 'Algorithmic' | 'Commodity-Backed' | 'CDP';
+    /** 'Synthetic' = dollar value kept by hedged crypto positions rather than cash reserves (e.g. USDe). */
+    type: 'Fiat-Backed' | 'Algorithmic' | 'Commodity-Backed' | 'CDP' | 'Synthetic';
     summary: string;
     badges: string[]; // e.g., 'REGULATED_FRAMEWORK_ALIGNED', 'REDEMPTION_POLICY_DISCLOSED', 'ATTESTATION_OR_AUDIT_LINKED'
     
