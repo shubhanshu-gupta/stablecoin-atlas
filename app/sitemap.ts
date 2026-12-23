@@ -1,5 +1,6 @@
 import { MetadataRoute } from 'next';
-import { STABLECOINS, REGULATORY_FRAMEWORKS } from '@/lib/data';
+import { STABLECOINS, REGULATORY_FRAMEWORKS, COMPANIES, CORRIDORS } from '@/lib/data';
+import { DEFAULT_COMPARE_IDS, canonicalCompareIds } from '@/lib/compare';
 
 export default function sitemap(): MetadataRoute.Sitemap {
     const baseUrl = 'https://stablecoinatlas.app';
@@ -12,11 +13,38 @@ export default function sitemap(): MetadataRoute.Sitemap {
             priority: 1,
         },
         {
-            url: `${baseUrl}/learn`,
+            url: `${baseUrl}/learning`,
             lastModified: new Date(),
             changeFrequency: 'weekly',
             priority: 0.8,
         },
+        // Corridor playbooks
+        ...CORRIDORS.map((c) => ({
+            url: `${baseUrl}/playbooks/${c.id}`,
+            lastModified: new Date(),
+            changeFrequency: 'monthly' as const,
+            priority: 0.7,
+        })),
+        // Companies
+        {
+            url: `${baseUrl}/companies`,
+            lastModified: new Date(),
+            changeFrequency: 'monthly',
+            priority: 0.6,
+        },
+        ...COMPANIES.map((c) => ({
+            url: `${baseUrl}/companies/${c.id}`,
+            lastModified: new Date(),
+            changeFrequency: 'monthly' as const,
+            priority: 0.6,
+        })),
+        // Stablecoin comparison: the default view plus the most-searched head-to-head pairs
+        ...[DEFAULT_COMPARE_IDS, ['usdc', 'usdt'], ['usdc', 'pyusd'], ['usdc', 'eurc'], ['usdc', 'rlusd'], ['usdg', 'usdc']].map((ids) => ({
+            url: `${baseUrl}/compare?coins=${canonicalCompareIds(ids).join(',')}`,
+            lastModified: new Date(),
+            changeFrequency: 'weekly' as const,
+            priority: 0.7,
+        })),
         {
             url: `${baseUrl}/latest`,
             lastModified: new Date(),

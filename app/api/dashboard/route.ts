@@ -1,5 +1,4 @@
 import { NextResponse } from 'next/server';
-import { getSupplyHistory } from '@/lib/api/marketData';
 import { STABLECOIN_SLUG_BY_COINGECKO_ID } from '@/lib/data';
 
 export const revalidate = 3600; // Cache for 60 minutes
@@ -76,36 +75,24 @@ export async function GET() {
         // 3. Leaderboard
         const top10Coins = validCoins.slice(0, 10);
 
-        // Daily supply history for the top 10 coins (cached; null if DefiLlama fails for a coin)
-        const coinHistories = await Promise.all(
-            top10Coins.map((coin: any) => getSupplyHistory(String(coin.id)).catch(() => null))
-        );
+        // 7d/30d changes come from the list's own circulatingPrevWeek / circulatingPrevMonth. We used to
+        // download each coin's full history (~22MB each, ~200MB for the top 10) on every hourly refresh,
+        // which is the likely reason the cached response stopped refreshing on Netlify.
+        const pctChange = (now: number, before: number | undefined) =>
+            before && before > 0 ? ((now - before) / before) * 100 : null;
 
-        const leaderboard = top10Coins.map((coin: any, index: number) => {
+        const leaderboard = top10Coins.map((coin: any) => {
             // Find volume from CoinGecko
             const cgCoin = cgData.find((c: any) => c.symbol.toLowerCase() === coin.symbol.toLowerCase());
             const volume24h = cgCoin ? cgCoin.total_volume : null;
 
-            // Calculate 7d and 30d change
-            const history = coinHistories[index];
-            let change7d = null;
-            let change30d = null;
+            const currentSupply = coin.circulating?.peggedUSD || 0;
+            const change7d = pctChange(currentSupply, coin.circulatingPrevWeek?.peggedUSD);
+            const change30d = pctChange(currentSupply, coin.circulatingPrevMonth?.peggedUSD);
 
-            if (history && history.length > 0) {
-                const currentSupply = coin.circulating?.peggedUSD || 0;
-
-                // One point per day
-                const token7dAgo = history.length >= 8 ? history[history.length - 8].value : null;
-                const token30dAgo = history.length >= 31 ? history[history.length - 31].value : null;
-
-                if (token7dAgo && token7dAgo > 0) {
-                    change7d = ((currentSupply - token7dAgo) / token7dAgo) * 100;
-                }
-
-                if (token30dAgo && token30dAgo > 0) {
-                    change30d = ((currentSupply - token30dAgo) / token30dAgo) * 100;
-                }
-            }
+            // Chains where the coin currently has supply (DefiLlama's list has no `chainBalances` field).
+            const chainCount = Object.values(coin.chainCirculating || {})
+                .filter((c: any) => (c?.current?.peggedUSD || 0) > 0).length;
 
             return {
                 // DefiLlama's numeric asset id: a stable row key, NOT an Atlas page slug.
@@ -116,7 +103,7 @@ export async function GET() {
                 name: coin.name,
                 pegType: coin.pegType || 'peggedUSD',
                 marketCap: coin.circulating?.peggedUSD || 0,
-                chains: Object.keys(coin.chainBalances || {}).length,
+                chains: chainCount,
                 price: coin.price || null,
                 volume24h,
                 change7d,

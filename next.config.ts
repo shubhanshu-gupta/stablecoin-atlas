@@ -5,6 +5,12 @@ const nextConfig: NextConfig = {
   eslint: {
     ignoreDuringBuilds: true,
   },
+  async redirects() {
+    return [
+      // Old footer/sitemap path; the learning hub lives at /learning.
+      { source: '/learn', destination: '/learning', permanent: true },
+    ];
+  },
   images: {
     remotePatterns: [
       {

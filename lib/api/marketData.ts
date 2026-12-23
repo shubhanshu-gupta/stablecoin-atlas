@@ -21,9 +21,6 @@ async function fetchSupplyHistory(llamaId: string): Promise<SupplyPoint[]> {
     }));
 }
 
-/** Hourly-refreshed series, for the homepage dashboard's 7d/30d changes. */
-export const getSupplyHistory = unstable_cache(fetchSupplyHistory, ['defillama-supply-history'], { revalidate: 3600 });
-
 /** Daily-refreshed series, for stablecoin entity pages (which revalidate daily). */
 const getSupplyHistoryDaily = unstable_cache(fetchSupplyHistory, ['defillama-supply-history-daily'], { revalidate: 86400 });
 

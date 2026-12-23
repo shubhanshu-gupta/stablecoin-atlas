@@ -1,6 +1,13 @@
 import Link from 'next/link';
+import { Metadata } from 'next';
 import { CORRIDORS, JURISDICTIONS } from '@/lib/data';
 import styles from './page.module.css';
+
+export const metadata: Metadata = {
+    title: 'Stablecoin Corridor Playbooks: Cross-Border Transfer Guides',
+    description: 'Step-by-step guides for moving money across borders with stablecoins: regulated pathways and safety checklists for each transfer corridor.',
+    alternates: { canonical: 'https://stablecoinatlas.app/playbooks' },
+};
 
 export default function PlaybooksPage() {
     const getFlag = (id: string) => JURISDICTIONS.find(j => j.id === id)?.flag_emoji || '🏳️';

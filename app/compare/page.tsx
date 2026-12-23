@@ -1,7 +1,9 @@
 import React from 'react';
 import { Metadata } from 'next';
+import { redirect } from 'next/navigation';
 import { STABLECOINS, COMPANIES } from '@/lib/data';
 import { getMarketData, MarketData } from '@/lib/api/marketData';
+import { DEFAULT_COMPARE_IDS, parseCompareIds, canonicalCompareIds } from '@/lib/compare';
 import ComparisonTable from '@/components/compare/ComparisonTable';
 import CompareSelector from '@/components/compare/CompareSelector';
 import styles from '@/components/stablecoin/entity.module.css';
@@ -13,50 +15,39 @@ type Props = {
 };
 
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
-    const params = await searchParams;
-    const coinsParam = params.coins;
-    
-    if (!coinsParam || typeof coinsParam !== 'string') {
+    const ids = parseCompareIds((await searchParams).coins);
+
+    if (ids.length === 0) {
         return {
             title: 'Compare Stablecoins',
             description: 'Compare leading stablecoins by reserve backing, market cap, regulatory status, and more.',
-            alternates: {
-                canonical: `${BASE_URL}/compare`,
-            }
+            alternates: { canonical: `${BASE_URL}/compare?coins=${canonicalCompareIds(DEFAULT_COMPARE_IDS).join(',')}` },
         };
     }
 
-    const coinIds = coinsParam.split(',').map(id => id.trim().toLowerCase());
-    const validCoins = STABLECOINS.filter(c => coinIds.includes(c.id));
-    
-    if (validCoins.length === 0) {
-        return { title: 'Compare Stablecoins' };
-    }
-
-    const titleStr = validCoins.map(c => c.ticker).join(' vs ');
-    const canonicalUrl = `${BASE_URL}/compare?coins=${coinIds.join(',')}`;
+    // Title follows the user's order; canonical uses one fixed order so reorderings don't compete in search.
+    const tickers = ids.map(id => STABLECOINS.find(c => c.id === id)!.ticker);
+    const titleStr = tickers.join(' vs ');
+    const canonicalUrl = `${BASE_URL}/compare?coins=${canonicalCompareIds(ids).join(',')}`;
 
     return {
         title: `Compare ${titleStr}`,
         description: `Compare ${titleStr} on reserve backing, attestation frequency, and regulatory compliance.`,
-        alternates: {
-            canonical: canonicalUrl,
-        }
+        alternates: { canonical: canonicalUrl },
+        openGraph: { title: `${titleStr}: Stablecoin Comparison`, url: canonicalUrl, type: 'website' },
     };
 }
 
 export default async function ComparePage({ searchParams }: Props) {
-    const params = await searchParams;
-    const coinsParam = params.coins;
-    
-    let selectedCoins = STABLECOINS;
-    if (coinsParam && typeof coinsParam === 'string') {
-        const coinIds = coinsParam.split(',').map(id => id.trim().toLowerCase());
-        selectedCoins = STABLECOINS.filter(c => coinIds.includes(c.id));
-    } else {
-        // Default to comparing the top 3 if no params are given
-        selectedCoins = STABLECOINS.slice(0, 3);
+    const coinsParam = (await searchParams).coins;
+
+    // No selection at all: send the default comparison to its own shareable URL.
+    if (coinsParam === undefined) {
+        redirect(`/compare?coins=${DEFAULT_COMPARE_IDS.join(',')}`);
     }
+
+    const ids = parseCompareIds(coinsParam);
+    const selectedCoins = ids.map(id => STABLECOINS.find(c => c.id === id)!);
 
     // Fetch market data concurrently
     const marketDataPromises = selectedCoins.map(c => getMarketData(c.id));

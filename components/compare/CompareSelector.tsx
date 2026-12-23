@@ -25,8 +25,8 @@ export default function CompareSelector({ allCoins, selectedIds }: CompareSelect
             newSelection.shift(); // remove oldest if adding too many
         }
 
-        const queryStr = newSelection.length > 0 ? `?coins=${newSelection.join(',')}` : '';
-        router.push(`/compare${queryStr}`, { scroll: false });
+        // Always keep ?coins= (even empty) so clearing the selection doesn't redirect back to the default set.
+        router.push(`/compare?coins=${newSelection.join(',')}`, { scroll: false });
     };
 
     return (

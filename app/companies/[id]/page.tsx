@@ -1,10 +1,24 @@
 import Link from 'next/link';
+import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { COMPANIES, STABLECOINS } from '@/lib/data';
 import styles from './page.module.css';
 
 interface Props {
     params: Promise<{ id: string }>;
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+    const { id } = await params;
+    const company = COMPANIES.find((c) => c.id === id);
+    if (!company) return { title: 'Not Found' };
+    const coins = STABLECOINS.filter(c => c.issuer_company_id === id).map(c => c.ticker);
+    const coinText = coins.length > 0 ? `, issuer of ${coins.join(', ')}` : '';
+    return {
+        title: `${company.name}: Stablecoin ${company.category} Profile`,
+        description: `${company.name}${coinText}: regulatory standing, jurisdictions and stablecoins on Stablecoin Atlas.`,
+        alternates: { canonical: `https://stablecoinatlas.app/companies/${company.id}` },
+    };
 }
 
 export async function generateStaticParams() {

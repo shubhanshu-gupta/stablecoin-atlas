@@ -21,7 +21,7 @@ export default function Footer() {
                     <ul className={styles.links}>
                         <li><Link href="/stablecoins">Stablecoin Directory</Link></li>
                         <li><Link href="/regulations">Regulatory Tracker</Link></li>
-                        <li><Link href="/learn">Learn Basics</Link></li>
+                        <li><Link href="/learning">Learn Basics</Link></li>
                         <li><Link href="/latest">Latest Updates</Link></li>
                         <li><Link href="/playbooks">Playbooks</Link></li>
                         <li><Link href="/careers">Careers</Link></li>

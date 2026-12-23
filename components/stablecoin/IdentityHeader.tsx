@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import styles from './entity.module.css';
 import { Stablecoin, Company } from '@/lib/types';
+import { compareHrefFor } from '@/lib/compare';
 
 interface Props {
     stablecoin: Stablecoin;
@@ -42,7 +43,7 @@ export default function IdentityHeader({ stablecoin, issuer }: Props) {
                 </div>
                 
                 <Link 
-                    href={`/compare?coins=${stablecoin.id},usdc,usdt`} 
+                    href={compareHrefFor(stablecoin.id)}
                     style={{ 
                         padding: '0.4rem 0.8rem', 
                         border: '1px solid var(--glass-border)',
