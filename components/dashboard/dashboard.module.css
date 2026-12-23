@@ -224,7 +224,30 @@
 }
 
 .rowClickable:hover {
-    background: rgba(255, 255, 255, 0.02);
+    background: rgba(255, 255, 255, 0.04);
+}
+
+/* Coin name that links to an Atlas profile: styled as a link so it reads as clickable without hover (touch). */
+.coinLink {
+    color: #60a5fa;
+    text-decoration: none;
+}
+
+.coinLink:hover,
+.coinLink:focus-visible {
+    text-decoration: underline;
+    opacity: 1;
+}
+
+.coinLinkArrow {
+    margin-left: 0.35rem;
+    font-size: 0.8em;
+}
+
+.coinLinkName {
+    color: var(--text-secondary);
+    margin-left: 0.5rem;
+    font-weight: 400;
 }
 
 .accordionRow td {

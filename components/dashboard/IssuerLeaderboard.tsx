@@ -106,14 +106,8 @@ export function IssuerLeaderboard({ data }: { data: LeaderboardItem[] }) {
                     <tbody>
                         {sortedData.map((coin, index) => {
                             const href = coin.atlasSlug ? `/stablecoins/${coin.atlasSlug}` : null;
-                            const label = (
-                                <>
-                                    {coin.symbol}
-                                    <span style={{ color: 'var(--text-secondary)', marginLeft: '0.5rem', fontWeight: 400 }}>{coin.name}</span>
-                                    {REGULATED_COINS.includes(coin.symbol) && (
-                                        <span className={styles.regulatedBadge}>Regulated</span>
-                                    )}
-                                </>
+                            const badge = REGULATED_COINS.includes(coin.symbol) && (
+                                <span className={styles.regulatedBadge}>Regulated</span>
                             );
                             return (
                             <React.Fragment key={coin.id}>
@@ -125,12 +119,15 @@ export function IssuerLeaderboard({ data }: { data: LeaderboardItem[] }) {
                                     <td>{index + 1}</td>
                                     <td style={{ fontWeight: 500 }}>
                                         {href ? (
-                                            <Link href={href} style={{ textDecoration: 'none', color: 'inherit' }}>
-                                                {label}
+                                            <Link href={href} className={styles.coinLink} aria-label={`${coin.symbol} (${coin.name}) profile`}>
+                                                {coin.symbol}
+                                                <span aria-hidden="true" className={styles.coinLinkArrow}>→</span>
                                             </Link>
                                         ) : (
-                                            label
+                                            coin.symbol
                                         )}
+                                        <span className={styles.coinLinkName}>{coin.name}</span>
+                                        {badge}
                                     </td>
                                     <td>{getPegIcon(coin.pegType)}</td>
                                     <td>{formatCurrency(coin.marketCap)}</td>
