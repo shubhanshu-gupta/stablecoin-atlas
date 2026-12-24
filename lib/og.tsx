@@ -4,6 +4,7 @@ import { readFile } from 'fs/promises';
 import path from 'path';
 import { ImageResponse } from 'next/og';
 import type { ReactNode } from 'react';
+import { flagImage } from './ogFlags';
 
 export const OG_SIZE = { width: 1200, height: 630 };
 export const OG_CONTENT_TYPE = 'image/png';
@@ -140,8 +141,20 @@ export function OgFrame({ section, footnote, children }: { section?: string; foo
     );
 }
 
+/**
+ * Renders with no network access: the font is bundled with next/og, and flags come from lib/ogFlags.
+ * Don't add `emoji: 'twemoji'`. It fetches every emoji from a CDN while rendering, and one timed-out
+ * fetch fails the whole Netlify build. Without it, an emoji character renders as nothing, so draw
+ * images with <img> instead of emoji.
+ */
 export function renderOg(node: ReactNode) {
-    return new ImageResponse(node as React.ReactElement, { ...OG_SIZE, emoji: 'twemoji' });
+    return new ImageResponse(node as React.ReactElement, OG_SIZE);
+}
+
+/** A jurisdiction's flag at the size an emoji of `size` px would take (Twemoji's square 36×36 box). */
+export function Flag({ slug, size }: { slug: string; size: number }) {
+    const src = flagImage(slug);
+    return src ? <img src={src} width={size} height={size} alt="" style={{ flexShrink: 0 }} /> : null;
 }
 
 export { LogoMark };

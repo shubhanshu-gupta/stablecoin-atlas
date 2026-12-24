@@ -1,6 +1,6 @@
 import { REGULATORY_FRAMEWORKS } from '@/lib/data';
-import { STATUS_LABELS, flagFor } from '@/lib/regulations';
-import { BRAND, Badge, OG_CONTENT_TYPE, OG_SIZE, OgFrame, STATUS_TONE, longDate, renderOg } from '@/lib/og';
+import { STATUS_LABELS } from '@/lib/regulations';
+import { BRAND, Badge, Flag, OG_CONTENT_TYPE, OG_SIZE, OgFrame, STATUS_TONE, longDate, renderOg } from '@/lib/og';
 
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
@@ -23,7 +23,7 @@ export default async function Image({ params }: { params: Promise<Params> | Para
     return renderOg(
         <OgFrame section="Stablecoin regulation tracker" footnote={`Verified ${longDate(f.last_verified_at)}`}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 34 }}>
-                <div style={{ display: 'flex', fontSize: 132, lineHeight: 1 }}>{flagFor(f.jurisdiction_slug)}</div>
+                <Flag slug={f.jurisdiction_slug} size={132} />
                 <div style={{ display: 'flex', flexDirection: 'column' }}>
                     <div style={{ display: 'flex', fontSize: f.jurisdiction_name.length > 16 ? 66 : 80, fontWeight: 700, color: '#fff', letterSpacing: -2, lineHeight: 1.05 }}>
                         {f.jurisdiction_name}

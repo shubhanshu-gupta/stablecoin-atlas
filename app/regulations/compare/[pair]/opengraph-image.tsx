@@ -1,7 +1,7 @@
 import { REGULATORY_FRAMEWORKS } from '@/lib/data';
-import { DEFAULT_ORDER, FEATURED_FRAMEWORK_COMPARISONS, STATUS_LABELS, flagFor } from '@/lib/regulations';
+import { DEFAULT_ORDER, FEATURED_FRAMEWORK_COMPARISONS, STATUS_LABELS } from '@/lib/regulations';
 import { orderIds, pairSlug, splitPair } from '@/lib/compareUrl';
-import { BRAND, Badge, OG_CONTENT_TYPE, OG_SIZE, OgFrame, STATUS_TONE, longDate, renderOg } from '@/lib/og';
+import { BRAND, Badge, Flag, OG_CONTENT_TYPE, OG_SIZE, OgFrame, STATUS_TONE, longDate, renderOg } from '@/lib/og';
 import { latestDate } from '@/lib/seo';
 
 export const size = OG_SIZE;
@@ -36,7 +36,7 @@ export default async function Image({ params }: { params: Promise<Params> | Para
                             border: `1px solid ${BRAND.border}`, background: 'rgba(255,255,255,0.04)',
                         }}>
                             <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-                                <div style={{ display: 'flex', fontSize: 52, lineHeight: 1 }}>{flagFor(f.jurisdiction_slug)}</div>
+                                <Flag slug={f.jurisdiction_slug} size={52} />
                                 <div style={{ display: 'flex', fontSize: three ? 26 : 32, fontWeight: 700, color: '#fff' }}>{f.jurisdiction_name}</div>
                             </div>
                             <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginTop: 18 }}>
