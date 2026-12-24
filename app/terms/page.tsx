@@ -2,7 +2,8 @@ import { Metadata } from 'next';
 
 export const metadata: Metadata = {
     title: 'Terms of Use',
-    description: 'Read the Terms of Use and Terms of Service for Stablecoin Atlas.',
+    description: 'The terms for using Stablecoin Atlas: content is informational only, not financial, legal or tax advice, and accuracy is not guaranteed.',
+    alternates: { canonical: 'https://stablecoinatlas.app/terms' },
 };
 
 export default function TermsPage() {

@@ -3,6 +3,7 @@
 import React from 'react';
 import { useRouter } from 'next/navigation';
 import styles from './compare.module.css';
+import { compareHref } from '@/lib/compareUrl';
 
 interface CompareSelectorProps {
     allCoins: { id: string; name: string; ticker: string }[];
@@ -25,8 +26,8 @@ export default function CompareSelector({ allCoins, selectedIds }: CompareSelect
             newSelection.shift(); // remove oldest if adding too many
         }
 
-        // Always keep ?coins= (even empty) so clearing the selection doesn't redirect back to the default set.
-        router.push(`/compare?coins=${newSelection.join(',')}`, { scroll: false });
+        // Two or more coins get the clean pair URL (/compare/usdc-vs-usdt); 0–1 stay on ?coins=.
+        router.push(compareHref('/compare', newSelection, allCoins.map(c => c.id), 'coins'), { scroll: false });
     };
 
     return (

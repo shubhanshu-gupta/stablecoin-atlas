@@ -1,8 +1,9 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-    title: 'About Us',
-    description: 'Learn about Stablecoin Atlas and our mission to demystify cryptocurrencies, digital assets, and stablecoins.',
+    title: 'What Is Stablecoin Atlas? About the Project',
+    description: 'Stablecoin Atlas is a regulated-first guide to stablecoins: source-linked data on issuers, reserves and regulation, plus playbooks and news.',
+    alternates: { canonical: 'https://stablecoinatlas.app/about' },
 };
 
 export default function AboutPage() {

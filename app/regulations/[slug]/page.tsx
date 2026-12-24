@@ -9,10 +9,12 @@ import {
     STATUS_CLASS_KEYS,
     STALE_THRESHOLD_DAYS,
     flagFor,
+    frameworkCompareHref,
     isStale,
     sourceHost,
 } from '@/lib/regulations';
 import RelatedNews from '@/components/stablecoin/RelatedNews';
+import { regulationTitle, regulationDescription, regulationFaq } from '@/lib/seoContent';
 import styles from './detail.module.css';
 
 const BASE_URL = 'https://stablecoinatlas.app';
@@ -52,9 +54,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     if (!framework) return { title: 'Not Found' };
 
     const canonicalUrl = `${BASE_URL}/regulations/${slug}`;
+    const description = regulationDescription(framework);
     return {
-        title: `${framework.jurisdiction_name} Stablecoin Regulation: ${framework.framework_short_name}`,
-        description: framework.scope_summary,
+        title: regulationTitle(framework),
+        description,
         keywords: [
             `${framework.jurisdiction_name} stablecoin regulation`,
             framework.framework_name,
@@ -64,9 +67,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
         alternates: { canonical: canonicalUrl },
         openGraph: {
             title: `${framework.jurisdiction_name}: ${framework.framework_name}`,
-            description: framework.scope_summary,
+            description,
             type: 'article',
             url: canonicalUrl,
+            modifiedTime: framework.last_verified_at,
         },
     };
 }
@@ -88,22 +92,26 @@ export default async function JurisdictionDetailPage({ params }: { params: Promi
     const articleJsonLd = {
         '@context': 'https://schema.org',
         '@type': 'Article',
-        headline: `${framework.jurisdiction_name} Stablecoin Regulation: ${framework.framework_name}`,
+        // Short framework name keeps the headline under Google's 110-character Article limit.
+        headline: regulationTitle(framework),
         description: framework.scope_summary,
         url: canonicalUrl,
         author: { '@type': 'Organization', name: 'Stablecoin Atlas' },
         publisher: { '@type': 'Organization', name: 'Stablecoin Atlas', url: BASE_URL },
+        // First published = the record's oldest change-log entry.
+        datePublished: [...framework.changelog.map(c => c.date), framework.last_verified_at].sort()[0],
         dateModified: framework.last_verified_at,
     };
 
+    // Three questions answered from the record: is it enforced, who is licensed, what are the reserve rules.
     const faqJsonLd = {
         '@context': 'https://schema.org',
         '@type': 'FAQPage',
-        mainEntity: [
-            { '@type': 'Question', name: `What are the reserve requirements under ${framework.framework_name}?`, acceptedAnswer: { '@type': 'Answer', text: framework.requirements.reserves } },
-            { '@type': 'Question', name: `What are the redemption requirements under ${framework.framework_name}?`, acceptedAnswer: { '@type': 'Answer', text: framework.requirements.redemption } },
-            { '@type': 'Question', name: `What are the licensing requirements under ${framework.framework_name}?`, acceptedAnswer: { '@type': 'Answer', text: framework.requirements.licensing } },
-        ],
+        mainEntity: regulationFaq(framework).map(q => ({
+            '@type': 'Question',
+            name: q.question,
+            acceptedAnswer: { '@type': 'Answer', text: q.answer },
+        })),
     };
 
     const breadcrumbJsonLd = {
@@ -163,7 +171,7 @@ export default async function JurisdictionDetailPage({ params }: { params: Promi
                     </span>
                     <span className={styles.lastVerified}>Regulator(s): {framework.regulators.join(', ')}</span>
                     <Link
-                        href={`/regulations/compare?j=${slug},${slug === 'united-states' ? 'european-union' : 'united-states'}`}
+                        href={frameworkCompareHref([slug, slug === 'united-states' ? 'european-union' : 'united-states'])}
                         className={styles.compareLink}
                     >
                         Compare with other frameworks →

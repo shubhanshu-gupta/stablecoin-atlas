@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
             allow: '/',
             disallow: ['/api/', '/private/'],
         },
-        sitemap: 'https://stablecoinatlas.com/sitemap.xml',
+        sitemap: 'https://stablecoinatlas.app/sitemap.xml',
     };
 }

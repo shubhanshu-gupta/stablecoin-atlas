@@ -3,6 +3,7 @@
 import React from 'react';
 import { useRouter } from 'next/navigation';
 import styles from '@/components/compare/compare.module.css';
+import { compareHref } from '@/lib/compareUrl';
 
 interface FrameworkSelectorProps {
     options: { slug: string; label: string; flag: string }[];
@@ -18,8 +19,8 @@ export default function FrameworkSelector({ options, selectedSlugs, max }: Frame
             ? selectedSlugs.filter(s => s !== slug)
             : [...selectedSlugs, slug];
         if (next.length > max) next = next.slice(next.length - max); // drop the oldest pick
-        const query = next.length > 0 ? `?j=${next.join(',')}` : '';
-        router.push(`/regulations/compare${query}`, { scroll: false });
+        // Two or more get the clean pair URL; 0–1 stay on ?j=. Options arrive in DEFAULT_ORDER.
+        router.push(compareHref('/regulations/compare', next, options.map(o => o.slug), 'j'), { scroll: false });
     };
 
     return (

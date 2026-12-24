@@ -104,6 +104,28 @@
     color: var(--foreground);
 }
 
+.popular {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    margin-top: 1.5rem;
+    font-size: 0.9rem;
+}
+
+.popularLabel {
+    color: var(--text-secondary);
+}
+
+.popularLink {
+    color: #60a5fa;
+}
+
+.popularLink:hover {
+    text-decoration: underline;
+    opacity: 1;
+}
+
 .pillSelected {
     background: var(--primary);
     color: #000;

@@ -149,3 +149,12 @@
     .pageContainer { padding: 1rem 0.75rem; padding-top: calc(var(--nav-height, 4rem) + 1rem); }
     .title { font-size: 1.6rem; }
 }
+
+/* ─── Popular comparisons ───────────────────────────────────────────────── */
+.popular {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    font-size: 0.9rem;
+}

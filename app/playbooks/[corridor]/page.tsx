@@ -1,23 +1,31 @@
 import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
 import { CORRIDORS, JURISDICTIONS } from '@/lib/data';
+import JsonLd from '@/components/JsonLd';
+import { absoluteUrl, breadcrumbJsonLd, fitDescription } from '@/lib/seo';
 import Wizard from './Wizard';
 
 interface Props {
     params: Promise<{ corridor: string }>;
 }
 
+/** Place name for running text: "the United Kingdom", "the European Union", "Singapore". */
+function placeName(id: string): string {
+    const name = JURISDICTIONS.find(j => j.id === id)?.country_or_region || id.toUpperCase();
+    return /^(United|European)\b/.test(name) ? `the ${name}` : name;
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const { corridor: corridorId } = await params;
     const corridor = CORRIDORS.find((c) => c.id === corridorId);
     if (!corridor) return { title: 'Not Found' };
-    const name = (id: string) => JURISDICTIONS.find(j => j.id === id)?.country_or_region || id.toUpperCase();
-    const from = name(corridor.source_jurisdiction_id);
-    const to = name(corridor.target_jurisdiction_id);
+    const from = placeName(corridor.source_jurisdiction_id);
+    const to = placeName(corridor.target_jurisdiction_id);
+    const capFrom = from.replace(/^the /, 'The ');
     return {
-        title: `Send Money from ${from} to ${to} with Stablecoins`,
-        description: `A step-by-step stablecoin playbook for ${from} to ${to} transfers: regulated on- and off-ramps, which stablecoin to use, and a safety checklist.`,
-        alternates: { canonical: `https://stablecoinatlas.app/playbooks/${corridor.id}` },
+        title: `How Do You Send Money from ${from} to ${to} with Stablecoins?`,
+        description: fitDescription(`${capFrom} to ${to} with stablecoins, step by step: which regulated coin to use, how to convert at each end, and a safety checklist.`),
+        alternates: { canonical: absoluteUrl(`/playbooks/${corridor.id}`) },
     };
 }
 
@@ -48,6 +56,10 @@ export default async function PlaybookPage({ params }: Props) {
 
     return (
         <div className="min-h-screen pt-32 pb-20 px-4">
+            <JsonLd data={breadcrumbJsonLd([
+                { name: 'Playbooks', path: '/playbooks' },
+                { name: `${sourceName} to ${targetName}`, path: `/playbooks/${corridor.id}` },
+            ])} />
             <Wizard corridor={corridorData} />
         </div>
     );

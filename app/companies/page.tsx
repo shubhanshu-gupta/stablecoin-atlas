@@ -4,8 +4,8 @@ import { COMPANIES } from '@/lib/data';
 import styles from './page.module.css';
 
 export const metadata: Metadata = {
-    title: 'Stablecoin Issuers and Companies',
-    description: 'The companies behind major stablecoins, from Circle and Paxos to Ripple and Tether, with their regulatory standing and the stablecoins they issue.',
+    title: 'Who Issues Stablecoins? Issuer Profiles and Regulatory Standing',
+    description: 'The companies behind major stablecoins, from Circle, Paxos and Ripple to Tether and Ethena, with the coins each issues and where it operates.',
     alternates: { canonical: 'https://stablecoinatlas.app/companies' },
 };
 

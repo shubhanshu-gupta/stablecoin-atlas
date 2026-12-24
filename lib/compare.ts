@@ -1,27 +1,36 @@
 import { STABLECOINS } from './data';
+import { compareHref, orderIds } from './compareUrl';
 
-/** Shown when /compare is opened with no selection (we redirect so it gets its own URL). */
+/** Shown when /compare is opened with no selection. */
 export const DEFAULT_COMPARE_IDS = ['usdc', 'usdt', 'pyusd'];
 
 export const MAX_COMPARE = 5;
 
-const ORDER = STABLECOINS.map((c) => c.id);
-const VALID = new Set(ORDER);
+/** Directory order: the fixed order coins appear in within a pair URL. */
+export const COIN_ORDER = STABLECOINS.map((c) => c.id);
 
-/** Valid, de-duplicated coin ids from a `?coins=` value, in the order given, capped at MAX_COMPARE. */
+/** Head-to-head pages worth linking and listing in the sitemap. */
+export const FEATURED_COMPARISONS: string[][] = [
+    ['usdc', 'usdt'],
+    ['usdc', 'pyusd'],
+    ['usdc', 'eurc'],
+    ['usdc', 'rlusd'],
+    ['usdc', 'usdg'],
+    ['usdt', 'usde'],
+    ['usds', 'dai'],
+];
+
+/** Valid, de-duplicated coin ids from a legacy `?coins=` value, in the order given, capped at MAX_COMPARE. */
 export function parseCompareIds(param: string | string[] | undefined): string[] {
     if (typeof param !== 'string') return [];
-    const ids = param.split(',').map((s) => s.trim().toLowerCase()).filter((s) => VALID.has(s));
+    const valid = new Set(COIN_ORDER);
+    const ids = param.split(',').map((s) => s.trim().toLowerCase()).filter((s) => valid.has(s));
     return [...new Set(ids)].slice(0, MAX_COMPARE);
 }
 
-/** One canonical order (the directory's), so "usdc,usdt" and "usdt,usdc" share a URL. */
-export function canonicalCompareIds(ids: string[]): string[] {
-    return [...new Set(ids)].filter((id) => VALID.has(id)).sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b));
-}
+export const coinCompareHref = (ids: string[]) => compareHref('/compare', ids, COIN_ORDER, 'coins');
 
 /** Link to compare `id` against the default set, without repeating it. */
 export function compareHrefFor(id: string): string {
-    const ids = [id, ...DEFAULT_COMPARE_IDS.filter((d) => d !== id)].slice(0, 3);
-    return `/compare?coins=${ids.join(',')}`;
+    return coinCompareHref(orderIds([id, ...DEFAULT_COMPARE_IDS.filter((d) => d !== id)].slice(0, 3), COIN_ORDER));
 }

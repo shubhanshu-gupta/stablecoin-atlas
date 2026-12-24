@@ -1,8 +1,9 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-    title: 'Disclaimer',
-    description: 'Financial and legal disclaimer for Stablecoin Atlas.',
+    title: 'Disclaimer: Not Investment or Legal Advice',
+    description: 'Stablecoin Atlas is educational and not investment, financial or legal advice. No stablecoin is guaranteed to hold its peg; do your own research.',
+    alternates: { canonical: 'https://stablecoinatlas.app/disclaimer' },
 };
 
 export default function DisclaimerPage() {

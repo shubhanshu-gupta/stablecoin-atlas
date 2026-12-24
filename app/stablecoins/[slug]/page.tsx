@@ -13,6 +13,9 @@ import NotableEvents from '@/components/stablecoin/NotableEvents';
 import RelatedNews from '@/components/stablecoin/RelatedNews';
 import UsedInCorridors, { computeRelevantCorridors } from '@/components/stablecoin/UsedInCorridors';
 import { Metadata } from 'next';
+import JsonLd from '@/components/JsonLd';
+import { breadcrumbJsonLd, ORGANIZATION } from '@/lib/seo';
+import { coinLabel, stablecoinTitle, stablecoinDescription } from '@/lib/seoContent';
 
 const BASE_URL = 'https://stablecoinatlas.app';
 const STALE_THRESHOLD_DAYS = 60;
@@ -38,18 +41,20 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     }
 
     const canonicalUrl = `${BASE_URL}/stablecoins/${slug}`;
+    const description = stablecoinDescription(stablecoin);
 
     return {
-        title: `${stablecoin.name} (${stablecoin.ticker}): Reserve Backing, Attestation & Regulatory Status`,
-        description: stablecoin.summary,
+        title: stablecoinTitle(stablecoin),
+        description,
         alternates: {
             canonical: canonicalUrl,
         },
         openGraph: {
-            title: `${stablecoin.name} (${stablecoin.ticker}) on Stablecoin Atlas`,
-            description: stablecoin.summary,
+            title: `${coinLabel(stablecoin)} on Stablecoin Atlas`,
+            description,
             type: 'article',
             url: canonicalUrl,
+            modifiedTime: stablecoin.last_verified_at,
         },
     };
 }
@@ -68,59 +73,37 @@ export default async function StablecoinEntityPage({ params }: { params: Promise
     const isStale = daysSince(stablecoin.last_verified_at) > STALE_THRESHOLD_DAYS;
     const canonicalUrl = `${BASE_URL}/stablecoins/${slug}`;
 
-    // FinancialProduct structured data
-    const financialProductJsonLd = {
+    // WebPage (carries dateModified) about the stablecoin as a FinancialProduct.
+    // FinancialProduct is a Service: its issuer goes in `provider` (schema.org has no `issuer` there),
+    // and there is no Offer, because market cap is not a price.
+    const pageJsonLd = {
         '@context': 'https://schema.org',
-        '@type': 'FinancialProduct',
-        name: stablecoin.name,
-        alternateName: stablecoin.ticker,
-        description: stablecoin.summary,
-        category: 'Stablecoin',
+        '@type': 'WebPage',
+        name: stablecoinTitle(stablecoin),
         url: canonicalUrl,
-        issuer: {
-            '@type': 'Organization',
-            name: issuer?.name ?? 'Unknown',
-            url: issuer?.website_url ?? '',
-        },
-        offers: {
-            '@type': 'Offer',
-            priceCurrency: 'USD',
-            price: marketData.market_cap ? marketData.market_cap.toString() : undefined,
+        dateModified: stablecoin.last_verified_at,
+        datePublished: stablecoin.created_at,
+        publisher: ORGANIZATION,
+        mainEntity: {
+            '@type': 'FinancialProduct',
+            name: stablecoin.name,
+            alternateName: stablecoin.ticker,
+            description: stablecoin.summary,
+            category: 'Stablecoin',
+            url: canonicalUrl,
+            ...(issuer ? { provider: { '@type': 'Organization', name: issuer.name, url: issuer.website_url } } : {}),
         },
     };
 
-    // BreadcrumbList structured data
-    const breadcrumbJsonLd = {
-        '@context': 'https://schema.org',
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-            {
-                '@type': 'ListItem',
-                position: 1,
-                name: 'Stablecoins',
-                item: `${BASE_URL}/stablecoins`,
-            },
-            {
-                '@type': 'ListItem',
-                position: 2,
-                name: `${stablecoin.name} (${stablecoin.ticker})`,
-                item: canonicalUrl,
-            },
-        ],
-    };
+    const breadcrumbs = breadcrumbJsonLd([
+        { name: 'Stablecoins', path: '/stablecoins' },
+        { name: coinLabel(stablecoin), path: `/stablecoins/${slug}` },
+    ]);
 
     return (
         <main className={styles.pageContainer}>
-            {/* Structured data: FinancialProduct */}
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(financialProductJsonLd) }}
-            />
-            {/* Structured data: BreadcrumbList */}
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
-            />
+            <JsonLd data={pageJsonLd} />
+            <JsonLd data={breadcrumbs} />
 
             {/* Staleness banner */}
             {isStale && (

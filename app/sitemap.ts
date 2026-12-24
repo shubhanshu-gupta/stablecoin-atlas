@@ -1,126 +1,75 @@
 import { MetadataRoute } from 'next';
 import { STABLECOINS, REGULATORY_FRAMEWORKS, COMPANIES, CORRIDORS } from '@/lib/data';
-import { DEFAULT_COMPARE_IDS, canonicalCompareIds } from '@/lib/compare';
+import { absoluteUrl, latestDate } from '@/lib/seo';
+import { COIN_ORDER, FEATURED_COMPARISONS } from '@/lib/compare';
+import { DEFAULT_ORDER, FEATURED_FRAMEWORK_COMPARISONS } from '@/lib/regulations';
+import { pairSlug } from '@/lib/compareUrl';
 
+type Entry = MetadataRoute.Sitemap[number];
+
+/**
+ * Built from the data source. lastModified comes from each record's last-verified date; pages
+ * with no record behind them (learning, careers, legal pages…) carry no lastModified rather than
+ * a made-up one. Only canonical, 200-status URLs belong here: no query strings, no redirects.
+ */
 export default function sitemap(): MetadataRoute.Sitemap {
-    const baseUrl = 'https://stablecoinatlas.app';
+    const coinDates = STABLECOINS.map(c => c.last_verified_at);
+    const frameworkDates = REGULATORY_FRAMEWORKS.map(f => f.last_verified_at);
+    const latestCoin = latestDate(coinDates);
+    const latestFramework = latestDate(frameworkDates);
+
+    const page = (path: string, lastVerified: string | undefined, changeFrequency: Entry['changeFrequency'], priority: number): Entry => ({
+        url: absoluteUrl(path),
+        ...(lastVerified ? { lastModified: new Date(lastVerified) } : {}),
+        changeFrequency,
+        priority,
+    });
 
     return [
-        {
-            url: baseUrl,
-            lastModified: new Date(),
-            changeFrequency: 'daily',
-            priority: 1,
-        },
-        {
-            url: `${baseUrl}/learning`,
-            lastModified: new Date(),
-            changeFrequency: 'weekly',
-            priority: 0.8,
-        },
-        // Corridor playbooks
-        ...CORRIDORS.map((c) => ({
-            url: `${baseUrl}/playbooks/${c.id}`,
-            lastModified: new Date(),
-            changeFrequency: 'monthly' as const,
-            priority: 0.7,
-        })),
-        // Companies
-        {
-            url: `${baseUrl}/companies`,
-            lastModified: new Date(),
-            changeFrequency: 'monthly',
-            priority: 0.6,
-        },
-        ...COMPANIES.map((c) => ({
-            url: `${baseUrl}/companies/${c.id}`,
-            lastModified: new Date(),
-            changeFrequency: 'monthly' as const,
-            priority: 0.6,
-        })),
-        // Stablecoin comparison: the default view plus the most-searched head-to-head pairs
-        ...[DEFAULT_COMPARE_IDS, ['usdc', 'usdt'], ['usdc', 'pyusd'], ['usdc', 'eurc'], ['usdc', 'rlusd'], ['usdg', 'usdc']].map((ids) => ({
-            url: `${baseUrl}/compare?coins=${canonicalCompareIds(ids).join(',')}`,
-            lastModified: new Date(),
-            changeFrequency: 'weekly' as const,
-            priority: 0.7,
-        })),
-        {
-            url: `${baseUrl}/latest`,
-            lastModified: new Date(),
-            changeFrequency: 'daily',
-            priority: 0.8,
-        },
-        {
-            url: `${baseUrl}/playbooks`,
-            lastModified: new Date(),
-            changeFrequency: 'weekly',
-            priority: 0.8,
-        },
-        {
-            url: `${baseUrl}/careers`,
-            lastModified: new Date(),
-            changeFrequency: 'daily',
-            priority: 0.8,
-        },
-        {
-            url: `${baseUrl}/about`,
-            lastModified: new Date(),
-            changeFrequency: 'monthly',
-            priority: 0.5,
-        },
-        {
-            url: `${baseUrl}/terms`,
-            lastModified: new Date(),
-            changeFrequency: 'monthly',
-            priority: 0.5,
-        },
-        {
-            url: `${baseUrl}/privacy`,
-            lastModified: new Date(),
-            changeFrequency: 'monthly',
-            priority: 0.5,
-        },
-        {
-            url: `${baseUrl}/disclaimer`,
-            lastModified: new Date(),
-            changeFrequency: 'monthly',
-            priority: 0.5,
-        },
-        // Stablecoin directory
-        {
-            url: `${baseUrl}/stablecoins`,
-            lastModified: new Date(),
-            changeFrequency: 'weekly',
-            priority: 0.9,
-        },
-        // Stablecoin entity pages
-        ...STABLECOINS.map((coin) => ({
-            url: `${baseUrl}/stablecoins/${coin.id}`,
-            lastModified: new Date(coin.last_verified_at),
-            changeFrequency: 'weekly' as const,
-            priority: 0.8,
-        })),
-        // Regulatory tracker index
-        {
-            url: `${baseUrl}/regulations`,
-            lastModified: new Date(),
-            changeFrequency: 'weekly',
-            priority: 0.9,
-        },
-        // Framework comparison (default pairing targets "GENIUS Act vs MiCA")
-        {
-            url: `${baseUrl}/regulations/compare`,
-            lastModified: new Date(),
-            changeFrequency: 'weekly',
-            priority: 0.8,
-        },
-        // Regulatory tracker jurisdiction detail pages
-        ...REGULATORY_FRAMEWORKS.map((f) => ({
-            url: `${baseUrl}/regulations/${f.jurisdiction_slug}`,
-            lastModified: new Date(f.last_verified_at),
-            changeFrequency: 'weekly' as const,
-            priority: 0.85,
-        })),
+        page('/', latestDate([...coinDates, ...frameworkDates]), 'daily', 1),
+
+        // Stablecoins
+        page('/stablecoins', latestCoin, 'weekly', 0.9),
+        ...STABLECOINS.map(c => page(`/stablecoins/${c.id}`, c.last_verified_at, 'weekly', 0.8)),
+        page('/compare', latestCoin, 'weekly', 0.7),
+        ...FEATURED_COMPARISONS.map(ids => page(
+            `/compare/${pairSlug(ids, COIN_ORDER)}`,
+            latestDate(STABLECOINS.filter(c => ids.includes(c.id)).map(c => c.last_verified_at)),
+            'weekly',
+            0.7,
+        )),
+
+        // Regulation
+        page('/regulations', latestFramework, 'weekly', 0.9),
+        page('/regulations/compare', latestFramework, 'weekly', 0.8),
+        ...FEATURED_FRAMEWORK_COMPARISONS.map(slugs => page(
+            `/regulations/compare/${pairSlug(slugs, DEFAULT_ORDER)}`,
+            latestDate(REGULATORY_FRAMEWORKS.filter(f => slugs.includes(f.jurisdiction_slug)).map(f => f.last_verified_at)),
+            'weekly',
+            0.8,
+        )),
+        ...REGULATORY_FRAMEWORKS.map(f => page(`/regulations/${f.jurisdiction_slug}`, f.last_verified_at, 'weekly', 0.85)),
+
+        // Companies: dated by the newest verification among the coins each one issues
+        page('/companies', latestCoin, 'monthly', 0.6),
+        ...COMPANIES.map(co => page(
+            `/companies/${co.id}`,
+            latestDate(STABLECOINS.filter(c => c.issuer_company_id === co.id).map(c => c.last_verified_at)),
+            'monthly',
+            0.6,
+        )),
+
+        // Guides, news and jobs (no per-record verification date)
+        page('/learning', undefined, 'weekly', 0.8),
+        page('/latest', undefined, 'daily', 0.8),
+        page('/careers', undefined, 'daily', 0.7),
+        page('/playbooks', undefined, 'monthly', 0.7),
+        ...CORRIDORS.map(c => page(`/playbooks/${c.id}`, undefined, 'monthly', 0.7)),
+
+        // About and legal
+        page('/about', undefined, 'yearly', 0.4),
+        page('/disclaimer', undefined, 'yearly', 0.3),
+        page('/terms', undefined, 'yearly', 0.3),
+        page('/privacy', undefined, 'yearly', 0.3),
     ];
 }

@@ -2,7 +2,8 @@ import { Metadata } from 'next';
 
 export const metadata: Metadata = {
     title: 'Privacy Policy',
-    description: 'Privacy Policy for Stablecoin Atlas detailing how we handle data.',
+    description: 'How Stablecoin Atlas handles data: aggregated analytics such as page views via PostHog, cookies, and no personal data unless you volunteer it.',
+    alternates: { canonical: 'https://stablecoinatlas.app/privacy' },
 };
 
 export default function PrivacyPage() {

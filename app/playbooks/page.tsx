@@ -4,8 +4,8 @@ import { CORRIDORS, JURISDICTIONS } from '@/lib/data';
 import styles from './page.module.css';
 
 export const metadata: Metadata = {
-    title: 'Stablecoin Corridor Playbooks: Cross-Border Transfer Guides',
-    description: 'Step-by-step guides for moving money across borders with stablecoins: regulated pathways and safety checklists for each transfer corridor.',
+    title: 'How Do You Send Money Abroad with Stablecoins? Corridor Playbooks',
+    description: 'Step-by-step guides for sending money abroad with stablecoins: which coin to use, regulated on- and off-ramps, and a safety checklist per corridor.',
     alternates: { canonical: 'https://stablecoinatlas.app/playbooks' },
 };
 

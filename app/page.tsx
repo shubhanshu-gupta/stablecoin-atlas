@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import styles from "./page.module.css";
 import { StablecoinDashboard } from "../components/dashboard/StablecoinDashboard";
 import { InlineSubscribe } from "../components/NewsletterWidget";
@@ -6,6 +7,13 @@ import { RegulatoryPulse } from "../components/dashboard/RegulatoryPulse";
 
 // The Regulatory Pulse lists upcoming deadlines relative to today, so re-render daily.
 export const revalidate = 86400;
+
+export const metadata: Metadata = {
+  // Brand-first on the homepage only, so it skips the "| Stablecoin Atlas" template.
+  title: { absolute: "Stablecoin Atlas: Stablecoin Regulation, Reserves and Market Data" },
+  description: "Which stablecoins are regulated, what backs them and where the rules stand in 7 jurisdictions, with live supply data and primary sources.",
+  alternates: { canonical: "https://stablecoinatlas.app" },
+};
 
 export default function Home() {
   return (

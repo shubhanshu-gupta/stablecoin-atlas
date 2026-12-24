@@ -2,11 +2,11 @@ import { Metadata } from 'next';
 
 // The page itself is a client component, so its metadata lives here.
 export const metadata: Metadata = {
-    title: 'Stablecoin Jobs: Product, Engineering, Compliance and Policy Roles',
-    description: 'Curated job openings across product, engineering, compliance and policy at companies building in the stablecoin ecosystem.',
+    title: 'Looking for a Stablecoin Job? Product, Engineering, Compliance and Policy Roles',
+    description: 'Open product, engineering, compliance and policy roles at companies building stablecoins and stablecoin payment infrastructure.',
     alternates: { canonical: 'https://stablecoinatlas.app/careers' },
     openGraph: {
-        title: 'Stablecoin Jobs | Stablecoin Atlas',
+        title: 'Looking for a Stablecoin Job? Product, Engineering, Compliance and Policy Roles',
         description: 'Curated stablecoin roles across product, engineering, compliance and policy.',
         url: 'https://stablecoinatlas.app/careers',
         type: 'website',

@@ -1,4 +1,5 @@
 import { RegulatoryFramework } from './types';
+import { compareHref } from './compareUrl';
 
 export type FrameworkStatus = RegulatoryFramework['status'];
 
@@ -9,6 +10,24 @@ export const STALE_THRESHOLD_DAYS = 90;
 export const DEFAULT_ORDER = ['singapore', 'hong-kong', 'japan', 'uae', 'european-union', 'united-kingdom', 'united-states'];
 
 export const STATUS_ORDER: FrameworkStatus[] = ['enforced', 'in_force_transitional', 'passed', 'proposed'];
+
+/** Framework comparisons: up to 3 jurisdictions, in DEFAULT_ORDER within a pair URL. */
+export const MAX_FRAMEWORK_COMPARE = 3;
+
+/** Shown on /regulations/compare with no selection: targets the "GENIUS Act vs MiCA" query. */
+export const DEFAULT_FRAMEWORK_SELECTION = ['european-union', 'united-states'];
+
+/** Head-to-head pages worth linking and listing in the sitemap. */
+export const FEATURED_FRAMEWORK_COMPARISONS: string[][] = [
+    ['european-union', 'united-states'],
+    ['united-kingdom', 'united-states'],
+    ['european-union', 'united-kingdom'],
+    ['singapore', 'hong-kong'],
+    ['hong-kong', 'united-states'],
+];
+
+export const frameworkCompareHref = (slugs: string[]) =>
+    compareHref('/regulations/compare', slugs, DEFAULT_ORDER, 'j');
 
 export const FLAG_MAP: Record<string, string> = {
     'singapore': '🇸🇬',

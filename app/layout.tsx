@@ -15,8 +15,10 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://stablecoinatlas.app"),
   title: {
     template: "%s | Stablecoin Atlas",
+    // Fallback only: every route sets its own title.
     default: "Stablecoin Atlas - Cryptocurrency, Finance & Digital Assets",
   },
   description: "Stablecoin Atlas is your comprehensive guide to understanding, learning, and working within the stablecoin, cryptocurrency, finance, and digital asset ecosystem.",
@@ -36,7 +38,7 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "Stablecoin Atlas",
-    url: "https://stablecoinatlas.com/",
+    url: "https://stablecoinatlas.app",
     description: "Your guide to understanding, learning, and working in the stablecoin and cryptocurrency ecosystem.",
   };
 

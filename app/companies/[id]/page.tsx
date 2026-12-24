@@ -2,22 +2,28 @@ import Link from 'next/link';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { COMPANIES, STABLECOINS } from '@/lib/data';
+import JsonLd from '@/components/JsonLd';
+import { absoluteUrl, breadcrumbJsonLd, fitDescription, latestDate, ORGANIZATION } from '@/lib/seo';
 import styles from './page.module.css';
 
 interface Props {
     params: Promise<{ id: string }>;
 }
 
+const coinsOf = (id: string) => STABLECOINS.filter(c => c.issuer_company_id === id);
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const { id } = await params;
     const company = COMPANIES.find((c) => c.id === id);
     if (!company) return { title: 'Not Found' };
-    const coins = STABLECOINS.filter(c => c.issuer_company_id === id).map(c => c.ticker);
-    const coinText = coins.length > 0 ? `, issuer of ${coins.join(', ')}` : '';
+    const tickers = coinsOf(id).map(c => c.ticker);
+    const answer = tickers.length > 0
+        ? `${company.name} issues ${tickers.join(', ')}.`
+        : `No stablecoins on Stablecoin Atlas are issued by ${company.name}.`;
     return {
-        title: `${company.name}: Stablecoin ${company.category} Profile`,
-        description: `${company.name}${coinText}: regulatory standing, jurisdictions and stablecoins on Stablecoin Atlas.`,
-        alternates: { canonical: `https://stablecoinatlas.app/companies/${company.id}` },
+        title: `Which Stablecoins Does ${company.name} Issue?`,
+        description: fitDescription(`${answer} Reserves, attestations and regulatory status for each, plus the jurisdictions where ${company.name} operates.`),
+        alternates: { canonical: absoluteUrl(`/companies/${company.id}`) },
     };
 }
 
@@ -35,10 +41,26 @@ export default async function CompanyPage({ params }: Props) {
         notFound();
     }
 
-    const companyCoins = STABLECOINS.filter(c => c.issuer_company_id === id);
+    const companyCoins = coinsOf(id);
+    const url = absoluteUrl(`/companies/${company.id}`);
+    // dateModified = newest verification among this company's stablecoin records.
+    const modified = latestDate(companyCoins.map(c => c.last_verified_at));
 
     return (
         <div className={styles.page}>
+            <JsonLd data={{
+                '@context': 'https://schema.org',
+                '@type': 'ProfilePage',
+                name: `Which Stablecoins Does ${company.name} Issue?`,
+                url,
+                ...(modified ? { dateModified: modified } : {}),
+                publisher: ORGANIZATION,
+                mainEntity: { '@type': 'Organization', name: company.name, url: company.website_url },
+            }} />
+            <JsonLd data={breadcrumbJsonLd([
+                { name: 'Companies', path: '/companies' },
+                { name: company.name, path: `/companies/${company.id}` },
+            ])} />
             <div className={styles.breadcrumb}>
                 <Link href="/">Home</Link>
                 <span>/</span>

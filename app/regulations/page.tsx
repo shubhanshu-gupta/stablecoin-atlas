@@ -3,6 +3,7 @@ import { Metadata } from 'next';
 import RegulationsClient from './RegulationsClient';
 import { REGULATORY_FRAMEWORKS } from '@/lib/data';
 import { isStale, latestVerification, todayISO, upcomingDeadlines } from '@/lib/regulations';
+import { fitDescription, monthYear } from '@/lib/seo';
 
 const DEADLINE_WINDOW_DAYS = 90;
 
@@ -11,9 +12,14 @@ const BASE_URL = 'https://stablecoinatlas.app';
 // Staleness depends on today's date, so re-render daily rather than freezing it at build time.
 export const revalidate = 86400;
 
+const count = (s: string) => REGULATORY_FRAMEWORKS.filter(f => f.status === s).length;
+const DESCRIPTION = fitDescription(
+    `${count('enforced')} of ${REGULATORY_FRAMEWORKS.length} major jurisdictions enforce a stablecoin framework and ${count('passed')} have passed one. Status, rules and sources for each, verified ${monthYear(latestVerification(REGULATORY_FRAMEWORKS))}.`
+);
+
 export const metadata: Metadata = {
-    title: 'Stablecoin Regulatory Tracker: Global Framework Status',
-    description: 'Track stablecoin regulation across 7 jurisdictions — EU (MiCA), US (GENIUS Act), Singapore (MAS), Hong Kong (HKMA), Japan (FSA), UK (FCA), UAE (CBUAE/VARA). Status, requirements, and source links.',
+    title: 'Which Countries Regulate Stablecoins? Global Regulation Tracker',
+    description: DESCRIPTION,
     keywords: ['stablecoin regulation by country', 'GENIUS Act vs MiCA', 'MAS stablecoin framework requirements', 'HKMA stablecoin license', 'stablecoin regulatory tracker', 'MiCA regulation', 'FCA stablecoin'],
     alternates: { canonical: `${BASE_URL}/regulations` },
     openGraph: {
@@ -40,6 +46,7 @@ export default function RegulationsPage() {
             name: f.framework_name,
             description: f.scope_summary,
             url: `${BASE_URL}/regulations/${f.jurisdiction_slug}`,
+            dateModified: f.last_verified_at,
         })),
     };
 

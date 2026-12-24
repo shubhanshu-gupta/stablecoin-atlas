@@ -2,45 +2,47 @@ import React from 'react';
 import { Metadata } from 'next';
 import DirectoryClient from './DirectoryClient';
 import { STABLECOINS, COMPANIES, CORRIDORS } from '@/lib/data';
+import JsonLd from '@/components/JsonLd';
+import { absoluteUrl, latestDate, ORGANIZATION } from '@/lib/seo';
+import { coinLabel } from '@/lib/seoContent';
+
+const DESCRIPTION = `${STABLECOINS.length} stablecoins with their issuer, reserve backing, attestations and regulatory status in the US, EU, UK, Singapore, Hong Kong, Japan and UAE.`;
 
 export const metadata: Metadata = {
-    title: 'Stablecoin Directory: Regulated Stablecoins, Reserve Attestations & Status',
-    description: 'Browse all regulated stablecoins. Compare reserve attestations, regulatory status, chain support and depeg history. Curated by Stablecoin Atlas.',
+    title: `Which Stablecoins Are Regulated? Directory of ${STABLECOINS.length} Stablecoins`,
+    description: DESCRIPTION,
+    alternates: { canonical: absoluteUrl('/stablecoins') },
     openGraph: {
-        title: 'Stablecoin Directory: Regulated Stablecoins, Reserve Attestations & Status | Stablecoin Atlas',
-        description: 'Browse all regulated stablecoins. Compare reserve attestations, regulatory status, chain support and depeg history. Curated by Stablecoin Atlas.',
+        title: `Which Stablecoins Are Regulated? Directory of ${STABLECOINS.length} Stablecoins`,
+        description: DESCRIPTION,
         type: 'website',
+        url: absoluteUrl('/stablecoins'),
     }
 };
 
 export default function StablecoinsDirectoryPage() {
-    // LLM/AI SEO Friendly JSON-LD Dataset representation
+    // Dataset of the directory; each coin is a WebPage part (hasPart takes CreativeWork, which FinancialProduct is not).
     const jsonLd = {
         '@context': 'https://schema.org',
         '@type': 'Dataset',
-        name: 'Regulated Stablecoins Directory',
-        description: 'A comprehensive directory of fiat-backed and crypto-backed stablecoins, detailing their reserve mechanisms, regulatory alignment, and chain support.',
-        url: 'https://stablecoinatlas.app/stablecoins',
-        keywords: ['stablecoin', 'USDC', 'USDT', 'PYUSD', 'EURC', 'XSGD', 'crypto', 'fiat-backed'],
-        creator: {
-            '@type': 'Organization',
-            name: 'Stablecoin Atlas'
-        },
+        name: 'Stablecoin Directory',
+        description: 'A directory of fiat-backed, crypto-backed and synthetic stablecoins, detailing each issuer, reserve mechanism, attestation practice, regulatory alignment and chain support.',
+        url: absoluteUrl('/stablecoins'),
+        keywords: ['stablecoin', ...STABLECOINS.map(c => c.ticker)],
+        creator: ORGANIZATION,
+        dateModified: latestDate(STABLECOINS.map(c => c.last_verified_at)),
         hasPart: STABLECOINS.map(coin => ({
-            '@type': 'FinancialProduct',
-            name: coin.name,
-            alternateName: coin.ticker,
+            '@type': 'WebPage',
+            name: coinLabel(coin),
             description: coin.summary,
-            url: `https://stablecoinatlas.app/stablecoins/${coin.id}`
+            url: absoluteUrl(`/stablecoins/${coin.id}`),
+            dateModified: coin.last_verified_at,
         }))
     };
 
     return (
         <main>
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-            />
+            <JsonLd data={jsonLd} />
             
             <DirectoryClient 
                 stablecoins={STABLECOINS}
