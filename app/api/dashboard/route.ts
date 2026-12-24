@@ -1,25 +1,41 @@
 import { NextResponse } from 'next/server';
+import { unstable_cache } from 'next/cache';
 import { STABLECOIN_SLUG_BY_COINGECKO_ID } from '@/lib/data';
 
-export const revalidate = 3600; // Cache for 60 minutes
+// Only successful payloads are cached (unstable_cache never stores a thrown error), so an upstream
+// outage, including one during the build, can't pin a 500 in the cache for an hour. The route
+// itself is dynamic; the computed payload is cached for an hour and the CDN keeps it for 5 minutes.
+export const dynamic = 'force-dynamic';
 
-export async function GET() {
-    try {
+const UPSTREAM_TIMEOUT_MS = 20_000;
+const upstream = (url: string) => fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS) });
+
+async function buildDashboard() {
         const [stablecoinsRes, chartsRes, chainsRes, cgRes] = await Promise.all([
-            fetch('https://stablecoins.llama.fi/stablecoins?includePrices=true', { next: { revalidate: 3600 } }),
-            fetch('https://stablecoins.llama.fi/stablecoincharts/all', { next: { revalidate: 3600 } }),
-            fetch('https://stablecoins.llama.fi/stablecoinchains', { next: { revalidate: 3600 } }),
-            fetch('https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&category=stablecoins&per_page=50', { next: { revalidate: 3600 } })
+            upstream('https://stablecoins.llama.fi/stablecoins?includePrices=true'),
+            upstream('https://stablecoins.llama.fi/stablecoincharts/all'),
+            upstream('https://stablecoins.llama.fi/stablecoinchains'),
+            // CoinGecko only supplies the leaderboard's 24h volume: optional, so a rate limit (429) or outage
+            // there leaves that column empty instead of taking the whole dashboard down.
+            upstream('https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&category=stablecoins&per_page=50')
+                .catch((err: unknown) => err as Error),
         ]);
 
-        if (!stablecoinsRes.ok || !chartsRes.ok || !chainsRes.ok || !cgRes.ok) {
-            throw new Error('Failed to fetch from APIs');
+        const failedRequired = [stablecoinsRes, chartsRes, chainsRes].filter(r => !r.ok).map(r => `${r.url} → HTTP ${r.status}`);
+        if (failedRequired.length) {
+            throw new Error(`DefiLlama request(s) failed: ${failedRequired.join('; ')}`);
         }
 
         const stablecoins = await stablecoinsRes.json();
         const chartsAll = await chartsRes.json();
         const chainsAll = await chainsRes.json();
-        const cgData = await cgRes.json();
+        let cgData: any[] = [];
+        if (cgRes instanceof Error || !cgRes.ok) {
+            console.warn(`Dashboard: CoinGecko unavailable (${cgRes instanceof Error ? cgRes.message : `HTTP ${cgRes.status}`}); 24h volume omitted`);
+        } else {
+            const body = await cgRes.json();
+            cgData = Array.isArray(body) ? body : [];
+        }
 
         // 1. Process KPIs
         const validCoins = stablecoins.peggedAssets?.filter((c: any) => c.circulating?.peggedUSD >= 1000) || [];
@@ -164,17 +180,29 @@ export async function GET() {
             };
         });
 
-        return NextResponse.json({
+        return {
             kpis,
             supplyHistory,
             leaderboard,
             chainDistribution,
             pegHealth,
-            lastUpdatedAt: new Date().toISOString()
-        });
+            lastUpdatedAt: new Date().toISOString(),
+        };
+}
 
+const getDashboard = unstable_cache(buildDashboard, ['dashboard-payload-v1'], { revalidate: 3600 });
+
+export async function GET() {
+    try {
+        const data = await getDashboard();
+        return NextResponse.json(data, {
+            headers: { 'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=3600' },
+        });
     } catch (error) {
         console.error('Error fetching dashboard data:', error);
-        return NextResponse.json({ error: 'Failed to fetch dashboard data' }, { status: 500 });
+        return NextResponse.json(
+            { error: 'Failed to fetch dashboard data' },
+            { status: 503, headers: { 'Cache-Control': 'no-store', 'Retry-After': '60' } },
+        );
     }
 }

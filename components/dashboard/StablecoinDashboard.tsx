@@ -10,7 +10,15 @@ import { IssuerLeaderboard, IssuerLeaderboardSkeleton } from './IssuerLeaderboar
 import { ChainDistribution, ChainDistributionSkeleton } from './ChainDistribution';
 import { PegHealthMonitor, PegHealthMonitorSkeleton } from './PegHealthMonitor';
 
-const fetcher = (url: string) => fetch(url).then((res) => res.json());
+// Throw on an error status or a malformed body so SWR reports an error, instead of handing
+// `{ error }` to the modules as data (which crashed the whole homepage on data.kpis.totalSupply).
+const fetcher = async (url: string) => {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`Dashboard API returned HTTP ${res.status}`);
+    const json = await res.json();
+    if (!json?.kpis || !Array.isArray(json.supplyHistory)) throw new Error('Dashboard API returned an unexpected payload');
+    return json;
+};
 
 export function StablecoinDashboard() {
     const [mounted, setMounted] = useState(false);
@@ -22,6 +30,8 @@ export function StablecoinDashboard() {
     });
 
     const isLoading = !data && !error;
+    // A failed hourly refresh keeps showing the last good data; the error message is only for "never loaded".
+    const failed = Boolean(error) && !data;
 
     return (
         <section className={styles.dashboardSection} id="market-snapshot">
@@ -34,14 +44,14 @@ export function StablecoinDashboard() {
                         Live data on stablecoin supply, issuers, and network distribution. Updated hourly.
                     </p>
                 </div>
-                {!isLoading && !error && data?.lastUpdatedAt && (
+                {data?.lastUpdatedAt && (
                     <div className={styles.timestamp} suppressHydrationWarning>
                         {mounted ? `Last updated: ${Math.floor((new Date().getTime() - new Date(data.lastUpdatedAt).getTime()) / 60000)} min ago` : 'Last updated: just now'}
                     </div>
                 )}
             </div>
 
-            {error ? (
+            {failed ? (
                 <div className={styles.error}>
                     <p>Data temporarily unavailable. Refresh to try again.</p>
                 </div>
