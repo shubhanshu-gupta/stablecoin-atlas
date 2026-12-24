@@ -23,6 +23,10 @@ export const metadata: Metadata = {
   },
   description: "Stablecoin Atlas is your comprehensive guide to understanding, learning, and working within the stablecoin, cryptocurrency, finance, and digital asset ecosystem.",
   keywords: ["stablecoin", "cryptocurrency", "finance", "digital assets", "blockchain", "crypto", "defi", "web3 payments"],
+  // Preview images come from opengraph-image.tsx / twitter-image.tsx files; this sets the card type
+  // every page inherits (X falls back to og:title / og:description for the text).
+  twitter: { card: "summary_large_image" },
+  openGraph: { siteName: "Stablecoin Atlas", type: "website", locale: "en_US" },
 };
 
 import { CSPostHogProvider } from "./providers";

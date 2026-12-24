@@ -4,3 +4,7 @@
 
 [[plugins]]
   package = "@netlify/plugin-nextjs"
+
+# After each production deploy, submit URLs whose lastModified changed to IndexNow.
+[[plugins]]
+  package = "./netlify/plugins/indexnow"

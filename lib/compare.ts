@@ -6,8 +6,8 @@ export const DEFAULT_COMPARE_IDS = ['usdc', 'usdt', 'pyusd'];
 
 export const MAX_COMPARE = 5;
 
-/** Directory order: the fixed order coins appear in within a pair URL. */
-export const COIN_ORDER = STABLECOINS.map((c) => c.id);
+/** Alphabetical: the fixed order coins appear in within a pair URL (/compare/usdc-vs-usdt). */
+export const COIN_ORDER = STABLECOINS.map((c) => c.id).sort();
 
 /** Head-to-head pages worth linking and listing in the sitemap. */
 export const FEATURED_COMPARISONS: string[][] = [

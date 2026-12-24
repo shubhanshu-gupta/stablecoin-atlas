@@ -26,8 +26,8 @@ export default function CompareSelector({ allCoins, selectedIds }: CompareSelect
             newSelection.shift(); // remove oldest if adding too many
         }
 
-        // Two or more coins get the clean pair URL (/compare/usdc-vs-usdt); 0–1 stay on ?coins=.
-        router.push(compareHref('/compare', newSelection, allCoins.map(c => c.id), 'coins'), { scroll: false });
+        // Two or more coins get the clean pair URL, in alphabetical order (/compare/usdc-vs-usdt); 0–1 stay on ?coins=.
+        router.push(compareHref('/compare', newSelection, allCoins.map(c => c.id).sort(), 'coins'), { scroll: false });
     };
 
     return (

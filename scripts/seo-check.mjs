@@ -4,6 +4,7 @@
 //   - has a missing, generic or duplicate <title>,
 //   - is missing a meta description, or has one over 155 characters,
 //   - lacks a self-referencing canonical, or its canonical carries a query string,
+//   - lacks an og:image that loads as an image, or the summary_large_image Twitter card tags,
 //   - has JSON-LD using a type or property that is not in the schema.org vocabulary
 //     (or a property not valid on its type, inherited properties included).
 //
@@ -34,10 +35,17 @@ function parsePage(html) {
     const desc = [...html.matchAll(/<meta\b[^>]*>/g)].map((m) => m[0]).find((t) => /name="description"/.test(t));
     const canon = [...html.matchAll(/<link\b[^>]*>/g)].map((m) => m[0]).find((t) => /rel="canonical"/.test(t));
     const jsonLd = [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
+    const meta = (key, value) => {
+        const tag = [...html.matchAll(/<meta\b[^>]*>/g)].map((m) => m[0]).find((t) => t.includes(`${key}="${value}"`));
+        return tag ? attr(tag, 'content') : null;
+    };
     return {
         title: title ? decode(title[1]).trim() : null,
         description: desc ? attr(desc, 'content') : null,
         canonical: canon ? attr(canon, 'href') : null,
+        ogImage: meta('property', 'og:image'),
+        twitterCard: meta('name', 'twitter:card'),
+        twitterImage: meta('name', 'twitter:image'),
         jsonLd,
     };
 }
@@ -125,6 +133,18 @@ async function main() {
         if (!page.canonical) fail('missing canonical');
         else if (page.canonical.includes('?')) fail(`canonical has a query string: ${page.canonical}`);
         else if (page.canonical.replace(/\/$/, '') !== expected) fail(`canonical ${page.canonical} is not self-referencing (expected ${expected})`);
+
+        // Social previews: an og:image that loads as a PNG, and a large-image Twitter card.
+        if (!page.ogImage) fail('missing og:image');
+        else {
+            const img = new URL(page.ogImage);
+            const imgRes = await fetch(`${BASE}${img.pathname}${img.search}`, { headers: HEADERS });
+            const type = imgRes.headers.get('content-type') || '';
+            if (imgRes.status !== 200 || !type.startsWith('image/')) fail(`og:image ${img.pathname} returned HTTP ${imgRes.status} (${type || 'no content-type'})`);
+            await imgRes.arrayBuffer();
+        }
+        if (page.twitterCard !== 'summary_large_image') fail(`twitter:card is ${page.twitterCard ?? 'missing'} (want summary_large_image)`);
+        if (!page.twitterImage) fail('missing twitter:image');
 
         if (vocab) {
             page.jsonLd.forEach((raw, i) => {
