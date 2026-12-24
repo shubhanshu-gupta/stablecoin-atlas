@@ -9,6 +9,9 @@ const nextConfig: NextConfig = {
     return [
       // Old footer/sitemap path; the learning hub lives at /learning.
       { source: '/learn', destination: '/learning', permanent: true },
+      // Issuer URLs used underscores until Dec 2026; slugs are now hyphenated like every other URL.
+      { source: '/companies/first_digital', destination: '/companies/first-digital', permanent: true },
+      { source: '/companies/united_stables', destination: '/companies/united-stables', permanent: true },
     ];
   },
   images: {

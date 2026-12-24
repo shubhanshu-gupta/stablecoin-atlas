@@ -45,12 +45,12 @@ export const COMPANIES: Company[] = [
     { id: 'ripple', name: 'Ripple', category: 'Issuer', jurisdiction_ids: ['us', 'uae'], website_url: 'https://ripple.com' },
     { id: 'straitsx', name: 'StraitsX', category: 'Issuer', jurisdiction_ids: ['sg'], website_url: 'https://straitsx.com' },
     { id: 'tether', name: 'Tether', category: 'Issuer', jurisdiction_ids: [], website_url: 'https://tether.to' },
-    { id: 'first_digital', name: 'First Digital', category: 'Issuer', jurisdiction_ids: [], website_url: 'https://firstdigitallabs.com' },
+    { id: 'first-digital', name: 'First Digital', category: 'Issuer', jurisdiction_ids: [], website_url: 'https://firstdigitallabs.com' },
     { id: 'stasis', name: 'Stasis', category: 'Issuer', jurisdiction_ids: ['eu'], website_url: 'https://stasis.net' },
     { id: 'sky', name: 'Sky (formerly MakerDAO)', category: 'Issuer', jurisdiction_ids: [], website_url: 'https://sky.money' },
     { id: 'ethena', name: 'Ethena Labs', category: 'Issuer', jurisdiction_ids: [], website_url: 'https://ethena.fi' },
     { id: 'bitgo', name: 'BitGo', category: 'Issuer', jurisdiction_ids: ['us'], website_url: 'https://www.bitgo.com' },
-    { id: 'united_stables', name: 'United Stables', category: 'Issuer', jurisdiction_ids: [], website_url: 'https://u.tech' },
+    { id: 'united-stables', name: 'United Stables', category: 'Issuer', jurisdiction_ids: [], website_url: 'https://u.tech' },
 ];
 
 export const STABLECOINS: Stablecoin[] = [
@@ -240,7 +240,7 @@ export const STABLECOINS: Stablecoin[] = [
         coingecko_id: 'first-digital-usd',
         name: 'First Digital USD',
         ticker: 'FDUSD',
-        issuer_company_id: 'first_digital',
+        issuer_company_id: 'first-digital',
         peg_currency: 'USD',
         type: 'Fiat-Backed',
         summary: 'A fiat-backed USD stablecoin issued in Hong Kong.',
@@ -601,7 +601,7 @@ export const STABLECOINS: Stablecoin[] = [
         coingecko_id: 'united-stables',
         name: 'United Stables',
         ticker: 'U',
-        issuer_company_id: 'united_stables',
+        issuer_company_id: 'united-stables',
         peg_currency: 'USD',
         type: 'Fiat-Backed',
         summary: 'A US dollar stablecoin from United Stables Limited (British Virgin Islands), backed by cash, short-term Treasuries and approved USD stablecoins. The issuer says it is not licensed under MiCA, Hong Kong\'s Stablecoins Ordinance or the GENIUS Act.',
