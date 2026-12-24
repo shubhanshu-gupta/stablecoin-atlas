@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2",
-  "last_verified_at": "2026-11-22",
+  "last_verified_at": "2026-12-24",
   "disclaimer": "Informational only. Not legal advice. Verify against primary sources before relying.",
   "frameworks": [
     {
@@ -87,9 +87,13 @@
         "Monetary Authority of Singapore",
         "XSGD"
       ],
-      "last_verified_at": "2026-11-22",
-      "next_review_at": "2026-12-22",
+      "last_verified_at": "2026-12-24",
+      "next_review_at": "2027-01-24",
       "changelog": [
+        {
+          "date": "2026-12-24",
+          "summary": "Re-verified: no change. No Payment Services Act amendment bill has been tabled; MAS's latest stablecoin release is still the 1 Sep consultation, and the MD's 19 Nov keynote gave no enactment timeline."
+        },
         {
           "date": "2026-11-22",
           "summary": "Draft Payment Services Act amendments published (1 Sep) and consultation closed (16 Oct). Removed the expected 2026 effective date: no enactment date has been set."
@@ -109,7 +113,7 @@
         "Hong Kong Monetary Authority (HKMA)"
       ],
       "status": "enforced",
-      "status_note": "Licensing regime in effect since 1 Aug 2025. First licences granted 10 Apr 2026 to HSBC and Anchorpoint Financial (Standard Chartered / HKT / Animoca JV) from 36 applications. Both have launched: Anchorpoint's HKDAP on 12 Aug 2026 for institutional distributors and professional investors only, with no committed retail date; HSBC's RedCoin (RCHKD) on 23 Oct 2026 via PayMe. The register still listed only these two licensees on 1 Nov 2026, and the HKMA has set no timeline for further licences.",
+      "status_note": "Licensing regime in effect since 1 Aug 2025. First licences granted 10 Apr 2026 to HSBC and Anchorpoint Financial (Standard Chartered / HKT / Animoca JV) from 36 applications. Both have launched: Anchorpoint's HKDAP on 12 Aug 2026 for institutional distributors and professional investors only, with no committed retail date; HSBC's RedCoin (RCHKD) on 23 Oct 2026 via PayMe. The register still lists only these two licensees as of 24 Dec 2026 (unchanged since 23 Apr), and the HKMA has set no timeline for further licences.",
       "effective_date": "2025-08-01",
       "scope_summary": "Issuance of fiat-referenced stablecoins (FRS) in Hong Kong, or HKD-referenced stablecoins anywhere, is a regulated activity requiring an HKMA licence.",
       "requirements": {
@@ -212,9 +216,13 @@
         "HKMA",
         "Stablecoins Ordinance"
       ],
-      "last_verified_at": "2026-11-22",
-      "next_review_at": "2026-12-22",
+      "last_verified_at": "2026-12-24",
+      "next_review_at": "2027-01-24",
       "changelog": [
+        {
+          "date": "2026-12-24",
+          "summary": "Re-verified: no change. The HKMA register still lists two licensees (FRS01 Anchorpoint, FRS02 HSBC) and the HKMA has issued no stablecoin release since 22 Nov. HSBC's tokenised-fund subscriptions via RedCoin have not launched yet."
+        },
         {
           "date": "2026-11-22",
           "summary": "HKDAP (12 Aug) and RedCoin (23 Oct) launched. No new licences: the register still lists two licensees as of 1 Nov, and the HKMA has set no timeline for a second round. Removed the outdated H2 2026 launch deadline."
@@ -234,7 +242,7 @@
         "Financial Services Agency (FSA)"
       ],
       "status": "enforced",
-      "status_note": "EPI framework in force since June 2023. 2025 PSA Amendment (enacted 6 Jun 2025) fully implemented 13 Jun 2026: broker/intermediary category, relaxed trust-type reserve rules (up to 50% short-term JGBs), improved cross-border EPI handling. Since 1 Jun 2026 an amended Cabinet Office Ordinance lets qualifying foreign trust-type stablecoins be treated as EPIs, distributed only through locally registered intermediaries. Two firms are registered EPI exchange service providers: SBI VC Trade (USDC, RLUSD, JPYSC) and Coincheck (registered 27 Aug 2026; USDC). The three megabanks target live transactions with a joint yen stablecoin by Mar 2027.",
+      "status_note": "EPI framework in force since June 2023. 2025 PSA Amendment (enacted 6 Jun 2025) fully implemented 13 Jun 2026: broker/intermediary category, relaxed trust-type reserve rules (up to 50% short-term JGBs), improved cross-border EPI handling. Since 1 Jun 2026 an amended Cabinet Office Ordinance lets qualifying foreign trust-type stablecoins be treated as EPIs, distributed only through locally registered intermediaries. Two firms are registered EPI exchange service providers: SBI VC Trade (USDC, RLUSD, JPYSC) and Coincheck (registered 27 Aug 2026; USDC). The three megabanks target live transactions with a joint yen stablecoin by Mar 2027. On 15 Dec 2026 the FSA opened a consultation on draft rules extending the travel rule to electronic payment instruments, including trust-type stablecoins (comments due 22 Jan 2027).",
       "effective_date": "2023-06-01",
       "effective_date_note": "2025 amendment fully implemented 13 Jun 2026",
       "scope_summary": "Fiat-pegged stablecoins are 'electronic payment instruments'; issuance restricted to banks, trust companies, and licensed fund transfer service providers.",
@@ -291,9 +299,21 @@
           "event": "Coincheck registers as an EPI exchange service provider, the second after SBI VC Trade",
           "source_url": "https://fxnewsgroup.com/forex-news/cryptocurrency/coincheck-completes-registration-as-electronic-payment-instruments-service-provider/",
           "source_type": "secondary"
+        },
+        {
+          "date": "2026-12-15",
+          "event": "FSA consults on draft rules extending the travel rule to electronic payment instruments, including trust-type stablecoins (under the Act on Prevention of Transfer of Criminal Proceeds as amended 2 Jun 2026)",
+          "source_url": "https://www.fsa.go.jp/news/r8/sonota/20261215/20261215.html",
+          "source_type": "primary"
         }
       ],
       "upcoming_deadlines": [
+        {
+          "date": "2027-01-22",
+          "event": "Comments due on the FSA's draft travel-rule rules for electronic payment instruments",
+          "source_url": "https://www.fsa.go.jp/news/r8/sonota/20261215/20261215.html",
+          "source_type": "primary"
+        },
         {
           "date": "2027-03-31",
           "event": "MUFG, SMBC and Mizuho target live transactions with a joint yen stablecoin (by end of FY2026)",
@@ -332,6 +352,10 @@
         {
           "url": "https://www.fsa.go.jp/en/regulated/licensed/denshikessaisyudan.pdf",
           "source_type": "primary"
+        },
+        {
+          "url": "https://www.fsa.go.jp/news/r8/sonota/20261215/20261215.html",
+          "source_type": "primary"
         }
       ],
       "news_keywords": [
@@ -339,9 +363,13 @@
         "JPYC",
         "Financial Services Agency"
       ],
-      "last_verified_at": "2026-11-22",
-      "next_review_at": "2026-12-22",
+      "last_verified_at": "2026-12-24",
+      "next_review_at": "2027-01-24",
       "changelog": [
+        {
+          "date": "2026-12-24",
+          "summary": "Added the FSA's 15 Dec consultation on extending the travel rule to electronic payment instruments (comments due 22 Jan 2027). No new EPI issuers or dealers confirmed; the megabanks' Mar 2027 target is unchanged."
+        },
         {
           "date": "2026-11-22",
           "summary": "Added the 1 Jun 2026 foreign-stablecoin ordinance, SBI's JPYSC approval (Jun 2026), Coincheck as a second registered EPI dealer (27 Aug) and the megabanks' Mar 2027 target. No new rule changes since June."
@@ -496,9 +524,13 @@
         "CBUAE",
         "ADGM"
       ],
-      "last_verified_at": "2026-11-22",
-      "next_review_at": "2026-12-22",
+      "last_verified_at": "2026-12-24",
+      "next_review_at": "2027-01-24",
       "changelog": [
+        {
+          "date": "2026-12-24",
+          "summary": "Re-verified: no change. No new CBUAE, VARA or ADGM stablecoin approvals or rule changes since 22 Nov (checked CBUAE releases to 23 Dec, VARA notices and ADGM announcements to 22 Dec)."
+        },
         {
           "date": "2026-11-22",
           "summary": "Added AE Coin and DDSC to approved issuers (four dirham stablecoins approved as of Sep 2026) and Liv's USDU integration (9 Nov). No new approvals found for Oct–Nov."
@@ -583,6 +615,12 @@
           "event": "EBA supervision of USDC as a significant EMT takes effect",
           "source_url": "https://www.eba.europa.eu/publications-and-media/press-releases/eba-classifies-usdc-first-significant-e-money-token-european-union",
           "source_type": "primary"
+        },
+        {
+          "date": "2026-12",
+          "event": "EBA's first Report on stablecoin market developments: 45 EMTs from 25 issuers (21 e-money institutions, 4 credit institutions) as of 30 Sep 2026, no ARTs, USDC over 95% of observable EMT market cap; flags multi-issuance and backs a dedicated regime for third-country multi-issuance",
+          "source_url": "https://www.eba.europa.eu/sites/default/files/2026-12/2b8940fd-27d2-435d-9623-a2624ab5f0a7/Report%20on%20stablecoin%20market%20developments.pdf",
+          "source_type": "primary"
         }
       ],
       "upcoming_deadlines": [
@@ -629,6 +667,10 @@
         {
           "url": "https://www.esma.europa.eu/esmas-activities/digital-finance-and-innovation/markets-crypto-assets-regulation-mica",
           "source_type": "primary"
+        },
+        {
+          "url": "https://www.eba.europa.eu/sites/default/files/2026-12/2b8940fd-27d2-435d-9623-a2624ab5f0a7/Report%20on%20stablecoin%20market%20developments.pdf",
+          "source_type": "primary"
         }
       ],
       "news_keywords": [
@@ -638,9 +680,13 @@
         "ESMA",
         "EURC"
       ],
-      "last_verified_at": "2026-11-22",
-      "next_review_at": "2026-12-22",
+      "last_verified_at": "2026-12-24",
+      "next_review_at": "2027-01-09",
       "changelog": [
+        {
+          "date": "2026-12-24",
+          "summary": "Added the EBA's first stablecoin market report (Dec 2026): 45 EMTs from 25 issuers as of 30 Sep, no ARTs, USDC over 95% of observable EMT market cap. No new rules; the 8 Jan 2027 ESMA deadline stands."
+        },
         {
           "date": "2026-11-22",
           "summary": "USDC designated the EU's first significant EMT (EBA supervision from 12 Nov). ESMA Opinion (8 Oct) sets 8 Jan 2027 for CASPs to address non-compliant stablecoin exposures. Qivalis licensed (14 Oct). Authorised issuer count updated to 26."
@@ -662,7 +708,7 @@
         "HM Treasury"
       ],
       "status": "passed",
-      "status_note": "Final FCA policy statements published 30 Jun 2026 and final perimeter guidance (PS26/18) on 16 Sep 2026. The FCA authorisation gateway opened 30 Sep 2026; firms must apply by 28 Feb 2027 for transitional access, and the regime comes into force 25 Oct 2027. The BoE consultation on systemic stablecoins closed 22 Sep 2026; the Bank plans to finalise its Code of Practice by end-2026. Its June 2026 draft replaced holding limits with a £40bn maximum issuance and set backing at 30% unremunerated central bank deposits and 70% short-dated gilts.",
+      "status_note": "Final FCA policy statements published 30 Jun 2026 and final perimeter guidance (PS26/18) on 16 Sep 2026. The FCA authorisation gateway opened 30 Sep 2026; firms must apply by 28 Feb 2027 for transitional access, and the regime comes into force 25 Oct 2027. The BoE published its final policy statement and Code of Practice for systemic stablecoins on 15 Dec 2026: a temporary £40bn maximum issuance per systemic stablecoin (replacing holding limits) and backing of at least 30% unremunerated BoE deposits with up to 70% short-dated gilts. The Code takes legal effect only once HM Treasury legislation gives the Bank statutory-trust powers, and no stablecoin has yet been recognised as systemic.",
       "effective_date": "2027-10-25",
       "effective_date_note": "Scheduled; authorisation gateway opened 30 Sep 2026",
       "scope_summary": "Issuance of qualifying stablecoins in the UK; systemic stablecoins jointly regulated by BoE and FCA once designated by HM Treasury.",
@@ -707,15 +753,15 @@
           "event": "FCA authorisation gateway opens",
           "source_url": "https://www.fca.org.uk/publications/policy-statements/cryptoasset-regime",
           "source_type": "primary"
+        },
+        {
+          "date": "2026-12-15",
+          "event": "BoE publishes final policy statement and Code of Practice for sterling systemic stablecoins (£40bn temporary issuance guardrail per coin); legal effect awaits HM Treasury legislation",
+          "source_url": "https://www.bankofengland.co.uk/paper/2026/ps/final-sterling-denominated-systemic-stablecoins-ps-and-code-of-practice",
+          "source_type": "primary"
         }
       ],
       "upcoming_deadlines": [
-        {
-          "date": "2026-12-31",
-          "event": "BoE expected to finalise its systemic stablecoin Code of Practice (end-2026)",
-          "source_url": "https://www.bankofengland.co.uk/news/2026/june/boe-launches-policy-statement-and-draft-rules-on-regulating-systemic-stablecoins",
-          "source_type": "primary"
-        },
         {
           "date": "2027-02-28",
           "event": "Application deadline for transitional provisions",
@@ -746,6 +792,10 @@
         {
           "url": "https://www.fca.org.uk/publications/policy-statements/ps26-18-cryptoasset-perimeter-guidance",
           "source_type": "primary"
+        },
+        {
+          "url": "https://www.bankofengland.co.uk/paper/2026/ps/final-sterling-denominated-systemic-stablecoins-ps-and-code-of-practice",
+          "source_type": "primary"
         }
       ],
       "news_keywords": [
@@ -754,9 +804,13 @@
         "United Kingdom",
         "UK"
       ],
-      "last_verified_at": "2026-11-22",
-      "next_review_at": "2026-12-22",
+      "last_verified_at": "2026-12-24",
+      "next_review_at": "2027-01-24",
       "changelog": [
+        {
+          "date": "2026-12-24",
+          "summary": "BoE final Code of Practice published 15 Dec, meeting its end-2026 target (moved from deadlines to milestones). Legal effect awaits HM Treasury legislation. FCA gateway dates unchanged."
+        },
         {
           "date": "2026-11-22",
           "summary": "Gateway opened 30 Sep as scheduled; final perimeter guidance published 16 Sep. BoE consultation closed 22 Sep; Code of Practice due by end-2026."
@@ -780,7 +834,7 @@
         "State regulators (substantially-similar regimes)"
       ],
       "status": "passed",
-      "status_note": "Enacted 18 Jul 2025. Agencies missed the 18 Jul 2026 statutory deadline for implementing rules. The OCC issued the first final rule from any agency on 21 Oct 2026, effective 18 Jan 2027; it dropped the proposed presumption against yield arrangements. The Fed, FDIC and NCUA have only proposed rules for the issuers they supervise. AML and sanctions rules remain proposals (FinCEN/OFAC, Apr 2026), left by the OCC to a separate rulemaking with Treasury. Issuers cannot formally apply until OMB approves the information collections.",
+      "status_note": "Enacted 18 Jul 2025; takes effect 18 Jan 2027. Agencies missed the 18 Jul 2026 statutory deadline for implementing rules. Final rules so far: the OCC (21 Oct 2026) and the FDIC (approved 10 Dec 2026), both effective 18 Jan 2027, and Treasury's rule on 'substantially similar' state regimes (23 Dec 2026), which lets existing state-licensed issuers keep operating for up to 12 months while state certification proceeds. The OCC began accepting issuer applications and transition-waiver requests on 14 Dec 2026. The NCUA's final rule is reportedly under White House review, and the Fed has not issued a final rule. AML and sanctions rules remain proposals (FinCEN/OFAC, Apr 2026).",
       "effective_date": "2027-01-18",
       "effective_date_note": "Or 120 days after final regulations, if earlier",
       "scope_summary": "Federal framework for 'permitted payment stablecoin issuers' — bank subsidiaries, OCC-chartered nonbanks, or state-regulated issuers under substantially-similar regimes.",
@@ -819,6 +873,24 @@
           "event": "OCC issues final GENIUS Act rule, the first from any agency; drops the proposed presumption against yield arrangements",
           "source_url": "https://www.davispolk.com/insights/client-update/occ-finalizes-regulatory-framework-implement-genius-act",
           "source_type": "secondary"
+        },
+        {
+          "date": "2026-12-10",
+          "event": "FDIC Board approves final GENIUS Act rule for issuers that are subsidiaries of FDIC-supervised institutions (effective 18 Jan 2027)",
+          "source_url": "https://www.fdic.gov/news/financial-institution-letters/2026/final-rulemaking-establish-genius-act-requirements-and",
+          "source_type": "primary"
+        },
+        {
+          "date": "2026-12-14",
+          "event": "OCC begins accepting permitted payment stablecoin issuer applications and transition-waiver requests (Bulletin 2026-65)",
+          "source_url": "https://www.occ.gov/news-issuances/bulletins/2026/bulletin-2026-65.html",
+          "source_type": "primary"
+        },
+        {
+          "date": "2026-12-23",
+          "event": "Treasury final rule on 'substantially similar' state regimes, with a transitional safe harbor of up to 12 months for existing state-licensed issuers",
+          "source_url": "https://home.treasury.gov/news/press-releases/sb0721",
+          "source_type": "primary"
         }
       ],
       "upcoming_deadlines": [
@@ -830,9 +902,9 @@
         },
         {
           "date": "2027-01-18",
-          "event": "Act and OCC final rule take effect (Act: earlier of this date or 120 days after final regs)",
-          "source_url": "https://www.chapman.com/publication-genius-act-rulemaking-tracker",
-          "source_type": "secondary"
+          "event": "GENIUS Act takes effect; OCC and FDIC final rules effective; OCC aims to decide transition-waiver requests by this date",
+          "source_url": "https://www.occ.gov/news-issuances/bulletins/2026/bulletin-2026-65.html",
+          "source_type": "primary"
         }
       ],
       "licensed_issuers": [],
@@ -856,6 +928,18 @@
         {
           "url": "https://www.davispolk.com/insights/client-update/occ-finalizes-regulatory-framework-implement-genius-act",
           "source_type": "secondary"
+        },
+        {
+          "url": "https://www.fdic.gov/news/financial-institution-letters/2026/final-rulemaking-establish-genius-act-requirements-and",
+          "source_type": "primary"
+        },
+        {
+          "url": "https://www.occ.gov/news-issuances/bulletins/2026/bulletin-2026-65.html",
+          "source_type": "primary"
+        },
+        {
+          "url": "https://home.treasury.gov/news/press-releases/sb0721",
+          "source_type": "primary"
         }
       ],
       "news_keywords": [
@@ -864,9 +948,13 @@
         "FinCEN",
         "Treasury"
       ],
-      "last_verified_at": "2026-11-22",
-      "next_review_at": "2026-12-22",
+      "last_verified_at": "2026-12-24",
+      "next_review_at": "2027-01-19",
       "changelog": [
+        {
+          "date": "2026-12-24",
+          "summary": "Added the FDIC final rule (10 Dec), the OCC opening applications and transition waivers (14 Dec) and Treasury's state-regime final rule with a 12-month safe harbor (23 Dec). Removed the outdated note that issuers could not yet apply. Fed final rule still pending."
+        },
         {
           "date": "2026-11-22",
           "summary": "Added the OCC final rule (21 Oct), the first from any agency, effective 18 Jan 2027. Marked the 18 Jul deadline as missed. Fed/FDIC/NCUA and AML/sanctions rules are still proposals; applications await OMB approval."
