@@ -3,7 +3,7 @@ import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { COMPANIES, STABLECOINS } from '@/lib/data';
 import JsonLd from '@/components/JsonLd';
-import { absoluteUrl, breadcrumbJsonLd, fitDescription, latestDate, ORGANIZATION } from '@/lib/seo';
+import { absoluteUrl, breadcrumbJsonLd, fitDescription, isoDateTime, latestDate, ORGANIZATION } from '@/lib/seo';
 import styles from './page.module.css';
 
 interface Props {
@@ -53,7 +53,7 @@ export default async function CompanyPage({ params }: Props) {
                 '@type': 'ProfilePage',
                 name: `Which Stablecoins Does ${company.name} Issue?`,
                 url,
-                ...(modified ? { dateModified: modified } : {}),
+                ...(modified ? { dateModified: isoDateTime(modified) } : {}),
                 publisher: ORGANIZATION,
                 mainEntity: { '@type': 'Organization', name: company.name, url: company.website_url },
             }} />

@@ -92,6 +92,11 @@ function validateNode(node, vocab, where, errors) {
         else if (lineage.size > 0 && ![...dom].some((d) => lineage.has(d))) {
             errors.push(`${where}: "${key}" is not valid on ${types.join('/')}`);
         }
+        // Google's ProfilePage rich result rejects date-only values ("Invalid datetime value").
+        if (types.includes('ProfilePage') && (key === 'dateCreated' || key === 'dateModified')
+            && !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?(Z|[+-]\d{2}:\d{2})$/.test(String(value))) {
+            errors.push(`${where}: ProfilePage ${key} "${value}" is not a full ISO datetime with timezone`);
+        }
         if (value && typeof value === 'object') validateNode(value, vocab, `${where}.${key}`, errors);
     }
 }

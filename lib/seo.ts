@@ -40,6 +40,14 @@ export function latestDate(dates: (string | null | undefined)[]): string | undef
     return sorted[sorted.length - 1];
 }
 
+/**
+ * "2026-04-20" → "2026-04-20T00:00:00+00:00". Google's ProfilePage rich result rejects
+ * date-only values for dateCreated/dateModified ("Invalid datetime value").
+ */
+export function isoDateTime(isoDate: string): string {
+    return isoDate.includes('T') ? isoDate : `${isoDate}T00:00:00+00:00`;
+}
+
 export interface Crumb {
     name: string;
     path: string;
